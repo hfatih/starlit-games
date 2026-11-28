@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181e19">
+  <meta name="description" content="Afterlight: The Last Haven. Türkçe, açık dünya 3B zombi hayatta kalma oyunu.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>Afterlight: The Last Haven · Starlit Games</title>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="view" aria-label="Afterlight üç boyutlu oyun alanı"></canvas>
+    <div id="vignette"></div><div id="damage" aria-hidden="true"></div><div id="scope" hidden aria-hidden="true"></div>
+    <section id="home" aria-labelledby="title">
+      <a class="portal" href="../../index.html">← Starlit Games</a>
+      <div class="intro">
+        <div class="signal"><i></i><span>ACİL YAYIN · FREKANS 17</span></div>
+        <h1 id="title">Afterlight <span>The Last Haven</span></h1>
+        <p>Yollar terk edildi. Gece yaklaşırken erzak bul, sağ kalanları bir araya getir ve ışıkları açık tut.</p>
+        <div class="menu-buttons">
+          <button id="new" class="primary" type="button">Yeni Dünya <span aria-hidden="true">→</span></button>
+          <button id="continue" type="button" disabled>Devam Et</button>
+          <button id="worlds" type="button">Dünyalar</button>
+          <button id="options" type="button">Ayarlar</button>
+        </div>
+        <p id="home-message" role="status"></p>
+      </div>
+      <div class="footer"><span>AÇIK DÜNYA · TEK OYUNCULU</span><span>MASAÜSTÜ · KLAVYE VE FARE</span></div>
+    </section>
+    <section id="hud" aria-label="Oyun göstergeleri" hidden>
+      <div class="objective"><span id="goal-tag">GÜNLÜK</span><strong id="goal"></strong><p id="hint"></p></div>
+      <div class="location"><b id="area"></b><span id="date"></span><span id="weather"></span><span id="fps"></span></div>
+      <div id="reticle" aria-hidden="true"><i></i></div>
+      <div id="prompt" hidden><kbd>E</kbd><span></span></div>
+      <div id="status" aria-live="polite"></div>
+      <div id="progress" hidden><span></span><i><b></b></i></div>
+      <div id="build-hud" hidden><b></b><span></span></div>
+      <div class="vitals">
+        <div class="meter health"><span>SAĞLIK</span><b id="hp">100</b><i><em></em></i></div>
+        <div class="meter hunger"><span>AÇLIK</span><b id="hunger">73</b><i><em></em></i></div>
+        <div class="meter thirst"><span>SUSUZLUK</span><b id="thirst">69</b><i><em></em></i></div>
+        <div class="meter stamina"><span>DAYANIKLILIK</span><b id="stamina">100</b><i><em></em></i></div>
+        <div id="condition"></div>
+      </div>
+      <div id="hotbar" aria-label="Silah kısayolları"></div>
+      <div class="equipment"><span id="weapon"></span><strong id="ammo"></strong><span id="torch"></span></div>
+      <div class="shortcuts"><kbd>I</kbd> Çanta <kbd>C</kbd> Üretim <kbd>B</kbd> İnşa <kbd>M</kbd> Harita <kbd>J</kbd> Günlük</div>
+    </section>
+    <section id="modal" aria-label="Oyun menüsü" hidden>
+      <div class="panel">
+        <span id="panel-tag"></span>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <div id="panel-actions"></div>
+      </div>
+    </section>
+    <noscript>Afterlight’ı oynamak için JavaScript’i etkinleştir.</noscript>
+  </main>
+</body>
+</html>
