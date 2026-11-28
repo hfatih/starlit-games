@@ -11,7 +11,9 @@ Dört Türkçe tarayıcı oyunu, dört çizimli kapak. Oyun salonunda bir kapağ
 
 ## Oyna
 
-[Oyun salonunu aç](https://hfatih.github.io/starlit-games/). Çevrimdışı oynamak için projeyi indir, ZIP dosyasını bir klasöre çıkar ve ana klasördeki `index.html` dosyasını aç.
+[Oyunları ZIP olarak indir](https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip). Dosyaları bir klasöre çıkar ve ana klasördeki `index.html` dosyasını aç.
+
+GitHub Pages üzerinde yayımlamak için [Pages ayarlarında](https://github.com/hfatih/starlit-games/settings/pages) **Deploy from a branch** seçeneğini, ardından **main** dalını ve **/(root)** klasörünü seç.
 
 ## Geliştirme
 
