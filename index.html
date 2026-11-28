@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14121d">
-  <meta name="description" content="Starlit Games oyun salonunda dört bağımsız tarayıcı oyununu keşfet ve oyna.">
+  <meta name="description" content="Starlit Games oyun salonunda beş bağımsız tarayıcı oyununu keşfet ve oyna.">
   <title>Oyun salonu · Starlit Games</title>
   <link rel="stylesheet" href="portal.css">
   <script defer src="portal.js"></script>
@@ -29,13 +29,18 @@
         <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
         <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
         <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
+        <button type="button" data-filter="korku" aria-pressed="false">Korku</button>
       </div>
       <label class="search"><span class="glass" aria-hidden="true"></span><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
     </div>
     <p id="result-count" class="sr" role="status"></p>
     <div class="wall">
+      <a class="game" href="oyun/echo-station/index.html" data-genre="korku">
+        <div class="poster"><img src="kapak/echo-station.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Korku</span></div>
+        <div class="caption"><div><h2>Echo Station</h2><p>İstasyonun gücünü geri getir, yaratıklardan kurtul ve mekiğe ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
       <a class="game" href="oyun/kivilcim-ekspresi/index.html" data-genre="refleks">
-        <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Refleks</span></div>
+        <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt=""><span class="genre"><i></i>Refleks</span></div>
         <div class="caption"><div><h2>Kıvılcım Ekspresi</h2><p>Ray değiştir, bariyerleri aş ve son durağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
       </a>
       <a class="game" href="oyun/cati-postasi/index.html" data-genre="bulmaca">

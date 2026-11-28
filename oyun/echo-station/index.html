@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101419">
+  <meta name="description" content="Terk edilmiş bir araştırma istasyonundan kaçmaya çalıştığın 3B hayatta kalma korku oyunu.">
+  <title>Echo Station · Starlit Games</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="view" aria-label="Echo Station üç boyutlu oyun alanı"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div id="damage" aria-hidden="true"></div>
+    <div id="locker-view" aria-hidden="true" hidden></div>
+    <section id="menu" class="screen menu" aria-labelledby="title">
+      <a class="back" href="../../index.html">← Starlit Games</a>
+      <div class="menu-content">
+        <div class="eyebrow"><span></span> SİNYAL KAYBI · 47 GÜN</div>
+        <h1 id="title">ECHO<span>STATION</span></h1>
+        <p>Bir araştırma istasyonu 47 gün önce sustu. Acil gücü geri getir, mürettebatı bul ve mekiğe ulaş.</p>
+        <div class="menu-buttons">
+          <button id="new" class="primary" type="button">Yeni Oyun <span aria-hidden="true">→</span></button>
+          <button id="continue" type="button" disabled>Devam Et</button>
+          <button id="settings" type="button">Ayarlar</button>
+        </div>
+      </div>
+      <div class="menu-foot"><span>TEK OYUNCULU · 3B HAYATTA KALMA KORKUSU</span><span>MASAÜSTÜ · KLAVYE VE FARE</span></div>
+    </section>
+    <section id="hud" aria-label="Oyun göstergeleri" hidden>
+      <div class="location"><span class="status-light"></span><span id="area"></span></div>
+      <div class="objective"><span id="step">GÖREV 01 / 07</span><strong id="objective"></strong><p id="hint"></p><p id="timer" hidden></p></div>
+      <div id="crosshair" aria-hidden="true"><i></i></div>
+      <div id="prompt" hidden><kbd>E</kbd><span></span></div>
+      <div id="notice" aria-live="polite"></div>
+      <div class="vitals">
+        <div class="meter health"><span>SAĞLIK</span><b id="hp">100</b><i><em id="hp-bar"></em></i></div>
+        <div class="meter oxygen"><span>OKSİJEN</span><b id="oxygen">100</b><i><em id="oxygen-bar"></em></i></div>
+        <div class="meter stamina"><span>DAYANIKLILIK</span><b id="stamina">100</b><i><em id="stamina-bar"></em></i></div>
+      </div>
+      <div class="equipment"><span id="weapon"></span><div id="ammo"></div><span id="battery"></span></div>
+      <div class="hud-controls"><kbd>TAB</kbd> Envanter <kbd>M</kbd> Harita</div>
+    </section>
+    <section id="panel" class="screen overlay" aria-label="Oyun menüsü" hidden>
+      <div class="panel">
+        <span id="panel-tag" class="eyebrow">ECHO / SİSTEM</span>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+        <div id="panel-actions" class="panel-actions"></div>
+      </div>
+    </section>
+    <noscript>Oyunu başlatmak için JavaScript’i etkinleştir.</noscript>
+  </main>
+</body>
+</html>
