@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14121d">
+  <meta name="description" content="Starlit Games oyun salonunda dört bağımsız tarayıcı oyununu keşfet ve oyna.">
+  <title>Oyun salonu · Starlit Games</title>
+  <link rel="stylesheet" href="portal.css">
+  <script defer src="portal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#oyunlar">Oyunlara geç</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="index.html" aria-label="Starlit Games ana sayfa"><span class="mark" aria-hidden="true"><i></i><b></b></span><span>STARLIT<span class="brand-last">GAMES</span></span></a>
+      <nav aria-label="Ana menü"><a class="active-nav" href="#oyunlar" aria-current="page">Oyun salonu</a></nav>
+      <a id="download-link" class="download" href="https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip" download><span class="download-icon" aria-hidden="true">↓</span> Oyunları indir</a>
+    </div>
+  </header>
+  <main id="oyunlar">
+    <div class="intro">
+      <h1>Oyun salonu<span aria-hidden="true">.</span></h1>
+      <p>Bir oyun seç ve tarayıcında oynamaya başla.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Oyun türü">
+        <button type="button" data-filter="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
+        <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
+        <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
+      </div>
+      <label class="search"><span class="glass" aria-hidden="true"></span><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
+    </div>
+    <p id="result-count" class="sr" role="status"></p>
+    <div class="wall">
+      <a class="game" href="oyun/kivilcim-ekspresi/index.html" data-genre="refleks">
+        <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Refleks</span></div>
+        <div class="caption"><div><h2>Kıvılcım Ekspresi</h2><p>Ray değiştir, bariyerleri aş ve son durağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
+      <a class="game" href="oyun/cati-postasi/index.html" data-genre="bulmaca">
+        <div class="poster"><img src="kapak/cati-postasi.webp" alt=""><span class="genre"><i></i>Bulmaca</span></div>
+        <div class="caption"><div><h2>Çatı Postası</h2><p>Kargayı çatılarda uçur, zarfları posta kutusuna taşı.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
+      <a class="game" href="oyun/kayip-frekans/index.html" data-genre="bulmaca">
+        <div class="poster"><img src="kapak/kayip-frekans.webp" alt="" loading="lazy"><span class="genre"><i></i>Bulmaca</span></div>
+        <div class="caption"><div><h2>Kayıp Frekans</h2><p>Radyonun kadranlarını ayarla ve sinyali yakala.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
+      <a class="game" href="oyun/vapur-iskelesi/index.html" data-genre="yonetim">
+        <div class="poster"><img src="kapak/vapur-iskelesi.webp" alt="" loading="lazy"><span class="genre"><i></i>Yönetim</span></div>
+        <div class="caption"><div><h2>Vapur İskelesi</h2><p>Kalkış kartını oku ve vapurları doğru iskeleye gönder.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
+    </div>
+    <div id="empty" hidden><h2>Oyun bulunamadı</h2><p>Başka bir oyun adı veya tür deneyebilirsin.</p><button type="button" id="reset">Tüm oyunları göster</button></div>
+  </main>
+</body>
+</html>

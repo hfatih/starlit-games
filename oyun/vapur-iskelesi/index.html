@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vapur İskelesi</title>
+<link rel="stylesheet" href="stil.css">
+<script defer src="oyun.js"></script>
+<script defer src="sahil.js"></script>
+<script defer src="arayuz.js"></script>
+</head>
+<body>
+<header><a href="../../index.html">← Oyun salonu</a><span>İstanbul · Boğaz hattı</span></header>
+<main>
+<div class="heading"><div><p class="eyebrow">Liman oyunları</p><h1>Vapur İskelesi</h1></div><div class="record">En iyi skor<strong id="best">0</strong></div></div>
+<section class="board" aria-label="Oyun alanı">
+<div class="hud"><div>Puan <strong id="score">0</strong></div><div>Seri <strong id="combo">0</strong></div><div>Süre <strong id="time">45 sn</strong></div></div>
+<div class="water"><canvas id="harbor" aria-hidden="true"></canvas><div class="ticket" id="ticket"><span class="ticket-label" id="label">Kalkış kartı</span><p id="route">İlk vapur hazır</p></div></div>
+<div class="panel" id="intro">
+<div><h2 id="panel-title">İskele senin!</h2><p id="explanation">45 saniyede vapurları bilette yazan iskelelere gönder. Beş seferden sonra aynı bilette iki durak var. Yanlış iskele 2 saniye götürür.</p></div>
+<button id="start" class="start">Vardiyayı başlat <span aria-hidden="true">→</span></button>
+</div>
+<div id="dispatch" hidden>
+<div class="controls"><button class="dock" data-dock="0"><i>●</i><span>Beşiktaş</span><kbd>1</kbd></button><button class="dock" data-dock="1"><i>◆</i><span>Üsküdar</span><kbd>2</kbd></button><button class="dock" data-dock="2"><i>▲</i><span>Kadıköy</span><kbd>3</kbd></button></div>
+<div class="messages"><span role="status" id="message">Biletteki ilk iskeleyi seç.</span><button id="pause" type="button">Duraklat</button></div>
+</div>
+</section>
+<footer>İskele seçmek için dokun veya <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> tuşlarını kullan.</footer>
+</main>
+</body></html>

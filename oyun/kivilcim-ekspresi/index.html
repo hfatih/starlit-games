@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f0e3">
+  <title>Kıvılcım Ekspresi · Starlit Games</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" href="../../index.html" aria-label="Oyun salonuna dön" style="color:inherit;text-decoration:none"><span class="rail-mark" aria-hidden="true"><i></i><i></i><i></i></span>Oyun<span class="brand-light">salonu</span></a>
+      <nav aria-label="Oyun ayarları">
+        <button class="utility" id="sound" type="button" aria-pressed="true" aria-label="Ses efektleri"><span class="speaker" aria-hidden="true"><i></i></span><span id="sound-label">Ses açık</span></button>
+        <button class="utility guide-trigger" id="help" type="button"><span class="help-symbol" aria-hidden="true">?</span><span>Nasıl oynanır?</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="cabinet" aria-label="Kıvılcım Ekspresi oyunu">
+      <div class="stage" id="stage" data-status="home" tabindex="-1">
+        <canvas id="rail-world" aria-label="İstanbul gece hattında üç raylı oyun alanı"></canvas>
+        <div class="shade"></div>
+        <div class="home-overlay" id="home-overlay">
+          <div class="line-id"><span class="route-tag">HAT 01</span><span>İSTANBUL</span></div>
+          <h1>KIVILCIM<br><em>EKSPRESİ</em></h1>
+          <p>İstanbul’un gece hattında ray değiştir, enerji topla ve son durağa ulaş.</p>
+          <button type="button" id="start" class="primary"><span class="play-icon" aria-hidden="true"></span>Sefere başla</button>
+        </div>
+        <div class="hud" id="hud" hidden>
+          <div class="instruments">
+            <div><span>SKOR</span><strong id="score">00000</strong></div>
+            <div><span>ENERJİ</span><strong class="cell-count" id="cells">0</strong></div>
+            <div><span>KALAN</span><strong id="seconds">60 sn</strong></div>
+          </div>
+          <button type="button" id="pause" class="pause-control" aria-label="Oyunu duraklat"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+        <div class="touch-pad" id="touch-pad" hidden>
+          <button type="button" id="left" aria-label="Bir ray sola geç">←</button>
+          <button type="button" id="right" aria-label="Bir ray sağa geç">→</button>
+        </div>
+        <div class="outcome" id="outcome" hidden>
+          <div class="result-card">
+            <p class="mono eyebrow">KIVILCIM EKSPRESİ</p>
+            <h2 id="result-title" tabindex="-1"></h2>
+            <p id="result-copy"></p>
+            <div class="result-actions">
+              <button type="button" class="primary" id="continue"><span class="play-icon" aria-hidden="true"></span><span id="continue-label"></span></button>
+              <button type="button" class="subtle" id="back-home">Ana ekran</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="keyboard-hint"><span class="keypair"><kbd>←</kbd><kbd>→</kbd></span><span>Ray değiştir</span><span class="divider"></span><kbd>P</kbd><span>Duraklat</span></div>
+        <div class="mobile-hint"><span class="keypair"><kbd>←</kbd><kbd>→</kbd></span><span>Ok tuşlarına dokun</span></div>
+        <div class="record"><span class="record-star" aria-hidden="true">★</span><span>En iyi skor</span><strong id="best">00000</strong></div>
+      </div>
+    </section>
+    <section class="route-strip" aria-label="Sefer bilgileri">
+      <div class="route-caption"><span class="mono eyebrow">SEFER PLANI</span><h2>Gece hattı</h2></div>
+      <div class="route-diagram" role="img" aria-label="Kalkış, 30. saniyede yol ortası, 60. saniyede son durak">
+        <div class="rail-line"><i id="route-fill"></i></div>
+        <div class="station origin"><i></i><span>Kalkış</span></div>
+        <div class="station midway"><i></i><span>Yol ortası</span></div>
+        <div class="station terminus"><i></i><span>Son durak</span></div>
+      </div>
+      <div class="trip-time"><span class="mono eyebrow">SEFER SÜRESİ</span><strong>60 <small>saniye</small></strong></div>
+    </section>
+    <noscript>Oynamak için tarayıcında JavaScript’i etkinleştir.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-head"><span class="route-tag">HAT 01</span><button id="close-help" class="close" type="button" aria-label="Rehberi kapat">×</button></div>
+    <h2 id="guide-title">Nasıl oynanır?</h2>
+    <p>Tramvayı 60 saniye boyunca rayda tut ve son durağa ulaştır.</p>
+    <ul class="guide-list">
+      <li><span class="guide-icon arrows" aria-hidden="true">↔</span><div><strong>Ray değiştir</strong><p>← ve → tuşlarını veya A ve D’yi kullan. Telefonda ekrandaki oklara dokun.</p></div></li>
+      <li><span class="guide-icon" aria-hidden="true"><i class="diamond"></i></span><div><strong>Enerjileri topla</strong><p>Her turkuaz kristal skoruna 100 puan ekler.</p></div></li>
+      <li><span class="guide-icon" aria-hidden="true"><i class="barrier"></i></span><div><strong>Bariyerlerden kaç</strong><p>Çizgili bariyere çarparsan sefer biter. P veya Esc ile oyunu duraklatabilirsin.</p></div></li>
+    </ul>
+    <button class="primary" type="button" id="okay">Anladım</button>
+  </dialog>
+  <span id="announce" class="sr-only" role="status"></span>
+</body>
+</html>

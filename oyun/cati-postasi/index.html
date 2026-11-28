@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6efda">
+  <title>Çatı Postası · Mahalle bulmacası</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header><a href="../../index.html">← Oyun salonu</a><span>Mahalle oyunları</span></header>
+  <main>
+    <div class="title"><div><p class="eyebrow">Rota bulmacası</p><h1>Çatı Postası<span>.</span></h1></div>
+      <div class="postmark" aria-hidden="true"><i>UÇAN POSTA</i><b>✦</b><i>İSTANBUL</i></div>
+    </div>
+    <p class="lede">Kargayı komşu çatılara uçur. Bütün zarfları topla, son hamlen bitmeden kırmızı posta kutusuna ulaş.</p>
+    <div class="layout">
+      <section class="map" aria-label="Çatı haritası">
+        <div class="maphead"><strong id="street"></strong><span id="page"></span></div>
+        <div class="stage" id="stage">
+          <canvas tabindex="0" role="img" aria-label="Çatı haritası. Ok tuşlarıyla kargayı hareket ettir."></canvas>
+          <div id="outcome" hidden><div class="slip"><small>Çatı Postası</small><h2 id="result"></h2><p id="summary"></p><button id="continue"></button></div></div>
+        </div>
+        <div class="legend"><span><i class="envicon">✉</i> Zarf</span><span><i class="boxicon"></i> Posta kutusu</span><span><i class="stepicon"></i> Uçulabilir komşu</span></div>
+      </section>
+      <aside>
+        <div class="receipt"><p class="eyebrow">Dağıtım fişi</p><label for="level">Mahalle seç</label><select id="level"></select>
+          <dl><div><dt>Kalan hamle</dt><dd id="moves"></dd></div><div><dt>Toplanan zarf</dt><dd id="letters"></dd></div></dl>
+          <p id="hint" role="status"></p>
+        </div>
+        <p class="controls-note">Ok tuşlarını, WASD’yi veya aşağıdaki düğmeleri kullan. Komşu çatıya dokunarak da uçabilirsin.</p>
+        <div class="pad" aria-label="Yön düğmeleri">
+          <button data-dir="up" aria-label="Yukarı">↑</button><button data-dir="left" aria-label="Sola">←</button><button data-dir="down" aria-label="Aşağı">↓</button><button data-dir="right" aria-label="Sağa">→</button>
+        </div>
+        <button class="retry" id="retry">↻ &nbsp; Bölümü yeniden başlat</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
