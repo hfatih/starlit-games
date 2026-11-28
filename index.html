@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14121d">
-  <meta name="description" content="Starlit Games oyun salonunda sekiz bağımsız tarayıcı oyununu keşfet ve oyna.">
+  <meta name="description" content="Starlit Games oyun salonunda on bağımsız tarayıcı oyununu keşfet ve oyna.">
   <title>Oyun salonu · Starlit Games</title>
   <link rel="stylesheet" href="portal.css">
   <script defer src="portal.js"></script>
@@ -28,6 +28,8 @@
         <button type="button" data-filter="hepsi" aria-pressed="true">Tümü</button>
         <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
         <button type="button" data-filter="yaris" aria-pressed="false">Yarış</button>
+        <button type="button" data-filter="fizik" aria-pressed="false">Fizik</button>
+        <button type="button" data-filter="ritim" aria-pressed="false">Ritim</button>
         <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
         <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
       </div>
@@ -35,12 +37,20 @@
     </div>
     <p id="result-count" class="sr" role="status"></p>
     <div class="wall">
+      <a class="game" href="oyun/misket-atolyesi/index.html" data-genre="fizik">
+        <div class="poster"><img src="kapak/misket-atolyesi.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Fizik</span></div>
+        <div class="caption"><div><h2>Misket Atölyesi</h2><p>Misketi sektir, düğmeleri aç ve çanağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
+      <a class="game" href="oyun/tempo-tamircisi/index.html" data-genre="ritim">
+        <div class="poster"><img src="kapak/tempo-tamircisi.webp" alt=""><span class="genre"><i></i>Ritim</span></div>
+        <div class="caption"><div><h2>Tempo Tamircisi</h2><p>Üç özgün parçada notaları yakala, vuruş serini uzat.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
       <a class="game" href="oyun/fener-dalgici/index.html" data-genre="refleks">
-        <div class="poster"><img src="kapak/fener-dalgici.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Refleks</span></div>
+        <div class="poster"><img src="kapak/fener-dalgici.webp" alt="" loading="lazy"><span class="genre"><i></i>Refleks</span></div>
         <div class="caption"><div><h2>Fener Dalgıcı</h2><p>İncileri bul ve havan tükenmeden yüzeye dön.</p></div><span class="play" aria-hidden="true"></span></div>
       </a>
       <a class="game" href="oyun/yorunge-rallisi/index.html" data-genre="yaris">
-        <div class="poster"><img src="kapak/yorunge-rallisi.webp" alt=""><span class="genre"><i></i>Yarış</span></div>
+        <div class="poster"><img src="kapak/yorunge-rallisi.webp" alt="" loading="lazy"><span class="genre"><i></i>Yarış</span></div>
         <div class="caption"><div><h2>Yörünge Rallisi</h2><p>Uzay pistlerinde virajları al ve iki turda rekor kır.</p></div><span class="play" aria-hidden="true"></span></div>
       </a>
       <a class="game" href="oyun/prizma-bahcesi/index.html" data-genre="bulmaca">

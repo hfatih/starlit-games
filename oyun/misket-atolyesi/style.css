@@ -1,0 +1,11 @@
+body { --shade:#221919; --panel:#2e2524; --line:#5c463b; --accent:#ffca82; --muted:#dcc5b5; --glow:#51322d; }
+#table { cursor: crosshair; touch-action: none; }
+.aim-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem; padding:.7rem .9rem; }
+.aim-controls { display:flex; gap:.4rem; }
+.aim-controls button { min-width:44px; font-size:1.2rem; line-height:1; padding:.4rem; }
+.power { display:grid; flex:1 1 120px; gap:.25rem; color:var(--muted); font-weight:700; font-size:.87rem; }
+.power span { display:flex; justify-content:space-between; gap:.4rem; }
+.power output { font-variant-numeric:tabular-nums; color:var(--ink); }
+.power input { width:100%; accent-color:var(--accent); margin:0; min-height:24px; }
+.overlay .stars { color:var(--accent); letter-spacing:.12em; margin-block:0 .25rem; font-size:clamp(1rem,4vw,1.7rem); }
+@media (max-width:390px) { .aim-panel { gap:.45rem; padding-inline:.55rem; } .aim-panel .primary { padding-inline:.6rem; } }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#221919">
+  <title>Misket Atölyesi · Starlit Games</title>
+  <link rel="stylesheet" href="../arcade.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../arcade.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topline"><a class="back" href="../../index.html">Oyun salonu</a><span class="brand">STARLIT <b>GAMES</b></span></header>
+  <main>
+    <h1>Misket Atölyesi<span>.</span></h1>
+    <p class="lede">Misketi sektir, düğmelere dokunarak kapağı aç ve en az atışla çanağa ulaş.</p>
+    <div class="layout">
+      <section class="machine" aria-label="Misket masası">
+        <dl class="stats">
+          <div><dt>Atış</dt><dd id="shots" class="emphasis"></dd></div>
+          <div><dt>Üç yıldız hedefi</dt><dd id="par"></dd></div>
+          <div><dt>Etkin düğme</dt><dd id="switches"></dd></div>
+          <div><dt>En iyi</dt><dd id="best"></dd></div>
+        </dl>
+        <div class="viewport">
+          <canvas id="table" width="800" height="480" tabindex="0" aria-label="Misket masası. Sol ve sağ ok nişanı, yukarı ve aşağı ok gücü ayarlar. Boşluk atış yapar.">Oyun alanı için Canvas desteği gerekir.</canvas>
+          <div class="overlay" id="outcome" hidden>
+            <div class="overlay-box"><p class="stars" id="stars" aria-hidden="true"></p><h2>Çanağa ulaştın!</h2><p id="result"></p><button class="primary" id="next">Sıradaki masa</button></div>
+          </div>
+        </div>
+        <div class="aim-panel">
+          <div class="aim-controls">
+            <button id="turn-left" aria-label="Nişanı sola döndür" title="Nişanı sola döndür">↶</button>
+            <button id="turn-right" aria-label="Nişanı sağa döndür" title="Nişanı sağa döndür">↷</button>
+          </div>
+          <label class="power" for="power"><span>Atış gücü <output id="power-label"></output></span><input id="power" type="range" min="5" max="100" value="66"></label>
+          <button class="primary" id="shoot">Atış yap</button>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </section>
+      <aside>
+        <div class="panel">
+          <label for="course">Masa seç</label>
+          <select id="course">
+            <option>Cam Çanak</option><option>Sekme Koridoru</option><option>Çifte Düğme</option><option>Zımpara Yolu</option><option>Atölye Kasası</option>
+          </select>
+          <button id="reset">Baştan başla</button>
+        </div>
+        <div class="panel">
+          <h2>Atış rehberi</h2>
+          <p>Yön vermek için masaya dokun veya <kbd>←</kbd> <kbd>→</kbd> tuşlarını kullan. Gücü kaydırıcıyla ya da <kbd>↑</kbd> <kbd>↓</kbd> ile ayarla.</p>
+          <p>Noktalı çizgi atışın ilk bölümünü gösterir. Zımpara misketi yavaşlatır. Çanağa yaklaşırken gücü azalt.</p>
+          <p>Klavyede oyun alanına odaklanıp <kbd>Boşluk</kbd> ile atış yapabilirsin.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
