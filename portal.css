@@ -53,6 +53,7 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 .genre {display:inline-flex;align-items:center;gap:7px;position:absolute;left:13px;top:13px;padding:6px 9px 6px 8px;border:1px solid #ffffff47;border-radius:4px;background:#171222e8;color:#fff9ea;font:650 .735rem/1 system-ui;letter-spacing:.045em;text-transform:uppercase}
 .genre i {width:8px;height:8px;background:var(--chip,#ffc964);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .game[data-genre="bulmaca"] {--chip:#9cddfb}
+.game[data-genre="yaris"] {--chip:#dfa9f7}
 .game[data-genre="yonetim"] {--chip:#aee39e}
 .caption {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px 19px;border-top:1px solid var(--line)}
 .caption h2 {font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.05;letter-spacing:-.014em}

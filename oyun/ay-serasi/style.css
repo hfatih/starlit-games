@@ -1,0 +1,66 @@
+body { --shade:#141f1d; --panel:#202e29; --line:#40554a; --accent:#bfe995; --glow:#354c37; }
+.tools { display: flex; flex-wrap: wrap; gap: .4rem; padding: .65rem .75rem; }
+.tools button { display: inline-flex; align-items: center; gap: .35rem; padding-inline: .62rem; font-size: .875rem; }
+.tools button[aria-pressed="true"] { color: #122018; background: var(--accent); border-color: var(--accent); font-weight: 750; }
+.tools i { width: .62rem; height: .62rem; border: 1px solid #1a2922; border-radius: 50%; background: var(--plant); }
+[data-tool="leaf"], .plot[data-crop="leaf"] { --plant:#a1e57a; --fruit:#62c184; }
+[data-tool="berry"], .plot[data-crop="berry"] { --plant:#ff9396; --fruit:#e9657d; }
+[data-tool="root"], .plot[data-crop="root"] { --plant:#e6a9fa; --fruit:#bd77df; }
+[data-tool="water"] { --plant:#7dddec; }
+[data-tool="harvest"] { --plant:#f9c677; }
+.greenhouse {
+  background: radial-gradient(ellipse at 50% 10%, #476b54, #192728 83%);
+  border-block: 1px solid var(--line);
+  padding: clamp(.55rem, 2.2vw, 1.15rem);
+}
+.plot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.3rem, 1.2vw, .65rem); max-width: 650px; margin: auto; }
+.plot {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  padding: .22rem .15rem .38rem;
+  line-height: 1.05;
+  background: linear-gradient(155deg, #674736, #3c2e27 68%);
+  border: 1px solid #926950;
+  border-radius: 8px;
+  aspect-ratio: 1.45;
+  position: relative;
+  isolation: isolate;
+}
+.plot[data-tile="sun"] { background: linear-gradient(155deg, #795435, #493625 68%); border-color: #b89155; }
+.plot[data-tile="warm"] { background: linear-gradient(155deg, #534747, #383137 68%); border-color: #8e7b9b; }
+.plot[data-wet="true"] { box-shadow: inset 0 0 0 2px #82dce3; }
+.plot[data-ready="true"] { border-color: #d8e98a; }
+.plot[data-ready="true"] .growth { color: #ecf5ae; }
+.plot:disabled { opacity: 1; }
+.plot .tile-icon { color: #ffe3ad; justify-self: start; padding-left: .25rem; min-height: .9em; }
+.plot[data-tile="warm"] .tile-icon { color: #e2cbff; }
+.plot[data-tile="plain"] .tile-icon { color: #d4bdab; }
+.growth { min-height: 1em; color: #f0ddd0; font-size: clamp(.65rem, 2.7vw, .85rem); font-weight: 650; }
+.sprout { width: 56%; min-height: 17px; position: relative; align-self: stretch; }
+.sprout::before, .sprout::after { content: ""; position: absolute; }
+.plot[data-crop] .sprout::before {
+  left: 49%; bottom: 2%; width: 7%; height: 75%; background: #87c883; border-radius: 99px;
+}
+.plot[data-crop] .sprout::after {
+  left: 16%; bottom: 28%; width: 35%; height: 48%; background: #6eb774;
+  border-radius: 100% 0 100% 0; transform: rotate(18deg); box-shadow: 14px -6px 0 #87cc79;
+}
+.plot[data-crop] .sprout b {
+  position: absolute; z-index: 1; width: 40%; aspect-ratio: 1; left: 33%; top: 0;
+  border: 1px solid #ffffff67; border-radius: 60% 45% 60% 48%;
+  background: radial-gradient(circle at 31% 30%, var(--plant), var(--fruit) 61%);
+  transform: scale(var(--size, .47));
+}
+.plot[data-crop="leaf"] .sprout b { width: 55%; left: 23%; border-radius: 48% 66% 40% 70%; }
+.plot[data-crop="root"] .sprout b { border-radius: 68% 48% 65% 38%; }
+.plot[data-ready="true"] .sprout b { box-shadow: 0 0 15px #fff0ab70; }
+.bottom { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: .75rem; }
+.bottom p { flex: 1 1 230px; color: var(--muted); line-height: 1.4; }
+.plot-legend { display: flex; flex-wrap: wrap; gap: .45rem .9rem; padding: 0; margin-bottom: 0; list-style: none; color: var(--muted); font-size: .875rem; }
+.plot-legend b { color: var(--accent); }
+@media (max-width: 500px) {
+  .plot { aspect-ratio: 1.1; }
+  .plot[data-crop] .sprout::after { box-shadow: 8px -4px 0 #87cc79; }
+}

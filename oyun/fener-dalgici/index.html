@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f2b">
+  <title>Fener Dalgıcı · Starlit Games</title>
+  <link rel="stylesheet" href="../arcade.css">
+  <style>
+    body { --shade:#101f2b; --panel:#142d3a; --line:#36505b; --accent:#ffd18b; --glow:#16505b; }
+    .pad { max-width: 280px; margin-inline: auto; }
+  </style>
+  <script defer src="../arcade.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topline"><a class="back" href="../../index.html">Oyun salonu</a><span class="brand">STARLIT <b>GAMES</b></span></header>
+  <main>
+    <h1>Fener Dalgıcı<span>.</span></h1>
+    <p class="lede">İncileri fenerinle bul, hava kabarcıklarını yakala ve yüzeye dön.</p>
+    <div class="layout">
+      <section class="machine" aria-label="Dalış alanı">
+        <dl class="stats">
+          <div><dt>Hava</dt><dd id="air" class="emphasis"></dd></div>
+          <div><dt>İnci</dt><dd id="pearls"></dd></div>
+          <div><dt>Süre</dt><dd id="time"></dd></div>
+          <div><dt>En iyi süre</dt><dd id="best"></dd></div>
+        </dl>
+        <div class="viewport">
+          <canvas id="game" width="800" height="480" tabindex="0" aria-label="Dalış alanı. Ok tuşlarıyla veya WASD ile yüz.">Dalış alanını göstermek için Canvas desteği gerekir.</canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-box"><h2 id="overlay-title"></h2><p id="overlay-copy"></p><button class="primary" id="overlay-action">Başla</button></div>
+          </div>
+        </div>
+        <div class="pad" aria-label="Yüzme düğmeleri">
+          <button class="up" data-control="up" aria-label="Yukarı yüz">↑</button>
+          <button class="left" data-control="left" aria-label="Sola yüz">←</button>
+          <button data-control="down" aria-label="Aşağı yüz">↓</button>
+          <button data-control="right" aria-label="Sağa yüz">→</button>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </section>
+      <aside>
+        <div class="panel">
+          <label for="route">Dalış noktası</label>
+          <select id="route"><option>Sığ Resif</option><option>Sisli Yarık</option><option>Mavi Çukur</option></select>
+          <div class="actions"><button id="pause">Duraklat</button><button id="reset">Baştan başla</button></div>
+        </div>
+        <div class="panel">
+          <h2>Dalış rehberi</h2>
+          <p><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> veya <kbd>WASD</kbd> ile yüz. Dokunmatik ekranda yön düğmelerini basılı tut.</p>
+          <p>Fener, baktığın yönde incileri görünür kılar. Denizanasına çarpmak hava kaybettirir. Yüzeyde ve hava sütunlarında tüpünü doldurabilirsin.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141f1d">
+  <title>Ay Serası · Starlit Games</title>
+  <link rel="stylesheet" href="../arcade.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../arcade.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topline"><a class="back" href="../../index.html">Oyun salonu</a><span class="brand">STARLIT <b>GAMES</b></span></header>
+  <main>
+    <h1>Ay Serası<span>.</span></h1>
+    <p class="lede">Ekinleri dik, sula ve hasat et. Günlük su ve enerjiyle hasat hedefine ulaş.</p>
+    <div class="layout">
+      <section class="machine" aria-label="Ay serası">
+        <dl class="stats">
+          <div><dt>Gün</dt><dd id="day"></dd></div>
+          <div><dt>Hava</dt><dd id="weather"></dd></div>
+          <div><dt>Enerji</dt><dd id="energy"></dd></div>
+          <div><dt>Su</dt><dd id="water"></dd></div>
+          <div><dt>Hasat hedefi</dt><dd id="score" class="emphasis"></dd></div>
+          <div><dt>En iyi hasat</dt><dd id="record"></dd></div>
+        </dl>
+        <div class="tools" id="tools" role="group" aria-label="İşlem seç">
+          <button data-tool="leaf" aria-pressed="true"><i></i> Ay Marulu</button>
+          <button data-tool="berry" aria-pressed="false"><i></i> Yıldız Çileği</button>
+          <button data-tool="root" aria-pressed="false"><i></i> Güneş Turpu</button>
+          <button data-tool="water" aria-pressed="false"><i></i> Sula</button>
+          <button data-tool="harvest" aria-pressed="false"><i></i> Hasat</button>
+        </div>
+        <div class="greenhouse">
+          <div class="plot-grid" id="plot-grid" aria-label="Ekim yastıkları"></div>
+        </div>
+        <div class="bottom">
+          <p id="hint" role="status"></p>
+          <button class="primary" id="advance">Günü bitir</button>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <label for="scenario">Sera seç</label>
+          <select id="scenario"><option>Sakin Krater</option><option>Buz Geçidi</option><option>Uzun Gece</option></select>
+          <button id="reset">Baştan başla</button>
+        </div>
+        <div class="panel">
+          <h2>Yetiştirme rehberi</h2>
+          <p>Önce bir tohum veya alet, ardından bir yastık seç. Sulanan bitkiler gün sonunda büyür.</p>
+          <p>Ay Marulu donu atlatır. Yıldız Çileği güneşli yastıklarda hızlanır. Güneş Turpu daha geç yetişir ve daha çok puan verir.</p>
+          <p>Hasat sırasında yan yana duran farklı bitki türleri, tür başına 2 ek puan verir. Donlu günlerde korunaklı yastıklar tüm bitkileri korur.</p>
+          <ul class="plot-legend"><li><b>☀</b> Güneşli</li><li><b>⌂</b> Korunaklı</li><li><b>◦</b> Normal</li></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
