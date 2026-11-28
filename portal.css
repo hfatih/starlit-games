@@ -27,8 +27,8 @@ button {cursor:pointer}
 .download-icon {font:700 1.15rem/1 system-ui;height:19px;border-bottom:2px solid currentColor}
 main {padding:clamp(32px,4.3vw,68px) 0 72px}
 .intro {margin-bottom:30px}
-h1,h2,p {margin:0}
-h1,h2 {font-family:var(--wide);font-style:italic;font-weight:800}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:var(--wide);font-style:italic;font-weight:800}
 h1 {font-size:clamp(4.25rem,7.5vw,6.3rem);line-height:.98;letter-spacing:-.026em}
 h1 span {color:var(--accent)}
 .intro p {margin-top:12px;color:var(--soft);font-size:1rem;line-height:1.5}
@@ -44,6 +44,8 @@ h1 span {color:var(--accent)}
 .glass {position:relative;width:13px;height:13px;flex:none;border:1.6px solid currentColor;border-radius:50%}
 .glass::after {content:"";position:absolute;right:-4px;bottom:-2px;width:5px;height:1.5px;transform:rotate(45deg);background:currentColor}
 kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99eaf;font:12px/1.1 monospace}
+.collection:not([hidden]) + .collection {margin-top:40px}
+.collection-title {font-size:clamp(1.8rem,3.5vw,2.55rem);line-height:1;margin-bottom:14px}
 .wall {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .game {min-width:0;overflow:hidden;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,transform .2s}
 .game:hover {border-color:#87777e;transform:translateY(-2px)}
@@ -54,8 +56,11 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 .genre i {width:8px;height:8px;background:var(--chip,#ffc964);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .game[data-genre="bulmaca"] {--chip:#9cddfb}
 .game[data-genre="yonetim"] {--chip:#aee39e}
+.game[data-genre="beceri"] {--chip:#ffc0a5}
 .caption {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px 19px;border-top:1px solid var(--line)}
-.caption h2 {font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.05;letter-spacing:-.014em}
+.mix-wall .caption {flex:1;align-items:flex-start}
+.mix-wall .play {align-self:center}
+.caption h3 {font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.05;letter-spacing:-.014em}
 .caption p {font-size:.88rem;line-height:1.45;color:var(--soft);margin-top:5px}
 .play {width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;border:1px solid #675d65;border-radius:50%;color:var(--accent)}
 .play::after {content:"";width:11px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:3px}
@@ -63,6 +68,11 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 #empty {padding:48px 12px;text-align:center;border:1px dashed var(--line);border-radius:10px}
 #empty h2 {font-size:2.2rem}
 #empty p {color:var(--soft);margin:8px 0 22px}
+@media(min-width:880px) {
+  .mix-wall {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mix-wall .poster {aspect-ratio:1.75}
+  .mix-wall .caption h3 {font-size:clamp(1.95rem,2.75vw,2.55rem)}
+}
 @media(max-width:720px) {
   .mast-inner {min-height:60px;gap:24px}.mast nav {display:none}.brand {font-size:1.3rem;gap:8px}
   .wall {gap:14px}.tools {align-items:flex-start;flex-direction:column}.search {width:100%}
@@ -71,10 +81,10 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 }
 @media(max-width:540px) {
   .mast-inner,main {width:calc(100% - 36px)}.wall {grid-template-columns:1fr;gap:18px}.intro {margin-bottom:21px}
-  main {padding-top:30px}.genre {left:10px;top:10px}.tools {gap:12px;margin-bottom:16px}.filters button {padding:9px 13px}
-  .poster {aspect-ratio:1.98}.caption {padding:13px 15px 15px}.caption h2 {font-size:2.06rem}.play {width:36px;height:36px}.intro p {font-size:.96rem}
+  main {padding-top:30px}.genre {left:10px;top:10px}.tools {gap:12px;margin-bottom:16px}.filters button {min-height:40px;padding:9px 7px;font-size:.81rem}
+  .poster {aspect-ratio:1.98}.caption {padding:13px 15px 15px}.caption h3 {font-size:2.06rem}.play {width:36px;height:36px}.intro p {font-size:.96rem}
 }
-@media(max-width:360px) {.filters button {padding:8px 10px}.brand {font-size:1.13rem}.download {font-size:.78rem}}
+@media(max-width:360px) {.filters {display:grid;grid-template-columns:repeat(3,1fr);width:100%}.brand {font-size:1.13rem}.download {font-size:.78rem}}
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
 /* Embedded display font license
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)

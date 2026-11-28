@@ -1,6 +1,16 @@
 # Starlit Games
 
-Dört Türkçe tarayıcı oyunu, dört çizimli kapak. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Oyun salonunda Türkçe tarayıcı oyunlarını açabilir, oyun adına göre arayabilir veya tür seçebilirsin.
+
+## Karışık Oyunlar
+
+| Oyun | Nasıl oynanır? |
+| --- | --- |
+| [Bahçe Nöbeti](oyun/bahce-nobeti/index.html) | Boruları döndür, bütün çiçeklere su ulaştır ve sızıntıları kapat. |
+| [Bant Ustası](oyun/bant-ustasi/index.html) | Etiket çizgiye gelince doğru damgayı vur. |
+| [Son Taş](oyun/son-tas/index.html) | Atışın yönünü ve gücünü ayarla, taşı hedefte durdur. |
+
+## Diğer Oyunlar
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |

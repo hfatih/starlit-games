@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14121d">
-  <meta name="description" content="Starlit Games oyun salonunda dört bağımsız tarayıcı oyununu keşfet ve oyna.">
+  <meta name="description" content="Starlit Games oyun salonunda bağımsız Türkçe tarayıcı oyunlarını keşfet ve oyna.">
   <title>Oyun salonu · Starlit Games</title>
   <link rel="stylesheet" href="portal.css">
   <script defer src="portal.js"></script>
@@ -29,28 +29,49 @@
         <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
         <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
         <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
+        <button type="button" data-filter="beceri" aria-pressed="false">Beceri</button>
       </div>
       <label class="search"><span class="glass" aria-hidden="true"></span><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
     </div>
     <p id="result-count" class="sr" role="status"></p>
-    <div class="wall">
-      <a class="game" href="oyun/kivilcim-ekspresi/index.html" data-genre="refleks">
-        <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Refleks</span></div>
-        <div class="caption"><div><h2>Kıvılcım Ekspresi</h2><p>Ray değiştir, bariyerleri aş ve son durağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
-      </a>
-      <a class="game" href="oyun/cati-postasi/index.html" data-genre="bulmaca">
-        <div class="poster"><img src="kapak/cati-postasi.webp" alt=""><span class="genre"><i></i>Bulmaca</span></div>
-        <div class="caption"><div><h2>Çatı Postası</h2><p>Kargayı çatılarda uçur, zarfları posta kutusuna taşı.</p></div><span class="play" aria-hidden="true"></span></div>
-      </a>
-      <a class="game" href="oyun/kayip-frekans/index.html" data-genre="bulmaca">
-        <div class="poster"><img src="kapak/kayip-frekans.webp" alt="" loading="lazy"><span class="genre"><i></i>Bulmaca</span></div>
-        <div class="caption"><div><h2>Kayıp Frekans</h2><p>Radyonun kadranlarını ayarla ve sinyali yakala.</p></div><span class="play" aria-hidden="true"></span></div>
-      </a>
-      <a class="game" href="oyun/vapur-iskelesi/index.html" data-genre="yonetim">
-        <div class="poster"><img src="kapak/vapur-iskelesi.webp" alt="" loading="lazy"><span class="genre"><i></i>Yönetim</span></div>
-        <div class="caption"><div><h2>Vapur İskelesi</h2><p>Kalkış kartını oku ve vapurları doğru iskeleye gönder.</p></div><span class="play" aria-hidden="true"></span></div>
-      </a>
-    </div>
+    <section class="collection" id="karisik-oyunlar" aria-labelledby="karisik-baslik" data-collection>
+      <h2 class="collection-title" id="karisik-baslik">Karışık Oyunlar</h2>
+      <div class="wall mix-wall">
+        <a class="game" href="oyun/bahce-nobeti/index.html" data-genre="bulmaca">
+          <div class="poster"><img src="kapak/bahce-nobeti.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Bulmaca</span></div>
+          <div class="caption"><div><h3>Bahçe Nöbeti</h3><p>Boruları döndür, bütün çiçeklere su ulaştır.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+        <a class="game" href="oyun/bant-ustasi/index.html" data-genre="refleks">
+          <div class="poster"><img src="kapak/bant-ustasi.webp" alt=""><span class="genre"><i></i>Refleks</span></div>
+          <div class="caption"><div><h3>Bant Ustası</h3><p>Etiket çizgiye gelince doğru damgayı vur.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+        <a class="game" href="oyun/son-tas/index.html" data-genre="beceri">
+          <div class="poster"><img src="kapak/son-tas.webp" alt=""><span class="genre"><i></i>Beceri</span></div>
+          <div class="caption"><div><h3>Son Taş</h3><p>Nişan al ve taşı hedef halkasında durdur.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+      </div>
+    </section>
+    <section class="collection" aria-labelledby="diger-baslik" data-collection>
+      <h2 class="collection-title" id="diger-baslik">Diğer Oyunlar</h2>
+      <div class="wall">
+        <a class="game" href="oyun/kivilcim-ekspresi/index.html" data-genre="refleks">
+          <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt="" loading="lazy"><span class="genre"><i></i>Refleks</span></div>
+          <div class="caption"><div><h3>Kıvılcım Ekspresi</h3><p>Ray değiştir, bariyerleri aş ve son durağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+        <a class="game" href="oyun/cati-postasi/index.html" data-genre="bulmaca">
+          <div class="poster"><img src="kapak/cati-postasi.webp" alt="" loading="lazy"><span class="genre"><i></i>Bulmaca</span></div>
+          <div class="caption"><div><h3>Çatı Postası</h3><p>Kargayı çatılarda uçur, zarfları posta kutusuna taşı.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+        <a class="game" href="oyun/kayip-frekans/index.html" data-genre="bulmaca">
+          <div class="poster"><img src="kapak/kayip-frekans.webp" alt="" loading="lazy"><span class="genre"><i></i>Bulmaca</span></div>
+          <div class="caption"><div><h3>Kayıp Frekans</h3><p>Radyonun kadranlarını ayarla ve sinyali yakala.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+        <a class="game" href="oyun/vapur-iskelesi/index.html" data-genre="yonetim">
+          <div class="poster"><img src="kapak/vapur-iskelesi.webp" alt="" loading="lazy"><span class="genre"><i></i>Yönetim</span></div>
+          <div class="caption"><div><h3>Vapur İskelesi</h3><p>Kalkış kartını oku ve vapurları doğru iskeleye gönder.</p></div><span class="play" aria-hidden="true"></span></div>
+        </a>
+      </div>
+    </section>
     <div id="empty" hidden><h2>Oyun bulunamadı</h2><p>Başka bir oyun adı veya tür deneyebilirsin.</p><button type="button" id="reset">Tüm oyunları göster</button></div>
   </main>
 </body>

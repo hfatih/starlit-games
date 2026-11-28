@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122623">
+  <meta name="description" content="Bant Ustası’nda matbaa etiketleri baskı çerçevesinden geçerken doğru damgayı vur.">
+  <title>Bant Ustası · Starlit Games</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html">← Oyun salonu</a>
+    <span>Starlit Games</span>
+  </header>
+  <main class="workshop">
+    <div class="intro">
+      <div>
+        <h1>Bant Ustası</h1>
+        <p>Etiketin ortası baskı çizgisine geldiğinde üzerindeki şeklin damgasına bas.</p>
+      </div>
+      <div class="best"><span>Rekor</span><strong id="best">0</strong></div>
+    </div>
+
+    <section class="machine" aria-label="Baskı makinesi">
+      <div class="readout">
+        <dl>
+          <div><dt>Puan</dt><dd id="score">0</dd></div>
+          <div><dt>Sağlam baskı</dt><dd id="printed">0 / 18</dd></div>
+          <div><dt>Tempo</dt><dd id="tempo">Yavaş</dd></div>
+        </dl>
+        <button type="button" id="pause" class="pause" disabled>Duraklat</button>
+      </div>
+      <div class="stage" id="stage" data-press="idle" aria-hidden="true">
+        <div class="machine-panel"></div>
+        <div class="machine-panel panel-right"></div>
+        <div class="press">
+          <div class="press-body"><span></span><span></span></div>
+          <div class="press-rod"></div>
+          <div class="press-face"></div>
+        </div>
+        <div class="belt"><div class="rollers"></div></div>
+        <div class="window"></div>
+        <div class="guide"></div>
+        <div class="cards" id="cards"></div>
+        <div class="belt-edge"></div>
+        <span class="baskici">BASKI ÇİZGİSİ</span>
+        <span class="direction">← BANT</span>
+      </div>
+      <div class="machine-footer">
+        <p id="feedback" role="status" aria-live="polite">Bir vardiyada 18 etiket var. Bant iki kez hızlanır.</p>
+        <button type="button" id="start" class="start">Vardiyayı başlat</button>
+      </div>
+    </section>
+
+    <div class="stamps" role="group" aria-label="Damgalar">
+      <button type="button" class="stamp" data-shape="circle" aria-keyshortcuts="1" disabled>
+        <span class="shape" aria-hidden="true"></span><span>Daire</span><kbd aria-hidden="true">1</kbd>
+      </button>
+      <button type="button" class="stamp" data-shape="triangle" aria-keyshortcuts="2" disabled>
+        <span class="shape" aria-hidden="true"></span><span>Üçgen</span><kbd aria-hidden="true">2</kbd>
+      </button>
+      <button type="button" class="stamp" data-shape="square" aria-keyshortcuts="3" disabled>
+        <span class="shape" aria-hidden="true"></span><span>Kare</span><kbd aria-hidden="true">3</kbd>
+      </button>
+    </div>
+    <p class="help">Damgalara dokun veya 1, 2, 3 tuşlarını kullan. Kusursuz zamanlama ve art arda baskılar daha çok puan kazandırır.</p>
+  </main>
+</body>
+</html>
