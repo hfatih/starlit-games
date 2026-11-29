@@ -4,7 +4,7 @@ Starlit Games, 40 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonund
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
-| [SÖKÜK](oyun/sokuk/index.html) | Gümüş iğneyle iki ilmek arasına ip ger, üç yaratığı doğru anda kilime dik. Son düğümü atıp kendi dokumana adını ver. |
+| [SÖKÜK](oyun/sokuk/index.html) | Gümüş iğneyle iki ilmek arasına ip ger, üç yaratığı doğru anda kilime dik. Son düğümü atıp kendi dokumana adını ver. [Tek dosyalık oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/sokuk.zip) |
 | [Kumun Hafızası](oyun/kumun-hafizasi/index.html) | Çöl rasathanesinin 12 odasında geçmiş adımlarını yankıya dönüştür, aynaları çevir ve güneş mühürlerini topla. [Sefer rehberi](oyun/kumun-hafizasi/README.md) |
 | [Turboverse Grand Prix](oyun/turboverse-grand-prix/play/index.html) | Kartını seç, virajlarda turbo kazan ve dört etaplı kupalarda yarış. [Oyun kılavuzu](oyun/turboverse-grand-prix/README.md) |
 | [Bulut Madeni](oyun/bulut-madeni/index.html) | Uçan adalarda maden çıkar ve ekipmanını geliştir. Altı 3B gök bölgesinde 60 seviye ilerle. |
