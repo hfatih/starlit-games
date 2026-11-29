@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#25224a">
+  <meta name="description" content="Gökyüzü adalarında maden çıkar, ekipmanını geliştir ve yeni adaların kilidini aç. Bulut Madeni, 60 seviyelik özgün bir 3D web oyunu.">
+  <title>Bulut Madeni — Starlit Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Bulut Madeni">
+    <canvas id="game-canvas" tabindex="0" aria-label="Bulut Madeni 3D oyun alanı"></canvas>
+    <div class="scene-shade" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <a id="portal-back" href="../../index.html"><span aria-hidden="true">←</span> Starlit Games</a>
+        <div class="wordmark"><span class="brand-gem" aria-hidden="true"></span> Bulut Madeni</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="sound-btn" class="button top-button" aria-pressed="false" aria-label="Sesi kapat">
+          <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Ses</span>
+        </button>
+        <button type="button" id="help-btn" class="button top-button" aria-label="Nasıl oynanır?"><span class="help-mark" aria-hidden="true">?</span><span>Yardım</span></button>
+      </div>
+    </header>
+
+    <section id="start-menu" class="start-menu" aria-labelledby="game-title">
+      <div class="intro">
+        <h1 id="game-title">Bulut<br><span>Madeni</span></h1>
+        <p>Gökyüzü adalarında maden çıkar. Kazmanı ve çantanı geliştir, seviye atladıkça yeni adalara uç.</p>
+        <button type="button" id="start-btn" class="button primary"><span>Madene in</span><span class="arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section id="hud" class="hud hidden" aria-label="Madenci göstergeleri">
+      <div class="stats">
+        <div class="stat level-stat">
+          <div class="level-number"><span>Seviye</span> <strong id="level">1</strong></div>
+          <div class="xp">
+            <div class="xp-label"><b id="xp-value">0 / 60 TP</b></div>
+            <div class="meter" aria-hidden="true"><i id="xp-fill"></i></div>
+          </div>
+        </div>
+        <div class="stat currency-stat">
+          <span class="coin-mark" aria-hidden="true"></span>
+          <div><span class="stat-label">Altın</span><strong id="coins">0</strong></div>
+        </div>
+        <div class="stat bag-stat">
+          <span class="bag-mark" aria-hidden="true"></span>
+          <div><span class="stat-label">Çanta</span><strong id="bag">0 / 12</strong></div>
+        </div>
+      </div>
+
+      <div class="location">
+        <span class="pin-mark" aria-hidden="true"></span>
+        <div><strong id="location">Başlangıç Adası</strong><p id="quest-label"></p></div>
+      </div>
+
+      <div id="board-marker" class="board-marker hidden" aria-hidden="true"></div>
+
+      <div id="node-hud" class="node-hud hidden">
+        <div class="node-status">
+          <div class="node-readout"><strong id="node-name"></strong><span id="node-health"></span></div>
+          <div class="meter" aria-hidden="true"><i id="node-health-fill"></i></div>
+          <p id="interaction-hint"></p>
+        </div>
+        <button type="button" id="action-btn" class="button primary action-btn" title="Kazmak için basılı tut (E)"><span>Kaz</span><kbd>E</kbd></button>
+      </div>
+
+      <nav class="hotbar" aria-label="Madenci menüleri">
+        <button type="button" class="button hot-button" id="sell-btn" title="Satış (F)"><span class="nav-icon coin-mark" aria-hidden="true"></span><span>Satış</span><kbd>F</kbd></button>
+        <button type="button" class="button hot-button" id="shop-btn" title="Dükkân (U)"><span class="nav-icon shop-mark" aria-hidden="true"></span><span>Dükkân</span><kbd>U</kbd></button>
+        <button type="button" class="button hot-button" id="contract-btn" title="Sözleşmeler (J)"><span class="nav-icon contract-mark" aria-hidden="true"></span><span>İşler</span><kbd>J</kbd></button>
+        <button type="button" class="button hot-button" id="map-btn" title="Ada haritası (G)"><span class="nav-icon map-mark" aria-hidden="true"></span><span>Harita</span><kbd>G</kbd></button>
+        <button type="button" class="button hot-button prestige-button" id="prestige-btn"><span class="nav-icon star-mark" aria-hidden="true"></span><span>Ustalık</span></button>
+      </nav>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Dokunmatik kontroller">
+        <div id="touch-stick" class="touch-stick" aria-label="Hareket kumandası"><div id="touch-knob" class="touch-knob"></div></div>
+        <div class="touch-actions">
+          <button type="button" id="touch-jump" class="touch-button">Zıpla</button>
+          <button type="button" id="touch-action" class="touch-button touch-primary" aria-label="Kazmak için basılı tut">Kaz</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="toast" class="toast hidden" role="status" aria-live="polite"></p>
+
+    <section id="help-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="dialog">
+        <div class="dialog-head">
+          <h2 id="help-title">Nasıl oynanır?</h2>
+          <button type="button" class="button close-button" id="help-close" aria-label="Yardımı kapat">×</button>
+        </div>
+        <p class="dialog-copy">Bir madene yaklaş ve kaz. Çantan dolduğunda satış noktasına git. Kazandığın altınla dükkândan ekipman alabilirsin.</p>
+        <dl class="controls">
+          <div><dt>Yürü</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span>veya ok tuşları</span></dd></div>
+          <div><dt>Kamerayı çevir</dt><dd><kbd>Q</kbd> <kbd>R</kbd> <span>veya sağ tuşla sürükle</span></dd></div>
+          <div><dt>Zıpla</dt><dd><kbd>Boşluk</kbd></dd></div>
+          <div><dt>Kaz</dt><dd><kbd>E</kbd> <span>tuşunu basılı tut veya madene tıkla</span></dd></div>
+          <div><dt>Satış, dükkân, işler ve harita</dt><dd><kbd>F</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>G</kbd></dd></div>
+          <div><dt>Sesi aç veya kapat</dt><dd><kbd>M</kbd></dd></div>
+        </dl>
+        <p class="touch-tip">Sol kumandayla yürü. Bakmak için sağ tarafı sürükle. Kaz düğmesini basılı tutarak maden çıkar.</p>
+      </div>
+    </section>
+
+    <section id="sell-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sell-title">
+      <div class="dialog">
+        <div class="dialog-head"><h2 id="sell-title">Maden satışı</h2><button type="button" class="button close-button" id="sell-close" aria-label="Satışı kapat">×</button></div>
+        <div id="sell-content" class="menu-content"></div>
+      </div>
+    </section>
+
+    <section id="shop-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="dialog">
+        <div class="dialog-head"><h2 id="shop-title">Ekipman dükkânı</h2><button type="button" class="button close-button" id="shop-close" aria-label="Dükkânı kapat">×</button></div>
+        <div id="shop-content" class="menu-content"></div>
+      </div>
+    </section>
+
+    <section id="contract-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="contract-title">
+      <div class="dialog">
+        <div class="dialog-head"><h2 id="contract-title">Sözleşmeler</h2><button type="button" class="button close-button" id="contract-close" aria-label="Sözleşmeleri kapat">×</button></div>
+        <div id="contract-content" class="menu-content"></div>
+      </div>
+    </section>
+
+    <section id="map-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="map-title">
+      <div class="dialog">
+        <div class="dialog-head"><h2 id="map-title">Ada haritası</h2><button type="button" class="button close-button" id="map-close" aria-label="Haritayı kapat">×</button></div>
+        <div id="map-content" class="menu-content"></div>
+      </div>
+    </section>
+
+    <section id="prestige-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="prestige-title">
+      <div class="dialog compact">
+        <div class="dialog-head"><h2 id="prestige-title">Ustalık</h2><button type="button" class="button close-button" id="prestige-close" aria-label="Ustalığı kapat">×</button></div>
+        <div id="prestige-content" class="menu-content"></div>
+      </div>
+    </section>
+
+    <section id="webgl-error" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="error-title">
+      <div class="dialog compact">
+        <div class="dialog-head"><h2 id="error-title">3D sahne açılamadı</h2></div>
+        <p class="dialog-copy">Bulut Madeni, WebGL 2 gerektirir. Tarayıcı ayarlarından donanım hızlandırmayı açıp sayfayı yenileyebilirsin.</p>
+      </div>
+    </section>
+    <noscript><div class="overlay"><div class="dialog compact"><h2>JavaScript gerekli</h2><p class="dialog-copy">Oyunu başlatmak için tarayıcında JavaScript’i aç.</p></div></div></noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

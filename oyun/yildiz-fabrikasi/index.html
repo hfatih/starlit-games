@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Kendi yörünge tesisini kur. Beş üretim hattını bağla, 40 sözleşmeyi tamamla ve yapay bir yıldız yak.">
+  <title>Yıldız Fabrikası — Starlit Games</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181c29'/%3E%3Cpath d='M16 4l2.4 9.6L28 16l-9.6 2.4L16 28l-2.4-9.6L4 16l9.6-2.4z' fill='%23ffc667'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <a class="back-link" href="../../index.html" aria-label="Starlit Games ana sayfası" title="Starlit Games ana sayfası">←</a>
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div class="brand-copy">
+        <span class="identity-label">Starlit Games</span>
+        <strong>Yıldız Fabrikası</strong>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="credit-pill" title="İstasyon kredileri"><span aria-hidden="true">◇</span> <strong id="credits">0</strong><span>Kredi</span></div>
+      <button class="button icon-button" id="sound" type="button" aria-label="Sesi kapat" title="Sesi kapat">♪</button>
+      <button class="button icon-button" id="guide" type="button" aria-label="Oyun rehberi" title="Oyun rehberi">?</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="dashboard">
+      <section class="scene panel" aria-labelledby="title">
+        <div class="scene-top">
+          <div>
+            <span class="eyebrow">Yörünge üretim tesisi</span>
+            <h1 id="title">Yıldız Fabrikası</h1>
+            <p>Bir asteroitten bir yıldıza.</p>
+          </div>
+          <span class="status-pill" id="station-status">El kumandası</span>
+        </div>
+        <div class="factory-view">
+          <canvas id="factoryCanvas" role="img" aria-label="Gezegenin yörüngesindeki üretim üssü"></canvas>
+          <div class="scene-coordinates" aria-hidden="true"><span>AF-07</span><span>82.45° YÖRÜNGE</span></div>
+          <div class="scene-readout" aria-hidden="true"><span id="scene-line-count">0/5</span> FAAL HAT</div>
+        </div>
+        <div class="scene-bottom">
+          <button class="manual-button" id="mine" data-action="manual" data-id="ore" type="button"><span aria-hidden="true">⬡</span><strong>Cevher topla</strong><kbd>M</kbd></button>
+          <div class="manual-copy"><strong id="gather-rate">+3 cevher</strong><span>Elle sondaj</span></div>
+        </div>
+      </section>
+
+      <section class="mission panel" aria-labelledby="mission-label">
+        <div class="section-heading">
+          <div><span class="eyebrow">Sefer</span><h2 id="mission-label">Sözleşme</h2></div>
+          <strong class="level-meta" id="level-meta">01 <span>/ 40</span></strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Sefer ilerlemesi" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="progress-fill" id="campaign-progress"></div></div>
+        <div id="mission-content"></div>
+      </section>
+    </div>
+
+    <section class="resources" id="resources" aria-label="Depo"></section>
+
+    <section class="workshop panel" aria-labelledby="workshop-label">
+      <div class="section-heading">
+        <div><span class="eyebrow">İstasyon yönetimi</span><h2 id="workshop-label">Kontrol merkezi</h2></div>
+        <div class="tabs" role="tablist" aria-label="Kontrol merkezi">
+          <button type="button" id="tab-production" role="tab" data-tab="production" aria-selected="true" aria-controls="workshop-content">Üretim</button>
+          <button type="button" id="tab-tech" role="tab" data-tab="tech" aria-selected="false" aria-controls="workshop-content" tabindex="-1">Araştırma</button>
+          <button type="button" id="tab-trade" role="tab" data-tab="trade" aria-selected="false" aria-controls="workshop-content" tabindex="-1">Pazar</button>
+          <button type="button" id="tab-records" role="tab" data-tab="records" aria-selected="false" aria-controls="workshop-content" tabindex="-1">Kayıtlar</button>
+        </div>
+      </div>
+      <div id="workshop-content" role="tabpanel" aria-labelledby="tab-production"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Yıldız Fabrikası</span>
+      <span id="save-status">İlerleme bu tarayıcıda kaydedilir</span>
+      <button class="button" id="settings" type="button">Kayıt seçenekleri</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dialog" id="guide-dialog">
+    <form method="dialog">
+      <div class="section-heading"><h2>İstasyon rehberi</h2><button class="button dialog-close" aria-label="Rehberi kapat">×</button></div>
+      <ol>
+        <li><strong>Cevher çıkar.</strong> Cevher topla düğmesini veya <kbd>M</kbd> tuşunu kullan.</li>
+        <li><strong>Sözleşmeyi teslim et.</strong> Gerekli ürünleri depoda biriktir. Teslimler kredi kazandırır ve yeni tesisleri açar.</li>
+        <li><strong>Hatları otomatikleştir.</strong> Üretim sekmesinden tesis kur. Otomatik hatlar hammadde buldukça saniyede bir çalışır.</li>
+        <li><strong>Depoyu yönet.</strong> Sözleşme stoğunu koruma seçeneği açıkken otomatik hatlar elindeki teslim stokunu kullanmaz.</li>
+        <li><strong>Yörüngeye hükmet.</strong> Kırk sözleşmenin ardından üç aşamalı Sonsuz Fener projesini tamamla.</li>
+      </ol>
+      <p>Tesisler, tarayıcı kapalıyken en fazla iki saat daha üretim yapar.</p>
+      <div class="dialog-actions"><button class="primary-button">Anladım</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="settings-dialog">
+    <form method="dialog">
+      <div class="section-heading"><h2>Kayıt seçenekleri</h2><button class="button dialog-close" aria-label="Ayarları kapat">×</button></div>
+      <p>Yedeğini bu cihazda tutabilir veya başka bir tarayıcıya aktarabilirsin.</p>
+      <div class="dialog-actions">
+        <button type="button" class="button" id="export-save">Yedeği indir</button>
+        <button type="button" class="button" id="import-save">Yedek yükle</button>
+        <input type="file" id="save-file" accept=".json,application/json" hidden>
+        <button type="button" class="button" id="ask-reset">Yeni sefer başlat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="reset-dialog">
+    <form method="dialog">
+      <h2>Yeni sefer başlat?</h2>
+      <p>Mevcut sefer bu tarayıcıdan silinecek. Önce kayıt seçeneklerinden yedeğini indirebilirsin.</p>
+      <div class="dialog-actions"><button class="button" value="cancel" autofocus>Vazgeç</button><button class="primary-button" value="reset">Yeni sefer</button></div>
+    </form>
+  </dialog>
+  <noscript>Bu oyun çalışmak için JavaScript gerektirir.</noscript>
+</body>
+</html>

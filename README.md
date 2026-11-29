@@ -1,9 +1,11 @@
 # Starlit Games
 
-On bir Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+On üç Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Bulut Madeni](oyun/bulut-madeni/index.html) | Uçan adalarda maden çıkar ve ekipmanını geliştir. Altı 3B gök bölgesinde 60 seviye ilerle. |
+| [Yıldız Fabrikası](oyun/yildiz-fabrikasi/index.html) | Yörüngede üretim hatları kur, siparişleri tamamla ve üretimi otomatikleştir. 40 seviye boyunca fabrikanı büyüt. |
 | [Gece Panayırı](oyun/gece-panayiri/index.html) | Paletleri kullanarak fenerleri ve dönme dolabı yak, üç toplu finale ulaş. Klasik veya 90 saniyelik modda oynanır. [Masa rehberi](oyun/gece-panayiri/README.md) |
 | [Yağmur Bahçesi](oyun/yagmur-bahcesi/index.html) | 3B botanik bahçelerinde kanalları döndürerek yağmur suyunu bitkilere ulaştır. On iki bölümde bahçeleri canlandır. |
 | [Kuzey / Sıfır](oyun/kuzey-sifir/index.html) | Hover aracıyla buz uydusunu keşfet, dört enerji çekirdeğini topla ve fırtına bastırmadan tahliye noktasına ulaş. Klavye ve dokunmatik kontrolleri destekler. |
