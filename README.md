@@ -1,9 +1,10 @@
 # Starlit Games
 
-Starlit Games, 39 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 40 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Gece Bahçesi](oyun/gece-bahcesi/dist/index.html) | Cam serada ışıldayan bitkiler yetiştir, ay aynasını yönlendir ve çekirdeği yedi robot dalgası boyunca koru. [Oyun rehberi](oyun/gece-bahcesi/README.md) |
 | [Kumun Hafızası](oyun/kumun-hafizasi/index.html) | Çöl rasathanesinin 12 odasında geçmiş adımlarını yankıya dönüştür, aynaları çevir ve güneş mühürlerini topla. [Sefer rehberi](oyun/kumun-hafizasi/README.md) |
 | [Turboverse Grand Prix](oyun/turboverse-grand-prix/play/index.html) | Kartını seç, virajlarda turbo kazan ve dört etaplı kupalarda yarış. [Oyun kılavuzu](oyun/turboverse-grand-prix/README.md) |
 | [Bulut Madeni](oyun/bulut-madeni/index.html) | Uçan adalarda maden çıkar ve ekipmanını geliştir. Altı 3B gök bölgesinde 60 seviye ilerle. |
