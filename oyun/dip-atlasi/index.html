@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0d272b" />
+    <meta
+      name="description"
+      content="Dip Atlası'nda bir araştırma denizaltısına kaptanlık et. Altı derin deniz sahasını tara ve kayıp seferin izini sür."
+    />
+    <title>Dip Atlası · Starlit Games</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="assets/derinlik.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="data.js" defer></script>
+    <script src="expedition.js" defer></script>
+    <script src="sea.js" defer></script>
+    <script src="instruments.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main id="game">
+      <section id="title-screen" class="screen cover">
+        <header class="mast">
+          <a class="brand" href="../../index.html"
+            ><span class="brandmark" aria-hidden="true">✦</span> Starlit Games</a
+          ><button class="bare sound" data-action="sound"></button>
+        </header>
+        <div class="title-copy">
+          <div class="kicker"><i></i> Derin deniz keşif oyunu</div>
+          <h1>Dip <br />Atlası<span>.</span></h1>
+          <p>
+            On bir yıldır sessiz olan bir hidrofon yeniden ötüyor. Denizaltına bin ve kayıp seferin
+            izini sür.
+          </p>
+          <div class="actions">
+            <button id="play" data-action="play" class="primary">
+              <span class="triangle"></span><span id="play-label">Sefere başla</span></button
+            ><button class="glass-btn" data-action="help">Seyir rehberi</button>
+          </div>
+        </div>
+        <footer class="route-strip">
+          <div class="strip-label">
+            <span class="kicker">Dalış rotası</span
+            ><span class="strip-caption">Ege geçidinden hadal eşiğine</span>
+          </div>
+          <div id="route-preview" class="route-points"></div>
+        </footer>
+      </section>
+      <section id="harbor" class="screen harbor" hidden>
+        <header class="mast">
+          <button data-action="title" class="brand bare">
+            <span class="brandmark">✦</span> Dip Atlası
+          </button>
+          <div class="top-tools">
+            <span id="credit-head"></span
+            ><button data-action="settings" class="glass-btn small">Ayarlar</button>
+          </div>
+        </header>
+        <div class="harbor-scroll">
+          <div class="harbor-inner">
+            <div class="kicker"><i></i> Yüzey istasyonu</div>
+            <h2>Demir Limanı</h2>
+            <nav class="tabs" id="harbor-tabs" aria-label="Liman bölümleri"></nav>
+            <div id="harbor-content"></div>
+          </div>
+        </div>
+      </section>
+      <section id="dive" class="screen dive" hidden aria-label="Dalış sahası">
+        <canvas id="sea" aria-label="Denizaltının ve keşif sahasının yandan görünümü"></canvas>
+        <div class="dive-top">
+          <div class="dive-name">
+            <span id="dive-site" class="kicker"></span><b id="mission"></b>
+          </div>
+          <div class="top-tools">
+            <button data-action="chart" class="hud-button">Harita <kbd>M</kbd></button
+            ><button data-action="pause" class="hud-button" aria-label="Duraklat">
+              <span class="pause-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="readout"><span>Derinlik</span><strong id="depth">0 m</strong></div>
+          <div class="meters" id="meters"></div>
+        </div>
+        <div class="course" id="course"></div>
+        <div class="notice" id="notice" aria-live="polite"></div>
+        <div class="interact-wrap">
+          <button data-action="use" id="interact" class="interact" hidden></button>
+        </div>
+        <div class="touch-pad" aria-label="Yön kumandası">
+          <button data-dir="up" aria-label="Yukarı">▲</button
+          ><button data-dir="left" aria-label="Sola">◀︎</button
+          ><button data-dir="down" aria-label="Aşağı">▼</button
+          ><button data-dir="right" aria-label="Sağa">▶︎</button>
+        </div>
+        <div class="dive-bottom">
+          <div class="helm" id="helm-label"></div>
+          <div class="instrument-row">
+            <button class="hud-button" data-action="ping">Sonar <kbd>Q</kbd></button
+            ><button class="hud-button" data-action="robot" id="robot"></button
+            ><button class="hud-button" data-action="reserve" id="reserve">
+              Yedek tüp <kbd>R</kbd></button
+            ><button class="hud-button touch-boost" data-dir="boost">İtki</button>
+          </div>
+        </div>
+      </section>
+      <div id="modal" class="veil" hidden>
+        <section
+          id="sheet"
+          class="sheet"
+          role="dialog"
+          aria-modal="true"
+          tabindex="-1"
+          aria-labelledby="modal-title"
+        ></section>
+      </div>
+      <p id="storage-alert" role="status" hidden>
+        Kayıt alanına erişilemedi. Bu oturumdaki ilerlemen bellekte tutuluyor.
+      </p>
+    </main>
+  </body>
+</html>

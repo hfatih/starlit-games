@@ -55,6 +55,7 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 .game[data-genre="bulmaca"] {--chip:#9cddfb}
 .game[data-genre="yonetim"] {--chip:#aee39e}
 .game[data-genre="korku"] {--chip:#e8a775}
+.game[data-genre="kesif"] {--chip:#81d6ca}
 .caption {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px 19px;border-top:1px solid var(--line)}
 .caption h2 {font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.05;letter-spacing:-.014em}
 .caption p {font-size:.88rem;line-height:1.45;color:var(--soft);margin-top:5px}

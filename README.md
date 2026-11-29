@@ -1,9 +1,10 @@
 # Starlit Games
 
-Altı Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Yedi Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Dip Atlası](oyun/dip-atlasi/index.html) | Denizaltıyla altı sahayı keşfet, istasyon bulmacalarını çöz ve kayıp seferin kayıtlarını limana getir. [Seyir rehberi](oyun/dip-atlasi/README.md) |
 | [Afterlight: The Last Haven](oyun/afterlight/index.html) | Açık dünyada erzak topla, kamp kur, hayatta kalanları bir araya getir ve sürülere karşı savun. Masaüstünde klavye ve fareyle oynanır. |
 | [Echo Station](oyun/echo-station/index.html) | Terk edilmiş araştırma istasyonunda gücü geri getir ve tahliye mekiğine ulaş. Masaüstünde klavye ve fareyle oynanır. |
 | [Kıvılcım Ekspresi](oyun/kivilcim-ekspresi/index.html) | Üç rayda bariyerlerden kaç, kristalleri topla ve 60 saniyede son durağa ulaş. |
