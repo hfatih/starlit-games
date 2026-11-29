@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100f1c">
+  <meta name="description" content="Turboverse Grand Prix. Günbatımı Sahili'nden neon metropollere uzanan özgün 3D kart yarışı.">
+  <title>Turboverse Grand Prix · Starlit Games</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="mast-inner">
+      <button class="brand" data-open="home" aria-label="Starlit Games yarış merkezi">
+        <svg class="brand-symbol" viewBox="0 0 52 42" aria-hidden="true"><path d="m1 29 13-20h8L9 29zm10 5L30 4h10L21 34zm13 2L45 4h7L31 36z" fill="currentColor"/><path d="m29 32 7-11h12l-7 11z" fill="#ff795b"/></svg>
+        <span>STARLIT <b>GAMES</b></span>
+      </button>
+      <nav class="primary-nav" aria-label="Gezinme">
+        <button data-open="home" class="current"><i data-icon="flag"></i> Yarış merkezi</button>
+        <button data-open="garage"><i data-icon="wrench"></i> Garaj</button>
+        <button id="collection-toggle" aria-expanded="false" aria-controls="collection-menu"><i data-icon="layers"></i> Koleksiyon</button>
+      </nav>
+      <div class="mast-actions">
+        <button class="balance" data-open="stats" title="İstatistikler ve kazanç"><i data-icon="coin"></i><span id="balance">0</span></button>
+        <span class="mast-rule"></span>
+        <button id="sound-btn" class="icon-btn" aria-label="Sesi kapat" title="Sesi kapat"><i data-icon="volume"></i></button>
+        <button class="icon-btn" data-open="settings" aria-label="Ayarlar" title="Ayarlar"><i data-icon="settings"></i></button>
+      </div>
+      <div id="collection-menu" class="collection-menu" hidden>
+        <button data-open="drivers"><i data-icon="helmet"></i>Pilotlar</button>
+        <button data-open="tracks"><i data-icon="road"></i>Pistler</button>
+        <button data-open="stats"><i data-icon="bars"></i>İstatistikler</button>
+        <button data-open="achievements"><i data-icon="cup"></i>Başarımlar</button>
+        <button data-open="tutorial"><i data-icon="gamepad"></i>Sürüş rehberi</button>
+        <button data-open="credits"><i data-icon="star"></i>Jenerik</button>
+      </div>
+    </div>
+  </header>
+  <main id="lobby" class="lobby">
+    <section id="hero" class="hero" aria-labelledby="game-title">
+      <div class="hero-art"></div>
+      <canvas id="attract-canvas" class="attract-canvas" hidden aria-label="Canlı pist kamerası"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <span class="hero-kicker"><i data-icon="flag"></i> ARCADE KART YARIŞI</span>
+        <h1 id="game-title"><span>TURBOVERSE</span><strong>GRAND PRIX</strong></h1>
+        <p>Drift yap, turboyu ateşle, podyuma çık.</p>
+        <div class="hero-buttons">
+          <button class="start-button" id="quick-start"><i data-icon="play"></i> Yarışa başla</button>
+          <button class="how-button" data-open="tutorial"><i data-icon="gamepad"></i> Nasıl oynanır?</button>
+        </div>
+      </div>
+      <button id="track-camera" class="track-tag" title="Pist kamerasını aç"><i data-icon="pin"></i><span>GÜNBATIMI SAHİLİ</span><i data-icon="camera"></i></button>
+    </section>
+    <section class="mode-section" aria-labelledby="mode-heading">
+      <div class="section-heading">
+        <h2 id="mode-heading"><b class="speed-mark" aria-hidden="true">///</b> Oyun modları</h2>
+        <div class="mode-pages"><span><b id="page-num">01</b> / 02</span><button id="mode-prev" aria-label="Önceki oyun modları"><i data-icon="left"></i></button><button id="mode-next" aria-label="Sonraki oyun modları"><i data-icon="right"></i></button></div>
+      </div>
+      <div id="mode-grid" class="mode-grid"></div>
+    </section>
+  </main>
+  <div id="panel-root" hidden></div>
+  <footer class="lobby-footer"><div class="footer-inner">
+    <div class="footer-controls"><i data-icon="keyboard"></i><span><kbd>WASD</kbd> Sürüş</span><span><kbd>SPACE</kbd> Drift</span><span><kbd>SHIFT</kbd> Eşya</span></div>
+    <button class="save-indicator" data-open="settings"><i></i> <span>Yerel kayıt</span></button>
+  </div></footer>
+</div>
+<div id="race-screen" hidden>
+  <canvas id="race-canvas" tabindex="-1" aria-label="Üç boyutlu yarış pisti"></canvas>
+  <div id="race-hud"></div><div id="race-overlay" hidden></div>
+</div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<noscript>Yarışı açmak için tarayıcında JavaScript’i etkinleştir.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body></html>

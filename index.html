@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14121d">
-  <meta name="description" content="Starlit Games oyun salonunda on üç bağımsız tarayıcı oyununu keşfet ve oyna.">
+  <meta name="description" content="Starlit Games oyun salonunda on dört bağımsız tarayıcı oyununu keşfet ve oyna.">
   <title>Oyun salonu · Starlit Games</title>
   <link rel="stylesheet" href="portal.css">
   <script defer src="portal.js"></script>
@@ -26,6 +26,7 @@
     <div class="tools">
       <div class="filters" role="group" aria-label="Oyun türü">
         <button type="button" data-filter="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-filter="yaris" aria-pressed="false">Yarış</button>
         <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
         <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
         <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
@@ -36,6 +37,10 @@
     </div>
     <p id="result-count" class="sr" role="status"></p>
     <div class="wall">
+      <a class="game" href="oyun/turboverse-grand-prix/play/index.html" data-genre="yaris">
+        <div class="poster"><img src="kapak/turboverse-grand-prix.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Yarış</span></div>
+        <div class="caption"><div><h2>Turboverse Grand Prix</h2><p>Kartını seç, virajlarda turbo biriktir ve kupayı kazan.</p></div><span class="play" aria-hidden="true"></span></div>
+      </a>
       <a class="game" href="oyun/bulut-madeni/index.html" data-genre="kesif">
         <div class="poster"><img src="kapak/bulut-madeni.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Keşif · 3B</span></div>
         <div class="caption"><div><h2>Bulut Madeni</h2><p>Uçan adalardan maden çıkar, ekipmanını geliştir ve altı gök bölgesini keşfet.</p></div><span class="play" aria-hidden="true"></span></div>
