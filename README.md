@@ -1,6 +1,6 @@
 # Starlit Games
 
-Yedi Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Sekiz Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
@@ -11,10 +11,11 @@ Yedi Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu aç
 | [Çatı Postası](oyun/cati-postasi/index.html) | Karganın mektubu hamle hakkı bitmeden teslim etmesi için çatılar arasında bir rota bul. |
 | [Kayıp Frekans](oyun/kayip-frekans/index.html) | Radyonun frekans ve genliğini ayarlayarak hedef dalgayı yakala. |
 | [Vapur İskelesi](oyun/vapur-iskelesi/index.html) | Gelen vapurları işaretlerine göre doğru iskeleye yönlendir. |
+| [Evergreen Valley](oyun/evergreen-valley/index.html) | Vadideki çiftliğini birinci şahıs gözünden işlet. Tohum ek, mahsulünü sula ve hasadını pazarda sat. |
 
 ## Oyna
 
-[Oyunları ZIP olarak indir](https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip). Dosyaları bir klasöre çıkar ve ana klasördeki `index.html` dosyasını aç. 3B oyunların kontrolleri ve derleme komutları kendi rehberlerinde yer alır. [Afterlight](oyun/afterlight/README.md) · [Echo Station](oyun/echo-station/README.md)
+[Oyunları ZIP olarak indir](https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip). Dosyaları bir klasöre çıkar ve ana klasördeki `index.html` dosyasını aç. 3B oyunların kontrolleri ve derleme komutları kendi rehberlerinde yer alır. [Afterlight](oyun/afterlight/README.md) · [Echo Station](oyun/echo-station/README.md) · [Evergreen Valley](oyun/evergreen-valley/README.md)
 
 GitHub Pages üzerinde yayımlamak için [Pages ayarlarında](https://github.com/hfatih/starlit-games/settings/pages) **Deploy from a branch** seçeneğini, ardından **main** dalını ve **/(root)** klasörünü seç.
 

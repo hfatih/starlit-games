@@ -1,0 +1,36 @@
+const drawings = {
+  play:'<path d="m6 3 14 9L6 21Z"/>',
+  sprout:'<path d="M12 21v-8M12 15C6 15 3 11 3 6c6 0 9 4 9 9Zm0-3c0-6 4-9 9-9 0 6-3 9-9 9Z"/>',
+  sprig:'<path d="m5 21 12-18M9 16c-4-1-5-4-4-7 3 1 5 3 4 7Zm3-5c-3-1-4-4-3-7 3 1 4 4 3 7Zm0 2c2-4 5-5 8-4-1 4-4 6-8 4Zm4-6c0-3 1-5 4-6 1 3-1 5-4 6Z"/>',
+  folder:'<path d="M3 8V5a1 1 0 0 1 1-1h5l2 3h9v3M2.5 10.2h19l-2.4 9H4.7Zm6-3.5H5"/>',
+  sliders:'<path d="M3 7h5m5 0h8M3 17h11m5 0h2"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/>',
+  credits:'<path d="M3 19v-2c0-3 3-5 6-5s6 2 6 5v2m1-7c3 .1 5 2 5 5v2"/><circle cx="9" cy="7" r="3"/><path d="M16 4a3 3 0 0 1 0 6"/>',
+  volume:'<path d="M3 9h4l5-5v16l-5-5H3Zm12-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  mute:'<path d="M3 9h4l5-5v16l-5-5H3Zm13 0 5 6m0-6-5 6"/>',
+  expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+  keyboard:'<rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M5 12h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M7 15h10"/>',
+  pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+  pines:'<path d="m1 17 5-8-2 1 4-7 4 7-2-1 5 8H1Zm7 0v4m5-9 3-5-1 1 3-5 3 6-2-1 4 7h-6m1 0v5"/>',
+  coins:'<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 2 4 4 10 2m-10-2v4c0 2 4 4 9 3m3-11v4"/><ellipse cx="17" cy="13" rx="4.5" ry="2.5"/><path d="M12.5 13v4c0 3.5 9 3.5 9 0v-4"/>',
+  map:'<path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15"/>',
+  pause:'<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+  journal:'<path d="M5 3h12a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Zm-.5 15.5C4.5 17 5.5 16 7 16h12M8 7h7m-7 3h4"/>',
+  bolt:'<path d="m13 2-9 12h7l-1 8 10-14h-7Z"/>',
+  hoe:'<path d="m4 21 11-15m-4-2 8 5 2 5-4-1-1-4"/>',
+  seed:'<path d="m6 6 11-3 4 13-11 5L4 8Zm1 3 11-3m-6 9c-1-3 1-5 4-6 1 3 0 5-4 6Z"/>',
+  water:'<path d="M7 10h9v9H7zm9 1 4-4 2 2-5 7M7 11C0 10 2 3 6 5c2 1 2 3 2 5m2-2V6a2 2 0 0 1 4 0v2"/>',
+  harvest:'<path d="m4 21 7-8m-2 2 2 2m-1-5c6 2 11-3 10-10 4 7-1 17-10 13"/>',
+  hand:'<path d="M7 13V7c0-2 3-2 3 0v4-7c0-2 3-2 3 0v7-6c0-2 3-2 3 0v6-4c0-2 3-2 3 0v7c0 5-2 8-6 8-3 0-5-2-7-5l-3-4c-1-2 1-4 3-2Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  cloud:'<path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11Z"/>',
+  rain:'<path d="M6 15a5 5 0 0 1 0-10 6 6 0 0 1 11 1 4.5 4.5 0 0 1 1 9M7 17l-1 3m6-3-1 3m6-3-1 3"/>',
+  snow:'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',
+  moon:'<path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',
+  close:'<path d="m6 6 12 12m0-12L6 18"/>', save:'<path d="M4 3h13l4 4v14H3V3Zm3 0v7h10V3m-10 18v-7h10v7"/>',
+  file:'<path d="M5 2h9l5 5v15H5Zm9 0v6h5m-10 5h6m-6 4h6"/>',
+  exit:'<path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/>'
+}
+export function icon(id) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (drawings[id] || '') + '</svg>'
+}
