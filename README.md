@@ -1,9 +1,10 @@
 # Starlit Games
 
-Dokuz Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+On Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Yağmur Bahçesi](oyun/yagmur-bahcesi/index.html) | 3B botanik bahçelerinde kanalları döndürerek yağmur suyunu bitkilere ulaştır. On iki bölümde bahçeleri canlandır. |
 | [Kuzey / Sıfır](oyun/kuzey-sifir/index.html) | Hover aracıyla buz uydusunu keşfet, dört enerji çekirdeğini topla ve fırtına bastırmadan tahliye noktasına ulaş. Klavye ve dokunmatik kontrolleri destekler. |
 | [Dip Atlası](oyun/dip-atlasi/index.html) | Denizaltıyla altı sahayı keşfet, istasyon bulmacalarını çöz ve kayıp seferin kayıtlarını limana getir. [Seyir rehberi](oyun/dip-atlasi/README.md) |
 | [Afterlight: The Last Haven](oyun/afterlight/index.html) | Açık dünyada erzak topla, kamp kur, hayatta kalanları bir araya getir ve sürülere karşı savun. Masaüstünde klavye ve fareyle oynanır. |

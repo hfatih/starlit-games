@@ -1,0 +1,83 @@
+#fallback-grid {
+  --tile-stroke: #85775a;
+  --water: #207d8a;
+  display: grid;
+  width: min(90%, 500px);
+  max-height: 88%;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-size), minmax(0, 1fr));
+  gap: clamp(2px, .58vw, 6px);
+  padding: clamp(6px, 1.3vw, 16px);
+  border: 1px solid #63785040;
+  border-radius: 13px;
+  background: #b8bd906b;
+  box-shadow: 0 16px 45px #354d2940, inset 0 0 0 4px #ebe4c6bb;
+}
+#fallback-grid[hidden], #fallback-grid.hidden { display: none; }
+.fallback-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #bd9c73;
+  border-radius: 6px;
+  background: linear-gradient(152deg, #e8cc9f, #d3ae7f);
+  box-shadow: inset 0 1px 0 #fff9;
+  color: #564733;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fallback-tile:hover { background: #eed1a1; }
+.fallback-tile.selected { box-shadow: inset 0 0 0 2px #315c41, 0 0 0 1px #f9f2d5; z-index: 1; }
+.fallback-tile:focus-visible { outline: 3px solid #255a4a; outline-offset: 2px; z-index: 2; }
+.fallback-tile.hinted { box-shadow: inset 0 0 0 3px #9b450d, 0 0 0 1px #f7e7c2; }
+.fallback-tile.fixed { cursor: default; }
+.fallback-tile[data-type=empty] {
+  border-color: #a8af7c80;
+  background: #bac58f;
+}
+.fallback-tile[data-type=rock] {
+  border-color: #a9ae8c;
+  background: #c4c6a5;
+  color: #687158;
+}
+.fallback-tile[data-type=flower] { background: #ead8a9; }
+.fallback-tile[data-type=flower] .tile-symbol { color: #7d644b; }
+.fallback-tile[data-type=flower].wet .tile-symbol { color: #ac4937; }
+.fallback-tile[data-type=spring] { background: #c4d8bc; }
+.fallback-tile[data-type=spring] .tile-symbol { color: #1d6978; }
+.tile-symbol {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(12px, 4vmin, 32px);
+  line-height: 1;
+  text-shadow: 0 1px 0 #fff9;
+}
+.pipe-segment {
+  position: absolute;
+  display: none;
+  left: 41%;
+  width: 18%;
+  height: 53%;
+  border-radius: 4px;
+  background: var(--tile-stroke);
+  transform-origin: 50% 3%;
+  top: 48%;
+  z-index: 1;
+  pointer-events: none;
+}
+.pipe-segment.connected { display: block; }
+.pipe-0 { transform: rotate(180deg); }
+.pipe-1 { transform: rotate(-90deg); }
+.pipe-3 { transform: rotate(90deg); }
+.fallback-tile.wet .pipe-segment { background: var(--water); }
+.fallback-tile .pipe-segment.leaking { background: #9f4b33; }
+@media (max-width: 500px) {
+  #fallback-grid { width: min(94%, 355px); }
+}
+#scene:not(.ready) {
+  background: #c9d2ae url("./cover.webp") center / cover no-repeat;
+}

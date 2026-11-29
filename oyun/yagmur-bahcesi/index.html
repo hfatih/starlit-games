@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e7">
+  <meta name="description" content="Su kanallarını döndür, çiçeklerin hepsine su ulaştır ve on iki bahçeyi canlandır. 3D bahçe bulmacası.">
+  <title>Yağmur Bahçesi — Starlit Games</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./fallback.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a id="portal-back" class="back-link" href="../../index.html"><span aria-hidden="true">←</span> Starlit Games</a>
+      <div class="top-actions">
+        <button type="button" class="button top-button" id="view-btn" aria-pressed="false">2B görünüm</button>
+        <button type="button" class="button top-button" id="sound-btn" aria-pressed="false" aria-label="Sesi aç">
+          <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Ses</span>
+        </button>
+        <button type="button" class="button top-button" id="help-btn" aria-label="Nasıl oynanır?"><span class="help-mark" aria-hidden="true">?</span><span>Nasıl oynanır?</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="garden">
+    <div class="title-row">
+      <div class="title-mark" aria-hidden="true"><span></span><i></i></div>
+      <div>
+        <h1>Yağmur Bahçesi</h1>
+        <p class="intro">Su kanallarını döndür ve bahçeyi çiçeklendir.</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="board panel" aria-label="Bahçe oyun alanı">
+        <div id="scene" class="scene">
+          <canvas id="game-canvas" tabindex="0" hidden aria-label="3D bahçe. Ok tuşlarıyla kare seç. Enter veya boşluk tuşuyla kanalı döndür."></canvas>
+          <div id="fallback-grid" class="fallback-grid hidden" role="group" aria-label="Bahçe kareleri"></div>
+        </div>
+        <div class="board-toolbar">
+          <div class="toolbar-actions">
+            <button type="button" class="button" id="undo-btn" title="Geri al (Z)"><span class="tool-icon" aria-hidden="true">↶</span><span>Geri al</span></button>
+            <button type="button" class="button" id="reset-btn" title="Baştan başla (R)"><span class="tool-icon" aria-hidden="true">↻</span><span>Baştan başla</span></button>
+            <button type="button" class="button hint-button" id="hint-btn" title="İpucu (H)"><span class="hint-mark" aria-hidden="true"></span><span>İpucu</span></button>
+          </div>
+          <span class="desktop-instruction">Döndürmek için dokun veya tıkla</span>
+        </div>
+        <p id="fallback-note" class="fallback-note hidden">Kareleri seçerek kanalları döndür.</p>
+      </section>
+
+      <aside class="journal" aria-label="Bahçe rehberi">
+        <section class="panel level-panel" aria-labelledby="level-name">
+          <div class="chapter-line"><span id="level-number">Bahçe 01</span><span class="chapter-line-rule" aria-hidden="true"></span></div>
+          <h2 id="level-name">İlk Bahçe</h2>
+          <p id="level-description" class="level-description">Kaynaktan çıkan suyu çiçeklere ulaştır.</p>
+          <dl class="metrics">
+            <div><dt>Hamle</dt><dd id="moves">0</dd></div>
+            <div><dt>Çiçek</dt><dd id="flowers">0</dd></div>
+            <div><dt>Sızıntı</dt><dd id="leaks">0</dd></div>
+          </dl>
+          <p class="best-line">En iyi <strong id="best">—</strong></p>
+        </section>
+
+        <nav class="panel chapters" aria-labelledby="chapters-title">
+          <div class="chapter-head">
+            <h2 id="chapters-title">Bahçeler</h2>
+            <span id="chapter-progress" aria-label="Tamamlanan bahçeler">0 / 12</span>
+          </div>
+          <div id="level-list" class="level-list"></div>
+        </nav>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+
+  <section id="help-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="dialog">
+      <div class="dialog-heading">
+        <h2 id="help-title">Nasıl oynanır?</h2>
+        <button type="button" class="button close-button" id="help-close" aria-label="Yardımı kapat">×</button>
+      </div>
+      <p>Su kaynağını her çiçeğe bağla. Bahçeyi tamamlamak için suyun ulaştığı kanallarda açık uç kalmamalı.</p>
+      <p>Bir kanala tıkla veya dokun. Kanal saat yönünde döner. Sağ tıkla ya da Shift ile tıkla ve ters yöne çevir.</p>
+      <dl class="key-list">
+        <div><dt>Kareyi seç</dt><dd><kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Kanalı döndür</dt><dd><kbd>Enter</kbd> <span>veya</span> <kbd>Boşluk</kbd></dd></div>
+        <div><dt>Ters yöne döndür</dt><dd><kbd>Shift</kbd> + <kbd>Enter</kbd></dd></div>
+        <div><dt>Geri al</dt><dd><kbd>Z</kbd></dd></div>
+        <div><dt>Baştan başla</dt><dd><kbd>R</kbd></dd></div>
+        <div><dt>İpucu</dt><dd><kbd>H</kbd></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="complete-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+    <div class="dialog celebration">
+      <div class="title-mark" aria-hidden="true"><span></span><i></i></div>
+      <h2 id="complete-title">Bahçe çiçek açtı!</h2>
+      <p id="complete-summary">Tüm çiçeklere su ulaştı.</p>
+      <p id="complete-stars" class="complete-stars"></p>
+      <dl class="complete-stats">
+        <div><dt>Hamle</dt><dd id="complete-moves">—</dd></div>
+        <div><dt>En iyi</dt><dd id="complete-best">—</dd></div>
+      </dl>
+      <div class="dialog-buttons">
+        <button type="button" class="button" id="retry-btn">Tekrar oyna</button>
+        <button type="button" class="button primary" id="next-btn">Sonraki bahçe <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <noscript><p class="noscript">Yağmur Bahçesi’ni oynamak için tarayıcında JavaScript’i aç.</p></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
