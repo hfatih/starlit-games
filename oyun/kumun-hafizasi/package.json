@@ -1,0 +1,15 @@
+{
+  "name": "kumun-hafizasi",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild gorsel3b.js --bundle --minify --format=iife --global-name=Rasat3B --outfile=sahne.js",
+    "test": "node --test zaman.test.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#102a32" />
+    <meta
+      name="description"
+      content="Kumun Hafızası'nda kendi geçmişinle birlikte yürü. Kayıp çöl rasathanesinin 12 zaman bulmacasını çöz."
+    />
+    <title>Kumun Hafızası · Starlit Games</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="assets/rasathane.webp" />
+    <link rel="stylesheet" href="stil.css" />
+    <script defer src="odalar.js"></script>
+    <script defer src="zaman.js"></script>
+    <script defer src="kilavuz.js"></script>
+    <script defer src="ses.js"></script>
+    <script defer src="sahne.js"></script>
+    <script defer src="oyun.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a id="brand" href="../../index.html"
+        ><span class="astrolabe" aria-hidden="true"><i></i></span><b>Starlit Games</b></a
+      >
+      <nav aria-label="Oyun menüsü">
+        <button data-act="book">Defter</button><button data-act="settings">Ayarlar</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><i></i> İzometrik zaman bulmacası</div>
+          <h1>Kumun<br /><span>Hafızası</span></h1>
+          <p>
+            Bir iz bırak. Zamanı geri sar. Geçmişteki hâlinle birlikte, çölün unuttuğu rasathaneyi
+            yeniden çalıştır.
+          </p>
+          <div class="actions">
+            <button class="primary" data-act="play" id="play">Rasathaneye gir</button
+            ><button class="glass" data-act="atlas">Oda seç</button>
+          </div>
+        </div>
+        <footer class="wing-strip">
+          <div class="strip-title">Rasathane<br /><b>kanatları</b></div>
+          <div id="home-wings"></div>
+        </footer>
+      </section>
+      <section id="playfield" hidden>
+        <header class="room-head">
+          <div>
+            <span class="eyebrow" id="wing-title"></span>
+            <h2 id="room-title"></h2>
+          </div>
+          <div class="room-tools">
+            <button class="glass" data-act="atlas">Odalar</button
+            ><button class="glass" data-act="pause" aria-label="Oyunu duraklat">Menü</button>
+          </div>
+        </header>
+        <div class="game-layout">
+          <section class="stage" id="stage" aria-label="Oda ve yürüyüş alanı">
+            <div class="vignette"></div>
+            <canvas
+              id="view"
+              tabindex="0"
+              aria-label="İzometrik oda. Komşu bir kareye tıkla veya yön tuşlarıyla yürü."
+            ></canvas>
+            <div id="plan-wrap" hidden><div id="plan"></div></div>
+            <div class="stage-tools">
+              <button class="map-btn" data-act="view" id="view-btn">Plan görünümü</button
+              ><button class="map-btn" data-act="trace" id="trace-btn">İz yolları</button
+              ><button class="map-btn" data-act="timeline" id="ruler" hidden>Zaman cetveli</button>
+            </div>
+            <div class="tile-label" id="tile-label" aria-live="off"></div>
+            <div class="notice" id="notice" aria-live="polite"></div>
+          </section>
+          <aside class="hud">
+            <div class="brief">
+              <div class="eyebrow">Oda hedefi</div>
+              <p id="brief"></p>
+            </div>
+            <div class="meters">
+              <div><span>Mühür</span><b id="seals"></b></div>
+              <div><span>Ay yazıtı</span><b id="moon"></b></div>
+              <div><span>Hamle</span><b id="moves"></b></div>
+            </div>
+            <div class="clock-row" id="clock-row">
+              <span>Sıradaki vuruş</span>
+              <div class="beat" id="beat"></div>
+            </div>
+            <div id="memories"></div>
+            <div class="walk-controls">
+              <div class="pad" aria-label="Yürüyüş yönleri">
+                <button data-key="W" aria-label="Batıya yürü">
+                  <b aria-hidden="true"></b><small>A</small></button
+                ><button data-key="N" aria-label="Kuzeye yürü">
+                  <b aria-hidden="true"></b><small>W</small></button
+                ><button data-key="S" aria-label="Güneye yürü">
+                  <b aria-hidden="true"></b><small>S</small></button
+                ><button data-key="E" aria-label="Doğuya yürü">
+                  <b aria-hidden="true"></b><small>D</small>
+                </button>
+              </div>
+              <div class="time-tools">
+                <button data-act="cast" id="cast" class="primary">İz bırak <kbd>R</kbd></button
+                ><button data-act="mirror" id="mirror" class="glass" hidden>
+                  Aynayı çevir <kbd>F</kbd></button
+                ><button data-act="wait" class="glass">Bekle <kbd>Boşluk</kbd></button
+                ><button data-act="undo" id="undo" class="glass">Geri al <kbd>Z</kbd></button>
+              </div>
+            </div>
+            <div class="hud-links">
+              <button data-act="hint">İpucu</button><button data-act="guide">Nasıl oynanır?</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <div id="veil" hidden>
+      <section
+        id="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="save-alert" role="status" hidden>
+      Tarayıcı kaydına erişilemedi. Seferin bu oturumda bellekte tutuluyor.
+    </div>
+  </body>
+</html>
