@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e19">
+  <meta name="description" content="Nivalis'in buz vadilerinde keşif yap, kayıp çekirdekleri bul ve fırtına bastırmadan tahliye alanına ulaş. Özgün bir 3D web oyunu.">
+  <title>Kuzey / Sıfır — Starlit Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Kuzey / Sıfır">
+    <canvas id="game-canvas" tabindex="-1" aria-label="Nivalis buz uydusunun 3D uçuş alanı"></canvas>
+    <div class="screen-tone" aria-hidden="true"></div>
+
+    <section id="menu" class="main-menu" aria-labelledby="game-title">
+      <div class="mission-intro">
+        <p class="location"><span class="live-dot" aria-hidden="true"></span> Nivalis <span aria-hidden="true">/</span> Kutup vadisi</p>
+        <h1 id="game-title"><span>Kuzey</span><span class="title-bottom"><i aria-hidden="true">/</i> Sıfır</span></h1>
+        <p class="intro-copy">Fırtına, Nivalis’in kuzeyindeki istasyonları susturdu. Dört enerji çekirdeğini bul ve tahliye alanına ulaş.</p>
+        <div class="menu-actions">
+          <button type="button" id="start-btn" class="button primary"><span>Göreve başla</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <div class="aux-actions">
+            <button type="button" id="help-btn" class="button secondary"><span class="key-icon" aria-hidden="true">⌘</span> Kontroller</button>
+            <button type="button" id="settings-btn" class="button secondary"><span class="gear" aria-hidden="true">⚙</span> Ayarlar</button>
+          </div>
+        </div>
+        <p class="record">En iyi süre <strong id="menu-record">—</strong></p>
+      </div>
+    </section>
+
+    <header class="utility">
+      <div class="studio" aria-label="Starlit Games">
+        <span class="studio-mark" aria-hidden="true"></span>
+        <span>Starlit <b>Games</b></span>
+      </div>
+      <div class="utility-actions">
+        <button type="button" id="sound-btn" class="button utility-button" aria-pressed="false" aria-label="Sesi kapat">
+          <span class="sound-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Ses</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="hud" class="hud hidden" aria-label="Uçuş göstergeleri">
+      <div class="hud-top">
+        <div class="readout mission-readout">
+          <span class="overline">Çekirdekler</span>
+          <strong id="core-count">0 / 4</strong>
+        </div>
+        <div class="readout objective-readout">
+          <span class="overline">Hedef</span>
+          <strong id="objective">Kırık İstasyon</strong>
+          <span id="target-distance"></span>
+        </div>
+        <div class="readout time-readout">
+          <span class="overline">Süre</span>
+          <strong id="timer">0:00</strong>
+        </div>
+        <button type="button" id="pause-btn" class="button utility-button pause-button" aria-label="Duraklat">
+          <span class="pause-glyph" aria-hidden="true"></span><span>Duraklat</span>
+        </button>
+      </div>
+      <div id="target-marker" class="target-marker" aria-hidden="true">
+        <span class="marker-diamond"></span><span id="target-marker-label"></span>
+      </div>
+      <div class="flight-status"><strong id="speed">0 km/sa</strong><span id="status"></span></div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="extraction" class="extraction hidden">
+        <span>Tahliye bağlantısı</span>
+        <div class="meter-track"><i id="extraction-fill"></i></div>
+      </div>
+      <div class="instrument-stack" aria-label="Araç durumu">
+        <div class="instrument hull">
+          <div class="instrument-label"><span>Gövde</span><strong id="hull-value">100%</strong></div>
+          <div class="meter-track"><i id="hull-fill"></i></div>
+        </div>
+        <div class="instrument boost">
+          <div class="instrument-label"><span>İtki</span><strong id="boost-value">100%</strong></div>
+          <div class="meter-track"><i id="boost-fill"></i></div>
+        </div>
+        <div class="instrument storm">
+          <div class="instrument-label"><span>Fırtına</span><strong id="storm-value">0%</strong></div>
+          <div class="meter-track"><i id="storm-fill"></i></div>
+        </div>
+      </div>
+      <figure class="radar">
+        <figcaption><span>Radar</span><b aria-label="Kuzey">K</b></figcaption>
+        <canvas id="minimap" width="164" height="156" aria-label="Hedeflerin ve aracın radar haritası"></canvas>
+      </figure>
+      <div id="touch-controls" class="touch-controls" aria-label="Dokunmatik kontroller">
+        <div id="touch-stick" class="touch-stick" aria-label="Yön ve hız kumandası"><div id="touch-knob" class="touch-knob"></div></div>
+        <div class="touch-actions">
+          <button type="button" id="touch-scan" class="touch-button">Tara</button>
+          <button type="button" id="touch-brake" class="touch-button">Fren</button>
+          <button type="button" id="touch-boost" class="touch-button touch-primary">İtki</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="help-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="dialog">
+        <div class="dialog-head">
+          <h2 id="help-title">Kontroller</h2>
+          <button type="button" id="help-close" class="button close-button" aria-label="Kontrolleri kapat">×</button>
+        </div>
+        <p class="dialog-copy">Radardaki çekirdekleri toplamak için yanlarından geç. Turuncu atış alanlarından uzaklaş. Tahliye platformunda birkaç saniye yavaş kalarak bağlantıyı tamamla.</p>
+        <dl class="control-list">
+          <div><dt>Yön ve hız</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span>veya ok tuşları</span></dd></div>
+          <div><dt>İtki</dt><dd><kbd>Shift</kbd></dd></div>
+          <div><dt>Fren</dt><dd><kbd>Boşluk</kbd></dd></div>
+          <div><dt>Tarama</dt><dd><kbd>E</kbd></dd></div>
+          <div><dt>Duraklat</dt><dd><kbd>Esc</kbd></dd></div>
+          <div><dt>Sesi aç / kapat</dt><dd><kbd>M</kbd></dd></div>
+        </dl>
+        <p class="touch-tip">Sol kumandayla aracı sür. Sağdaki düğmelerle tara, fren yap ve itki ver.</p>
+      </div>
+    </section>
+
+    <section id="settings-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="dialog">
+        <div class="dialog-head">
+          <h2 id="settings-title">Ayarlar</h2>
+          <button type="button" id="settings-close" class="button close-button" aria-label="Ayarları kapat">×</button>
+        </div>
+        <div class="setting-row">
+          <label for="difficulty">Zorluk</label>
+          <select id="difficulty">
+            <option value="story">Keşif</option>
+            <option value="normal" selected>Sefer</option>
+            <option value="hard">Beyaz Fırtına</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="quality">Görüntü kalitesi</label>
+          <select id="quality">
+            <option value="low">Düşük</option>
+            <option value="high" selected>Yüksek</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="pause-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="dialog compact">
+        <div class="dialog-head"><h2 id="pause-title">Görev duraklatıldı</h2></div>
+        <div class="dialog-actions">
+          <button type="button" id="resume-btn" class="button primary"><span>Devam et</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button type="button" id="restart-btn" class="button secondary">Yeniden başla</button>
+          <div class="aux-actions">
+            <button type="button" id="pause-help-btn" class="button secondary">Kontroller</button>
+            <button type="button" id="pause-settings-btn" class="button secondary">Ayarlar</button>
+          </div>
+          <button type="button" id="quit-btn" class="button secondary">Ana menü</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="end-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+      <div class="dialog">
+        <div class="dialog-head"><h2 id="end-title">Görev tamamlandı</h2></div>
+        <p id="end-summary" class="dialog-copy"></p>
+        <dl class="results">
+          <div><dt>Süre</dt><dd id="end-time">—</dd></div>
+          <div><dt>Çekirdek</dt><dd id="end-cores">—</dd></div>
+          <div><dt>Gövde</dt><dd id="end-hull">—</dd></div>
+          <div><dt>Rekor</dt><dd id="end-best">—</dd></div>
+        </dl>
+        <div class="dialog-actions">
+          <button type="button" id="retry-btn" class="button primary"><span>Tekrar uç</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button type="button" id="end-menu-btn" class="button secondary">Ana menü</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="webgl-error" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="webgl-title">
+      <div class="dialog compact">
+        <div class="dialog-head"><h2 id="webgl-title">3D sahne açılamadı</h2></div>
+        <p class="dialog-copy">Bu oyun WebGL 2 gerektirir. Tarayıcında donanım hızlandırmayı açıp sayfayı yenileyebilirsin.</p>
+      </div>
+    </section>
+    <noscript><div class="overlay"><div class="dialog"><h2>JavaScript gerekli</h2><p class="dialog-copy">Oyunu başlatmak için tarayıcında JavaScript’i aç.</p></div></div></noscript>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

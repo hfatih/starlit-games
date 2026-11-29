@@ -62,6 +62,11 @@ kbd {border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#a99ea
 .play {width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;border:1px solid #675d65;border-radius:50%;color:var(--accent)}
 .play::after {content:"";width:11px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:3px}
 .game:hover .play,.game:focus-visible .play {background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.game.game-kuzey {--chip:#a7f4fa;background:linear-gradient(135deg,#172632,#201e34);border-color:#476471}
+.game-kuzey .genre {background:#101d2be8;border-color:#a7f4fa66;color:#d8faff}
+.game-kuzey .play {border-color:#6e9eaa;color:#a7f4fa}
+.game-kuzey:hover,.game-kuzey:focus-visible {border-color:#a7f4fa}
+.game-kuzey:hover .play,.game-kuzey:focus-visible .play {background:#a7f4fa;color:#11232e;border-color:#a7f4fa}
 #empty {padding:48px 12px;text-align:center;border:1px dashed var(--line);border-radius:10px}
 #empty h2 {font-size:2.2rem}
 #empty p {color:var(--soft);margin:8px 0 22px}

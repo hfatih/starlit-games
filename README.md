@@ -1,9 +1,10 @@
 # Starlit Games
 
-Sekiz Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Dokuz Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Kuzey / Sıfır](oyun/kuzey-sifir/index.html) | Hover aracıyla buz uydusunu keşfet, dört enerji çekirdeğini topla ve fırtına bastırmadan tahliye noktasına ulaş. Klavye ve dokunmatik kontrolleri destekler. |
 | [Dip Atlası](oyun/dip-atlasi/index.html) | Denizaltıyla altı sahayı keşfet, istasyon bulmacalarını çöz ve kayıp seferin kayıtlarını limana getir. [Seyir rehberi](oyun/dip-atlasi/README.md) |
 | [Afterlight: The Last Haven](oyun/afterlight/index.html) | Açık dünyada erzak topla, kamp kur, hayatta kalanları bir araya getir ve sürülere karşı savun. Masaüstünde klavye ve fareyle oynanır. |
 | [Echo Station](oyun/echo-station/index.html) | Terk edilmiş araştırma istasyonunda gücü geri getir ve tahliye mekiğine ulaş. Masaüstünde klavye ve fareyle oynanır. |
@@ -15,7 +16,7 @@ Sekiz Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu a�
 
 ## Oyna
 
-[Oyunları ZIP olarak indir](https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip). Dosyaları bir klasöre çıkar ve ana klasördeki `index.html` dosyasını aç. 3B oyunların kontrolleri ve derleme komutları kendi rehberlerinde yer alır. [Afterlight](oyun/afterlight/README.md) · [Echo Station](oyun/echo-station/README.md) · [Evergreen Valley](oyun/evergreen-valley/README.md)
+[Oyunları ZIP olarak indir](https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip). Dosyaları bir klasöre çıkar, klasörde `python3 -m http.server 8000` komutunu çalıştır ve tarayıcıda `http://localhost:8000` adresini aç. Oyun rehberleri [Kuzey / Sıfır](oyun/kuzey-sifir/README.md), [Afterlight](oyun/afterlight/README.md), [Echo Station](oyun/echo-station/README.md) ve [Evergreen Valley](oyun/evergreen-valley/README.md).
 
 GitHub Pages üzerinde yayımlamak için [Pages ayarlarında](https://github.com/hfatih/starlit-games/settings/pages) **Deploy from a branch** seçeneğini, ardından **main** dalını ve **/(root)** klasörünü seç.
 
