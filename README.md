@@ -1,9 +1,10 @@
 # Starlit Games
 
-Starlit Games, 41 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 42 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Neon Akıntı](oyun/neon-akinti/dist/index.html) | Yağmurlu limanda üç tur yarış, virajlarda kayarak turbo topla ve en iyi turunun hayaletini geç. |
 | [AYAKTA — Yürüyen Apartman](oyun/ayakta/index.html) | Odaları raylarda kaydır, sigortaları paylaştır ve altı bacaklı Dut Apartmanı’nı dokuz yol kesiminden geçirip yeni temellerine oturt. [Tek dosyalık oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/ayakta.zip) |
 | [SÖKÜK](oyun/sokuk/index.html) | Gümüş iğneyle iki ilmek arasına ip ger, üç yaratığı doğru anda kilime dik. Son düğümü atıp kendi dokumana adını ver. [Tek dosyalık oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/sokuk.zip) |
 | [Kumun Hafızası](oyun/kumun-hafizasi/index.html) | Çöl rasathanesinin 12 odasında geçmiş adımlarını yankıya dönüştür, aynaları çevir ve güneş mühürlerini topla. [Sefer rehberi](oyun/kumun-hafizasi/README.md) |
