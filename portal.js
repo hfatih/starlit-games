@@ -1,47 +1,51 @@
 (() => {
+  'use strict';
   const filters = [...document.querySelectorAll('[data-filter]')];
-  const cards = [...document.querySelectorAll('.game')];
-  const query = document.getElementById('query');
+  const cards = [...document.querySelectorAll('a.game')];
+  const search = document.getElementById('query');
+  const reset = document.getElementById('reset');
+  const shuffle = document.getElementById('random');
   const empty = document.getElementById('empty');
-  const count = document.getElementById('result-count');
-  let selectedGenre = 'hepsi';
+  const status = document.getElementById('result-count');
+  let genre = 'hepsi';
+  let visible = cards;
 
-  function normalize(text) {
+  function simplify(text) {
     return text.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim();
   }
+
+  const names = new Map(cards.map(card => [card, simplify(card.querySelector('h2').textContent)]));
   function update() {
-    const term = normalize(query.value);
-    let matches = 0;
-    for (const card of cards) {
-      const genreMatches = selectedGenre === 'hepsi' || card.dataset.genre === selectedGenre;
-      const nameMatches = normalize(card.querySelector('h2').textContent).includes(term);
-      card.hidden = !(genreMatches && nameMatches);
-      if (!card.hidden) matches++;
-    }
-    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === selectedGenre));
-    empty.hidden = matches !== 0;
-    count.textContent = matches + ' oyun bulundu.';
-  }
-  for (const button of filters) {
-    button.addEventListener('click', () => {
-      selectedGenre = button.dataset.filter;
-      update();
+    const term = simplify(search.value);
+    visible = cards.filter(card => {
+      const matches = (genre === 'hepsi' || genre === card.dataset.genre) && names.get(card).includes(term);
+      card.hidden = !matches;
+      return matches;
     });
+    filters.forEach(button => button.setAttribute('aria-pressed', String(genre === button.dataset.filter)));
+    empty.hidden = visible.length !== 0;
+    shuffle.disabled = visible.length === 0;
+    status.textContent = visible.length + ' oyun gösteriliyor.';
   }
-  query.addEventListener('input', update);
-  document.getElementById('reset').addEventListener('click', () => {
-    selectedGenre = 'hepsi';
-    query.value = '';
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    genre = button.dataset.filter;
     update();
-    query.focus();
+  }));
+  search.addEventListener('input', update);
+  reset.addEventListener('click', () => {
+    genre = 'hepsi';
+    search.value = '';
+    update();
+    search.focus();
+  });
+  shuffle.addEventListener('click', () => {
+    if (visible.length) window.location.assign(visible[Math.floor(Math.random() * visible.length)].href);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === '/' && !event.altKey && !event.metaKey && !event.ctrlKey && document.activeElement !== query) {
-      event.preventDefault();
-      query.focus();
-    }
+    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || document.activeElement === search) return;
+    event.preventDefault();
+    search.focus();
   });
-  const downloadLink = document.getElementById('download-link');
-  if (location.protocol === 'file:' && downloadLink) downloadLink.hidden = true;
   update();
 })();

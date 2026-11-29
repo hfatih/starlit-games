@@ -1,6 +1,6 @@
 # Starlit Games
 
-On dört Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 38 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
@@ -18,6 +18,31 @@ On dört Türkçe tarayıcı oyunu. Oyun salonunda bir kapağa tıklayarak oyunu
 | [Kayıp Frekans](oyun/kayip-frekans/index.html) | Radyonun frekans ve genliğini ayarlayarak hedef dalgayı yakala. |
 | [Vapur İskelesi](oyun/vapur-iskelesi/index.html) | Gelen vapurları işaretlerine göre doğru iskeleye yönlendir. |
 | [Evergreen Valley](oyun/evergreen-valley/index.html) | Vadideki çiftliğini birinci şahıs gözünden işlet. Tohum ek, mahsulünü sula ve hasadını pazarda sat. |
+| [Rüzgâr Kuryesi](oyun/ruzgar-kuryesi/index.html) | Çatılar arasındaki boşlukları aşarak dağıtım evine var. Zarflar ek puan kazandırır. |
+| [Kum Rallisi](oyun/kum-rallisi/index.html) | Kayalardan kaç, altı kapının en az dördünden geçerek finişe ulaş. |
+| [Ay İnişi](oyun/ay-inisi/index.html) | Ay aracını yakıtın bitmeden ışıklı platforma yumuşakça indir. |
+| [Buz Pateni](oyun/buz-pateni/index.html) | Göldeki 14 slalom kapısını tamamla. En fazla iki kapı kaçırabilirsin. |
+| [Prizma Atölyesi](oyun/prizma-atolyesi/index.html) | Dört farklı düzende ışığı sağdaki merceğe yönlendir. |
+| [Saksı Sırrı](oyun/saksi-sirri/index.html) | Her tezgâhtaki dört çiçeği yazılı ipuçlarına göre sırala. |
+| [Yıldız Haritası](oyun/yildiz-haritasi/index.html) | Dört takımyıldızda her çizgiden birer kez geçen bir yol çiz. |
+| [Saat Ustası](oyun/saat-ustasi/index.html) | Üç mekanizmada birbirine bağlı kadranların ibrelerini hedef saatlere getir. |
+| [Nar Lokantası](oyun/nar-lokantasi/index.html) | 65 saniyede mutfak fişlerini takip ederek altı siparişi tamamla. |
+| [Minik Sera](oyun/minik-sera/index.html) | 70 saniyede yedi ürün hasat et. Toprağın nemini yeşil aralıkta tut. |
+| [Pasta Ritmi](oyun/pasta-ritmi/index.html) | Hareket eden yedi pasta katını tabana hizalayarak üst üste diz. |
+| [Gece Pazarı](oyun/gece-pazari/index.html) | Altı gecede meyve alıp satarak 60 akçeyi en az 130 akçeye çıkar. |
+| [Çember Sahası](oyun/cember-sahasi/index.html) | Dört hata yapmadan beş potayı bul. |
+| [Sahil Voleyi](oyun/sahil-voleyi/index.html) | Topun iniş halkasına yetiş ve boş köşeye gönder. Beş sayıya ilk ulaşan seti alır. |
+| [Mini Falso](oyun/mini-falso/index.html) | Barajı aşarak dört hatadan önce beş renkli hedefi vur. |
+| [Mermer Parkur](oyun/mermer-parkur/index.html) | Üç parkuru bitir. Her delik için beş vuruşun var. |
+| [Mercan Dalışı](oyun/mercan-dalisi/index.html) | Altı inciyi topla ve oksijenin bitmeden yüzeye dön. |
+| [Ateşböceği](oyun/atesbocegi/index.html) | Üçten yedi adıma uzanan beş ışık dizisini tekrarla. |
+| [Tohum Uçuşu](oyun/tohum-ucusu/index.html) | Tohumu 1900 metrelik vadinin sonundaki toprağa indir. |
+| [Mağara Yankısı](oyun/magara-yankisi/index.html) | 95 saniyede üç kristali topla ve işaretli çıkışa ulaş. |
+| [Mozaik Ustası](oyun/mozaik-ustasi/index.html) | Çinileri örneğe göre dizip üç panoyu tamamla. |
+| [Ritim Sokağı](oyun/ritim-sokagi/index.html) | 24 notadan en az 17’sini zamanında yakala. |
+| [Kutup Mıknatısı](oyun/kutup-miknatisi/index.html) | Üç hakkınla dört kapsülü ışıklı kapılardan geçir. |
+| [Liman Vinci](oyun/liman-vinci/index.html) | Vinçten altı konteyneri hareketli güverteye indir. |
+<!-- starlit-catalog -->
 
 ## Oyna
 

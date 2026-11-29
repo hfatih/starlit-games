@@ -3,98 +3,231 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14121d">
-  <meta name="description" content="Starlit Games oyun salonunda on dört bağımsız tarayıcı oyununu keşfet ve oyna.">
-  <title>Oyun salonu · Starlit Games</title>
+  <meta name="theme-color" content="#101624">
+  <meta name="description" content="Starlit Games’in 38 oyunluk Türkçe salonu. Bir kapak seç, tarayıcında hemen oyna.">
+  <title>Starlit Games · Oyun salonu</title>
   <link rel="stylesheet" href="portal.css">
-  <script defer src="portal.js"></script>
+  <script src="portal.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#oyunlar">Oyunlara geç</a>
-  <header class="mast">
-    <div class="mast-inner">
-      <a class="brand" href="index.html" aria-label="Starlit Games ana sayfa"><span class="mark" aria-hidden="true"><i></i><b></b></span><span>STARLIT<span class="brand-last">GAMES</span></span></a>
-      <nav aria-label="Ana menü"><a class="active-nav" href="#oyunlar" aria-current="page">Oyun salonu</a></nav>
-      <a id="download-link" class="download" href="https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip" download><span class="download-icon" aria-hidden="true">↓</span> Oyunları indir</a>
-    </div>
-  </header>
-  <main id="oyunlar">
-    <div class="intro">
-      <h1>Oyun salonu<span aria-hidden="true">.</span></h1>
-      <p>Bir oyun seç ve tarayıcında oynamaya başla.</p>
-    </div>
-    <div class="tools">
-      <div class="filters" role="group" aria-label="Oyun türü">
-        <button type="button" data-filter="hepsi" aria-pressed="true">Tümü</button>
-        <button type="button" data-filter="yaris" aria-pressed="false">Yarış</button>
-        <button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
-        <button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
-        <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
-        <button type="button" data-filter="kesif" aria-pressed="false">Keşif</button>
-        <button type="button" data-filter="korku" aria-pressed="false">Korku</button>
+  <a class="skip" href="#duvar">Oyunlara geç</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="Starlit Games ana sayfa"><span class="comet" aria-hidden="true"><i></i><b></b></span><span>STARLIT<span class="brand-accent">GAMES</span></span></a>
+    <a class="download" id="download-link" href="https://github.com/hfatih/starlit-games/archive/refs/heads/main.zip"><i class="download-icon" aria-hidden="true"></i>Oyunları indir</a>
+  </div></header>
+  <main class="wrap">
+    <section class="heading" aria-labelledby="title">
+      <div class="intro"><h1 id="title">Oyun salonu<span aria-hidden="true">.</span></h1><p class="total"><b>38</b> oyun</p></div>
+      <button id="random" class="shuffle" type="button"><i class="die" aria-hidden="true"></i>Rastgele oyna</button>
+    </section>
+    <section aria-label="Oyun kataloğu">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Oyun türü"><button type="button" data-filter="hepsi" aria-pressed="true">Tümü</button>
+<button type="button" data-filter="refleks" aria-pressed="false">Refleks</button>
+<button type="button" data-filter="bulmaca" aria-pressed="false">Bulmaca</button>
+<button type="button" data-filter="macera" aria-pressed="false">Macera</button>
+<button type="button" data-filter="spor" aria-pressed="false">Spor</button>
+<button type="button" data-filter="yaris" aria-pressed="false">Yarış</button>
+<button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
+<button type="button" data-filter="kesif" aria-pressed="false">Keşif</button>
+<button type="button" data-filter="korku" aria-pressed="false">Korku</button></div>
+        <label class="search"><i class="magnifier" aria-hidden="true"></i><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
       </div>
-      <label class="search"><span class="glass" aria-hidden="true"></span><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
-    </div>
-    <p id="result-count" class="sr" role="status"></p>
-    <div class="wall">
-      <a class="game" href="oyun/turboverse-grand-prix/play/index.html" data-genre="yaris">
-        <div class="poster"><img src="kapak/turboverse-grand-prix.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Yarış</span></div>
-        <div class="caption"><div><h2>Turboverse Grand Prix</h2><p>Kartını seç, virajlarda turbo biriktir ve kupayı kazan.</p></div><span class="play" aria-hidden="true"></span></div>
+      <p id="result-count" class="sr" role="status"></p>
+      <div class="wall" id="duvar" tabindex="-1">
+      <a class="game card-refleks" data-genre="refleks" href="oyun/kivilcim-ekspresi/index.html" aria-label="Kıvılcım Ekspresi · Refleks">
+        <img class="cover" src="kapak/kivilcim-ekspresi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Kıvılcım Ekspresi</h2></div>
       </a>
-      <a class="game" href="oyun/bulut-madeni/index.html" data-genre="kesif">
-        <div class="poster"><img src="kapak/bulut-madeni.webp" alt="" fetchpriority="high"><span class="genre"><i></i>Keşif · 3B</span></div>
-        <div class="caption"><div><h2>Bulut Madeni</h2><p>Uçan adalardan maden çıkar, ekipmanını geliştir ve altı gök bölgesini keşfet.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-yaris" data-genre="yaris" href="oyun/turboverse-grand-prix/play/index.html" aria-label="Turboverse Grand Prix · Yarış">
+        <img class="cover" src="kapak/turboverse-grand-prix.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yarış</span><h2>Turboverse Grand Prix</h2></div>
       </a>
-      <a class="game" href="oyun/yildiz-fabrikasi/index.html" data-genre="yonetim">
-        <div class="poster"><img src="kapak/yildiz-fabrikasi.webp" alt=""><span class="genre"><i></i>Yönetim</span></div>
-        <div class="caption"><div><h2>Yıldız Fabrikası</h2><p>Yörüngede üretim hatları kur, siparişleri tamamla ve fabrikanı otomatikleştir.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-yaris" data-genre="yaris" href="oyun/kum-rallisi/index.html" aria-label="Kum Rallisi · Yarış">
+        <img class="cover" src="kapak/kum-rallisi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yarış</span><h2>Kum Rallisi</h2></div>
       </a>
-      <a class="game" href="oyun/gece-panayiri/index.html" data-genre="refleks">
-        <div class="poster"><img src="kapak/gece-panayiri.webp" alt=""><span class="genre"><i></i>Refleks</span></div>
-        <div class="caption"><div><h2>Gece Panayırı</h2><p>Paletlere geç, dönme dolabı aydınlat ve üç topu aynı anda oyunda tut.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-kesif" data-genre="kesif" href="oyun/bulut-madeni/index.html" aria-label="Bulut Madeni · Keşif · 3B">
+        <img class="cover" src="kapak/bulut-madeni.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Keşif · 3B</span><h2>Bulut Madeni</h2></div>
       </a>
-      <a class="game game-yagmur" href="oyun/yagmur-bahcesi/index.html" data-genre="bulmaca">
-        <div class="poster"><img src="kapak/yagmur-bahcesi.webp" alt=""><span class="genre"><i></i>Bulmaca · 3B</span></div>
-        <div class="caption"><div><h2>Yağmur Bahçesi</h2><p>Kanalları döndür, yağmuru bitkilere ulaştır ve on iki bahçeyi canlandır.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/cati-postasi/index.html" aria-label="Çatı Postası · Bulmaca">
+        <img class="cover" src="kapak/cati-postasi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Çatı Postası</h2></div>
       </a>
-      <a class="game game-kuzey" href="oyun/kuzey-sifir/index.html" data-genre="kesif">
-        <div class="poster"><img src="kapak/kuzey-sifir.webp" alt=""><span class="genre"><i></i>Keşif · 3B</span></div>
-        <div class="caption"><div><h2>Kuzey / Sıfır</h2><p>Buz uydusunda dört enerji çekirdeğini topla ve fırtına bastırmadan tahliye noktasına ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-spor" data-genre="spor" href="oyun/sahil-voleyi/index.html" aria-label="Sahil Voleyi · Spor">
+        <img class="cover" src="kapak/sahil-voleyi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Spor</span><h2>Sahil Voleyi</h2></div>
       </a>
-      <a class="game" href="oyun/dip-atlasi/index.html" data-genre="kesif">
-        <div class="poster"><img src="kapak/dip-atlasi.webp" alt=""><span class="genre"><i></i>Keşif</span></div>
-        <div class="caption"><div><h2>Dip Atlası</h2><p>Denizaltınla altı sahaya dal, canlıları gözlemle ve kayıp seferin izini sür.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/gece-panayiri/index.html" aria-label="Gece Panayırı · Refleks">
+        <img class="cover" src="kapak/gece-panayiri.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Gece Panayırı</h2></div>
       </a>
-      <a class="game" href="oyun/afterlight/index.html" data-genre="korku">
-        <div class="poster"><img src="kapak/afterlight.webp" alt=""><span class="genre"><i></i>Korku</span></div>
-        <div class="caption"><div><h2>Afterlight: The Last Haven</h2><p>Vadide erzak topla, bir yerleşim kur ve gece sürülerine karşı savun.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/ay-inisi/index.html" aria-label="Ay İnişi · Refleks">
+        <img class="cover" src="kapak/ay-inisi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Ay İnişi</h2></div>
       </a>
-      <a class="game" href="oyun/echo-station/index.html" data-genre="korku">
-        <div class="poster"><img src="kapak/echo-station.webp" alt=""><span class="genre"><i></i>Korku</span></div>
-        <div class="caption"><div><h2>Echo Station</h2><p>İstasyonun gücünü geri getir, yaratıklardan kurtul ve mekiğe ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/mozaik-ustasi/index.html" aria-label="Mozaik Ustası · Bulmaca">
+        <img class="cover" src="kapak/mozaik-ustasi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Mozaik Ustası</h2></div>
       </a>
-      <a class="game" href="oyun/kivilcim-ekspresi/index.html" data-genre="refleks">
-        <div class="poster"><img src="kapak/kivilcim-ekspresi.webp" alt=""><span class="genre"><i></i>Refleks</span></div>
-        <div class="caption"><div><h2>Kıvılcım Ekspresi</h2><p>Ray değiştir, bariyerleri aş ve son durağa ulaş.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/nar-lokantasi/index.html" aria-label="Nar Lokantası · Yönetim">
+        <img class="cover" src="kapak/nar-lokantasi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Nar Lokantası</h2></div>
       </a>
-      <a class="game" href="oyun/cati-postasi/index.html" data-genre="bulmaca">
-        <div class="poster"><img src="kapak/cati-postasi.webp" alt=""><span class="genre"><i></i>Bulmaca</span></div>
-        <div class="caption"><div><h2>Çatı Postası</h2><p>Kargayı çatılarda uçur, zarfları posta kutusuna taşı.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/yagmur-bahcesi/index.html" aria-label="Yağmur Bahçesi · Bulmaca · 3B">
+        <img class="cover" src="kapak/yagmur-bahcesi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca · 3B</span><h2>Yağmur Bahçesi</h2></div>
       </a>
-      <a class="game" href="oyun/kayip-frekans/index.html" data-genre="bulmaca">
-        <div class="poster"><img src="kapak/kayip-frekans.webp" alt="" loading="lazy"><span class="genre"><i></i>Bulmaca</span></div>
-        <div class="caption"><div><h2>Kayıp Frekans</h2><p>Radyonun kadranlarını ayarla ve sinyali yakala.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/prizma-atolyesi/index.html" aria-label="Prizma Atölyesi · Bulmaca">
+        <img class="cover" src="kapak/prizma-atolyesi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Prizma Atölyesi</h2></div>
       </a>
-      <a class="game" href="oyun/vapur-iskelesi/index.html" data-genre="yonetim">
-        <div class="poster"><img src="kapak/vapur-iskelesi.webp" alt="" loading="lazy"><span class="genre"><i></i>Yönetim</span></div>
-        <div class="caption"><div><h2>Vapur İskelesi</h2><p>Kalkış kartını oku ve vapurları doğru iskeleye gönder.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-macera" data-genre="macera" href="oyun/mercan-dalisi/index.html" aria-label="Mercan Dalışı · Macera">
+        <img class="cover" src="kapak/mercan-dalisi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Macera</span><h2>Mercan Dalışı</h2></div>
       </a>
-      <a class="game" href="oyun/evergreen-valley/index.html" data-genre="yonetim">
-        <div class="poster"><img src="kapak/evergreen-valley.webp" alt="" loading="lazy"><span class="genre"><i></i>Yönetim</span></div>
-        <div class="caption"><div><h2>Evergreen Valley</h2><p>Tarlanı ek, hasadını pazara götür ve vadiyi keşfet.</p></div><span class="play" aria-hidden="true"></span></div>
+      <a class="game card-macera" data-genre="macera" href="oyun/ruzgar-kuryesi/index.html" aria-label="Rüzgâr Kuryesi · Macera">
+        <img class="cover" src="kapak/ruzgar-kuryesi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Macera</span><h2>Rüzgâr Kuryesi</h2></div>
       </a>
-    </div>
-    <div id="empty" hidden><h2>Oyun bulunamadı</h2><p>Başka bir oyun adı veya tür deneyebilirsin.</p><button type="button" id="reset">Tüm oyunları göster</button></div>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/evergreen-valley/index.html" aria-label="Evergreen Valley · Yönetim">
+        <img class="cover" src="kapak/evergreen-valley.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Evergreen Valley</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/yildiz-haritasi/index.html" aria-label="Yıldız Haritası · Bulmaca">
+        <img class="cover" src="kapak/yildiz-haritasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Yıldız Haritası</h2></div>
+      </a>
+      <a class="game card-spor" data-genre="spor" href="oyun/cember-sahasi/index.html" aria-label="Çember Sahası · Spor">
+        <img class="cover" src="kapak/cember-sahasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Spor</span><h2>Çember Sahası</h2></div>
+      </a>
+      <a class="game card-kesif" data-genre="kesif" href="oyun/dip-atlasi/index.html" aria-label="Dip Atlası · Keşif">
+        <img class="cover" src="kapak/dip-atlasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Keşif</span><h2>Dip Atlası</h2></div>
+      </a>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/gece-pazari/index.html" aria-label="Gece Pazarı · Yönetim">
+        <img class="cover" src="kapak/gece-pazari.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Gece Pazarı</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/kayip-frekans/index.html" aria-label="Kayıp Frekans · Bulmaca">
+        <img class="cover" src="kapak/kayip-frekans.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Kayıp Frekans</h2></div>
+      </a>
+      <a class="game card-spor" data-genre="spor" href="oyun/buz-pateni/index.html" aria-label="Buz Pateni · Spor">
+        <img class="cover" src="kapak/buz-pateni.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Spor</span><h2>Buz Pateni</h2></div>
+      </a>
+      <a class="game card-kesif" data-genre="kesif" href="oyun/kuzey-sifir/index.html" aria-label="Kuzey / Sıfır · Keşif · 3B">
+        <img class="cover" src="kapak/kuzey-sifir.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Keşif · 3B</span><h2>Kuzey / Sıfır</h2></div>
+      </a>
+      <a class="game card-macera" data-genre="macera" href="oyun/magara-yankisi/index.html" aria-label="Mağara Yankısı · Macera">
+        <img class="cover" src="kapak/magara-yankisi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Macera</span><h2>Mağara Yankısı</h2></div>
+      </a>
+      <a class="game card-korku" data-genre="korku" href="oyun/echo-station/index.html" aria-label="Echo Station · Korku">
+        <img class="cover" src="kapak/echo-station.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Korku</span><h2>Echo Station</h2></div>
+      </a>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/pasta-ritmi/index.html" aria-label="Pasta Ritmi · Refleks">
+        <img class="cover" src="kapak/pasta-ritmi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Pasta Ritmi</h2></div>
+      </a>
+      <a class="game card-korku" data-genre="korku" href="oyun/afterlight/index.html" aria-label="Afterlight: The Last Haven · Korku">
+        <img class="cover" src="kapak/afterlight.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Korku</span><h2>Afterlight: The Last Haven</h2></div>
+      </a>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/vapur-iskelesi/index.html" aria-label="Vapur İskelesi · Yönetim">
+        <img class="cover" src="kapak/vapur-iskelesi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Vapur İskelesi</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/saksi-sirri/index.html" aria-label="Saksı Sırrı · Bulmaca">
+        <img class="cover" src="kapak/saksi-sirri.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Saksı Sırrı</h2></div>
+      </a>
+      <a class="game card-spor" data-genre="spor" href="oyun/mini-falso/index.html" aria-label="Mini Falso · Spor">
+        <img class="cover" src="kapak/mini-falso.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Spor</span><h2>Mini Falso</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/atesbocegi/index.html" aria-label="Ateşböceği · Bulmaca">
+        <img class="cover" src="kapak/atesbocegi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Ateşböceği</h2></div>
+      </a>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/liman-vinci/index.html" aria-label="Liman Vinci · Refleks">
+        <img class="cover" src="kapak/liman-vinci.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Liman Vinci</h2></div>
+      </a>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/yildiz-fabrikasi/index.html" aria-label="Yıldız Fabrikası · Yönetim">
+        <img class="cover" src="kapak/yildiz-fabrikasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Yıldız Fabrikası</h2></div>
+      </a>
+      <a class="game card-macera" data-genre="macera" href="oyun/tohum-ucusu/index.html" aria-label="Tohum Uçuşu · Macera">
+        <img class="cover" src="kapak/tohum-ucusu.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Macera</span><h2>Tohum Uçuşu</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/saat-ustasi/index.html" aria-label="Saat Ustası · Bulmaca">
+        <img class="cover" src="kapak/saat-ustasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Saat Ustası</h2></div>
+      </a>
+      <a class="game card-spor" data-genre="spor" href="oyun/mermer-parkur/index.html" aria-label="Mermer Parkur · Spor">
+        <img class="cover" src="kapak/mermer-parkur.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Spor</span><h2>Mermer Parkur</h2></div>
+      </a>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/ritim-sokagi/index.html" aria-label="Ritim Sokağı · Refleks">
+        <img class="cover" src="kapak/ritim-sokagi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h2>Ritim Sokağı</h2></div>
+      </a>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/minik-sera/index.html" aria-label="Minik Sera · Yönetim">
+        <img class="cover" src="kapak/minik-sera.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h2>Minik Sera</h2></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/kutup-miknatisi/index.html" aria-label="Kutup Mıknatısı · Bulmaca">
+        <img class="cover" src="kapak/kutup-miknatisi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h2>Kutup Mıknatısı</h2></div>
+      </a>
+      </div>
+      <div id="empty" hidden><h2>Oyun bulunamadı</h2><p>Başka bir isim veya tür deneyebilirsin.</p><button id="reset" type="button">Tüm oyunları göster</button></div>
+    </section>
   </main>
 </body>
 </html>

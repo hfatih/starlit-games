@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191824"><meta name="description" content="Hareket eden yedi pasta katını tabana hizalayarak üst üste diz.">
+  <title>Pasta Ritmi · Starlit Games</title>
+  <link rel="stylesheet" href="../../salon/sahne.css">
+  <script defer src="game.js"></script><script defer src="../../salon/sahne.js"></script>
+</head>
+<body>
+  <header class="bar"><div><a class="brand" href="../../index.html">STARLIT <b>GAMES</b></a><a class="geri" href="../../index.html">Oyun salonuna dön</a></div></header>
+  <main>
+    <div class="head"><h1>Pasta Ritmi</h1><div class="stats"><span>Skor <b id="puan">0</b></span><span>Rekor <b id="rekor">0</b></span></div></div>
+    <section id="sahne" data-slug="pasta-ritmi" data-mode="ready" style="--cover:url('../../kapak/pasta-ritmi.webp')" aria-label="Pasta Ritmi">
+      <div class="arena">
+        <canvas id="alan" width="720" height="450" tabindex="0" aria-label="Pasta Ritmi oyun alanı" aria-describedby="yardim"></canvas>
+        <div id="perde" class="screen"><article>
+          <h2 id="baslik">Pasta Ritmi</h2><p id="aciklama">Hareket eden yedi pasta katını tabana hizalayarak üst üste diz.</p><button type="button" id="baslat">Oyuna başla</button> <button type="button" id="yenile" hidden>Baştan oyna</button>
+        </article></div>
+      </div>
+      <div class="foot"><span role="status" id="durum">Hazır</span><button type="button" id="duraklat" disabled>Duraklat</button></div>
+      <p class="controls" id="yardim"><b>Kontroller</b> · Kat hizalandığında dokun veya boşluk tuşuna bas. Katlar çakıştıkları genişliği korur.</p>
+    </section>
+  </main>
+</body></html>

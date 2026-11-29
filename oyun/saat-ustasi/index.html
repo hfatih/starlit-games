@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191824"><meta name="description" content="Üç mekanizmada birbirine bağlı kadranların ibrelerini hedef saatlere getir.">
+  <title>Saat Ustası · Starlit Games</title>
+  <link rel="stylesheet" href="../../salon/sahne.css">
+  <script defer src="game.js"></script><script defer src="../../salon/sahne.js"></script>
+</head>
+<body>
+  <header class="bar"><div><a class="brand" href="../../index.html">STARLIT <b>GAMES</b></a><a class="geri" href="../../index.html">Oyun salonuna dön</a></div></header>
+  <main>
+    <div class="head"><h1>Saat Ustası</h1><div class="stats"><span>Skor <b id="puan">0</b></span><span>Rekor <b id="rekor">0</b></span></div></div>
+    <section id="sahne" data-slug="saat-ustasi" data-mode="ready" style="--cover:url('../../kapak/saat-ustasi.webp')" aria-label="Saat Ustası">
+      <div class="arena">
+        <canvas id="alan" width="720" height="450" tabindex="0" aria-label="Saat Ustası oyun alanı" aria-describedby="yardim"></canvas>
+        <div id="perde" class="screen"><article>
+          <h2 id="baslik">Saat Ustası</h2><p id="aciklama">Üç mekanizmada birbirine bağlı kadranların ibrelerini hedef saatlere getir.</p><button type="button" id="baslat">Oyuna başla</button> <button type="button" id="yenile" hidden>Baştan oyna</button>
+        </article></div>
+      </div>
+      <div class="foot"><span role="status" id="durum">Hazır</span><button type="button" id="duraklat" disabled>Duraklat</button></div>
+      <p class="controls" id="yardim"><b>Kontroller</b> · Kadrana dokun veya numarasına bas. Her dönüş komşu kadranları ters yönde oynatır. Z ile geri al.</p>
+    </section>
+  </main>
+</body></html>
