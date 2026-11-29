@@ -196,7 +196,8 @@ async function play(page, base) {
   await reach(page, 'bell-0')
   await tap(page)
   await flags(page, [true, true, true])
-  await go(page, 0, 63.2)
+  await go(page, 2.6, 53)
+  await go(page, 0.65, 63.2)
   await reach(page, 'lever')
   await tap(page)
   await screen(page, 'ending')
@@ -264,6 +265,7 @@ async function mobile(browser, base) {
   await page.locator('#touch-action').tap()
   await page.locator('#sign-panel').waitFor({ state: 'visible' })
   await click(page, 'close-sign')
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   const before = await snapshot(page)
   const stick = await page.locator('#move-pad').boundingBox()
   const client = await context.newCDPSession(page)
@@ -306,7 +308,7 @@ try {
     executablePath: process.env.FENER_CHROMIUM || undefined,
     args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-dev-shm-usage'],
   })
-  const page = await browser.newPage({ viewport: { width: 1180, height: 680 }, deviceScaleFactor: 0.6 })
+  const page = await browser.newPage({ viewport: { width: 1180, height: 680 }, deviceScaleFactor: 0.45 })
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('response', response => {
