@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1721">
+  <meta name="description" content="Siste bir gemi ışığını bekliyor. Deniz haritasındaki aynaları çevir, şamandıraları yak ve fenerin sinyalini güverteye ulaştır.">
+  <title>Sis Hattı — Fener Nöbeti</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="instruments.js"></script>
+  <script defer src="chart-art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-emblem" data-icon="lighthouse"></span><span>SİS HATTI</span></div>
+      <nav class="main-nav" aria-label="Ana menü">
+        <button class="nav-link current" id="watch-nav"><i data-icon="compass"></i>Nöbet</button>
+        <button class="nav-link" id="atlas-nav"><i data-icon="atlas"></i>Seyir atlası</button>
+      </nav>
+      <div class="utilities">
+        <button class="utility" id="sound" aria-label="Sesi kapat" title="Sesi kapat" aria-pressed="true"><i data-icon="sound"></i></button>
+        <button class="utility" id="help" aria-label="Oyun kılavuzu" title="Oyun kılavuzu"><span class="help-glyph" aria-hidden="true">?</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="station">
+    <div class="heading">
+      <div>
+        <div class="overline"><span class="accent-dash"></span><span id="sector">FENER BURNU</span><b> / </b><span id="level-number">SEFER 01</span></div>
+        <h1 id="chart-title">İlk Işık</h1>
+      </div>
+      <div class="voyage-info">
+        <span class="voyage-label"><i data-icon="flag"></i><span>Sefer ilerlemesi</span><b id="progress-value">0 / 24</b></span>
+        <div class="voyage-meter" id="voyage-meter" role="progressbar" aria-label="Tamamlanan seferler" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"></div>
+      </div>
+    </div>
+    <div class="cockpit">
+      <section class="chart-panel" aria-labelledby="chart-label">
+        <div class="panel-bar"><div class="panel-title"><i data-icon="compass"></i><h2 id="chart-label">Seyir haritası</h2></div><div class="plot-id" id="plot-id">SH–001</div></div>
+        <div class="chart-window" id="chart-window">
+          <canvas id="chart" tabindex="0" role="group" aria-label="Seyir haritası. Aynaları dokunarak veya ok tuşları ve boşlukla çevir."></canvas>
+          <div id="feedback" class="chart-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="chart-tools">
+          <div class="edit-tools">
+            <button id="undo" class="tool" title="Son hamleyi geri al (Z)"><i data-icon="undo"></i><span>Geri al</span></button>
+            <button id="reset" class="tool" title="Bu haritayı yeniden başlat (R)"><i data-icon="reset"></i><span>Sıfırla</span></button>
+            <button id="hint" class="tool hint-tool" title="Yönü değişmesi gereken bir aynayı göster (H)"><i data-icon="bulb"></i><span>İpucu</span></button>
+          </div>
+          <div class="moves" aria-live="polite"><i data-icon="rotate"></i>Hamle <b id="moves">00</b><span class="move-par" id="move-par" title="Üç yıldız için hedef hamle sayısı">/ 01</span></div>
+        </div>
+      </section>
+      <aside class="logbook" aria-labelledby="log-title">
+        <div class="log-art"><img src="assets/keeper.webp" alt="Gece, kayalık kıyıdaki fenerin altın ışığı denize düşüyor." width="680" height="380"><div class="art-label"><i data-icon="journal"></i><span>NÖBET DEFTERİ</span></div></div>
+        <div class="brief">
+          <div class="brief-kicker" id="chapter-no">BÖLGE I</div>
+          <h2 id="log-title">Fener Burnu</h2>
+          <p id="mission">Kıyıdaki aynaları çevir. Fenerin ışığını şamandıradan geçirip bekleyen gemiye ulaştır.</p>
+          <div class="objectives" aria-label="Sinyal hedefleri">
+            <div><span><i data-icon="buoy"></i>Şamandıralar</span><b id="buoy-count">0 / 1</b></div>
+            <div><span><i data-icon="ship"></i>Gemi bağlantısı</span><b id="ship-state">Bekliyor</b></div>
+          </div>
+          <button class="send" id="send"><i data-icon="radio"></i><span>Sinyali gönder</span><kbd>ENTER</kbd></button>
+        </div>
+      </aside>
+    </div>
+    <div class="chart-key">
+      <div class="legend" aria-label="Harita işaretleri">
+        <span class="legend-name">LEJANT</span>
+        <span><i class="mirror-symbol" aria-hidden="true"></i>Ayna</span>
+        <span><i data-icon="buoy"></i>Şamandıra</span>
+        <span><i data-icon="ship"></i>Gemi</span>
+        <span><b class="ray-symbol" aria-hidden="true"></b>Işık</span>
+      </div>
+      <span class="gesture"><i data-icon="pointer"></i><span>Aynaya dokunarak çevir</span></span>
+    </div>
+    <details id="accessible-map">
+      <summary>Haritayı metinle kullan</summary>
+      <div class="text-board"><p id="map-description"></p><div id="mirror-controls"></div><p id="route-description"></p></div>
+    </details>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialog-title">
+    <div class="dialog-head"><span><i data-icon="lighthouse"></i>SİS HATTI</span><button id="close-sheet" class="utility" aria-label="Kapat"><i data-icon="x"></i></button></div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
