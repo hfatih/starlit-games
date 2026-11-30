@@ -1,10 +1,25 @@
 # Neon Akıntı
 
-Yağmur altındaki endüstriyel limanda tek bir hover aracıyla zamana karşı üç tur at. 1.132 metrelik pist, İskele Düzlüğü’nden Konteyner Geçidi’ne, Asma Viyadük’e, Pompa İstasyonu’na ve Finiş Koridoru’na uzanır.
+Yedi rakip sürücüyle üç şeritli pistlerde yarış. Garajda üç araç var. Yelkovan RS dengeli bir ralli kupesi, Çakıl 5 dar virajlara uygun bir hatchback. Poyraz GT en yüksek düz hızına sahip.
+
+## Yarışlar
+
+Tek yarış seçtiğin pistte üç tur sürer. Sprint Kupası seçilen pistle başlar ve üç farklı pistte koşulur. Her etabın ilk sekiz sırası 12, 9, 7, 5, 4, 3, 2 ve 1 puan alır. Eşit puanda galibiyet sayısı, sonra toplam süre belirleyicidir.
+
+| Pist | Zemin ve rota |
+| --- | --- |
+| Fener Sahili | Asfalt rıhtım, fener burnu ve balıkçı koyu |
+| Kereste Ormanı | Ahşap tabliyeli yol, tomruk iskelesi ve yüksek köprü |
+| Kızıl Kanyon | Sıkıştırılmış toprak, yükselen kaya duvarları ve çift viraj |
+| Çamlı Geçit | Karlı asfalt, dağ evleri ve zirvede firketeler |
+| Bağ Yolu | Köy asfaltı, taş duvarlar ve bağ terasları |
+| Gece Limanı | Islak asfalt, konteynerler ve asma viyadük |
+
+Rakipler viraj öncesi yavaşlar, şerit seçer, sollar ve ekipman kullanır. Yoldaki sarı servis işaretlerinden tek kullanımlık ekipman alırsın. **Nitro** kısa bir hızlanma verir, **Kalkan** teması ya da dalgayı karşılar, **Dalga** yakındaki rakipleri yavaşlatır. Turbo enerjisi ayrıca frenle kayarak ve şarj şeridinden geçerek dolar.
 
 ## Oyna
 
-Starlit Games salonunda **Neon Akıntı** kapağını seç. Hazır oyunu bilgisayarında açmak için deponun kökünde aşağıdaki komutu çalıştır. Ardından tarayıcıda [liman pistini aç](http://localhost:8000/oyun/neon-akinti/dist/index.html).
+Starlit Games salonunda **Neon Akıntı** kapağını seç. Hazır oyunu bilgisayarında açmak için deponun kökünde aşağıdaki komutu çalıştır. Ardından tarayıcıda [oyunu aç](http://localhost:8000/oyun/neon-akinti/dist/index.html).
 
 ```sh
 python3 -m http.server 8000
@@ -18,14 +33,13 @@ WebGL 2 destekleyen bir tarayıcı gerekir. Yarış aracı, çevre, dokular ve s
 | Yön ver | A / D veya ← / → | Sol ve sağ yön düğmeleri |
 | Fren veya drift | S veya ↓, kaymak için aynı anda yön ver | Fren, kaymak için aynı anda yön ver |
 | Turbo | Boşluk tuşunu basılı tut | Turbo düğmesini basılı tut |
+| Ekipman kullan | E | Ekipman simgesine dokun |
 | Piste dön | R | Duraklatma menüsünden **Piste dön** |
 | Duraklat | Esc | Üst köşedeki duraklatma düğmesi |
 
-Yarış 45 enerjiyle başlar. Viyadüğün çıkışındaki geniş şerit ve Pompa İstasyonu’ndaki dar şerit tur başına birer kez 25 enerji verir. Saatte yaklaşık 72 km üzerinde frene basıp yön vererek kaymaya başla. Yarım saniyeden uzun süren temiz kayış turbo enerjisi kazandırır. Düzlüğe çıkarken turboyu aç.
+Her turda sekiz kontrol kapısını sırayla geç. **Piste dön** son geçerli kapıya döndürür. O tur ve yarış süresi rekor dışı kalır, yarışa ve kupa puanları için mücadeleye devam edebilirsin.
 
-Her turda sekiz kontrol kapısını ileri yönde ve sırasıyla geç. **Piste dön**, aracı son geçerli kapının ilerisine yerleştirir. O tur ve yarışın toplamı rekor dışı kalır. Sonraki temiz turlar tur rekoru kazanabilir. Geçerli bir yarışta altın için süre sınırı 01:35.000, gümüş için 01:50.000, bronz için 02:15.000.
-
-Finişte en iyi yarış süresi ve en hızlı geçerli tur bu tarayıcıda saklanır. Sonraki yarışta en iyi turunun hayaleti her tur başında seninle birlikte kalkar. **Ayarlar** menüsünde hayaleti, sesi, görüntü kalitesini ve azaltılmış hareketi değiştirebilirsin. Sekmeden ayrıldığında oyun ve yarış saati birlikte duraklar.
+En iyi süre ve hayalet her pist için ayrı kaydedilir. Ayarlardan sesi, hayaleti, grafik kalitesini ve azaltılmış hareketi değiştirebilirsin. Sekmeden ayrıldığında yarış duraklar.
 
 ## Geliştirme ve dağıtım
 
@@ -50,12 +64,6 @@ npm run preview
 
 ## Doğrulama
 
-`npm test` pist birleşimini, bariyer sınırlarını, sıralı kapı geçişlerini, tur saatini, turbo tüketimini, drift ve şerit şarjını, piste dönüşü ve hayalet kaydını denetler. Node.js 24.22.3 üzerinde 60 Hz sabit adımlı fizik pilotu, yalnız gaz ve yön girdileriyle 24 kapıyı geçti. Üç turda bariyer teması sıfırdı. Toplam süre **01:42.078**, en iyi tur **00:33.692**, o turdan kaydedilen hayalet örneği **675**.
-
-Chromium 156.0.8078.79 kabul testinde tarayıcının W, A ve D tuş olaylarıyla üç tur tamamlandı. Sonuç ekranı gümüş madalya ve **01:42.078** gösterdi. Tekrar yarış geri sayımı başlattı. Sayfa yenilendiğinde derece korundu ve sonraki yarışta 675 örnekli hayalet göründü. Viyadük ve Pompa İstasyonu kadrajları incelendi.
-
-960 × 600 görünümde, düşük kalitede, SwiftShader yazılım çizicisiyle son sekiz saniyede ölçülen ortanca kare hızı **10,6 FPS** idi. Bu koşulda dinamik çizim çözünürlüğü 537 × 336 oldu. Fiziksel telefon performansı ölçülmedi.
-
-Görüntü performansı hedefi masaüstünde 60 FPS, orta sınıf mobil cihazlarda 30 FPS. Yerel üretim paketinde HTML, JavaScript, CSS ve SVG için gzip ile altı WOFF2 dosyası birlikte yaklaşık **0,28 MB** tutar. Tarayıcının indireceği yazı tipi alt kümeleri görüntülenen metne göre değişir.
+`npm test` her pistte üç tam tur, sekiz sürücünün finiş sırası, turbo, ekipmanlar, temas, piste dönüş, hayalet ve kayıt kurallarını çalıştırır. Dokunmatik giriş testleri yön, gaz, fren ve turbonun eşzamanlı çalışmasını ve odak kaybında basılı kontrollerin bırakılmasını denetler.
 
 Three.js için MIT, Archivo Black ve Barlow yazı tipleri için SIL Open Font License 1.1 geçerlidir. Lisans metinleri dağıtıma da eklenir. [Lisanslar](public/lisanslar/)

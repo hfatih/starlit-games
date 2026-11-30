@@ -1,17 +1,19 @@
-import { TRACK_VERSION } from './track'
+import { TRACK_VERSION, track, type CourseId } from './track'
 import { PHYSICS_VERSION } from './drive'
 
 // Seconds and metres, with yaw in radians. The compact format keeps long laps small.
 export type GhostSample = [time: number, x: number, y: number, z: number, yaw: number]
 export type GhostPose = { x: number; y: number; z: number; yaw: number }
 export interface GhostLap {
+  courseId: CourseId
   trackVersion: number
   physicsVersion: number
   count: number
   duration: number
   samples: GhostSample[]
 }
-export const RECORD_KEY = 'starlit.neon-akinti.records.v1'
+export const recordKey = (courseId: CourseId) => 'starlit.neon-akinti.circuit.v2.' + courseId
+export const RECORD_KEY = recordKey('sahil')
 export const MAX_GHOST_SAMPLES = 12_002
 type RecordStorage = Pick<Storage, 'getItem' | 'setItem'>
 
@@ -24,13 +26,13 @@ function validTime(value: unknown): value is number {
 }
 
 export function makeGhost(duration: number, samples: GhostSample[]): GhostLap {
-  return { trackVersion: TRACK_VERSION, physicsVersion: PHYSICS_VERSION, count: samples.length, duration, samples }
+  return { courseId: track.course.id, trackVersion: TRACK_VERSION, physicsVersion: PHYSICS_VERSION, count: samples.length, duration, samples }
 }
 
-export function validGhost(value: unknown, bestTime: number | null): value is GhostLap {
+export function validGhost(value: unknown, bestTime: number | null, courseId: CourseId = track.course.id): value is GhostLap {
   if (!value || typeof value !== 'object' || bestTime === null) return false
   const g = value as Partial<GhostLap>
-  if (g.trackVersion !== TRACK_VERSION || g.physicsVersion !== PHYSICS_VERSION ||
+  if (g.courseId !== courseId || g.trackVersion !== TRACK_VERSION || g.physicsVersion !== PHYSICS_VERSION ||
     !validTime(g.duration) || Math.abs(g.duration - bestTime) > 0.0005 ||
     !Array.isArray(g.samples) || g.count !== g.samples.length ||
     g.samples.length < 2 || g.samples.length > MAX_GHOST_SAMPLES) return false
@@ -75,16 +77,16 @@ export class RecordStore {
   ghost: GhostLap | null = null
   private storage: RecordStorage | null
 
-  constructor(storage = browserStorage()) {
+  constructor(storage = browserStorage(), private readonly courseId: CourseId = track.course.id) {
     this.storage = storage
     try {
-      const json = storage?.getItem(RECORD_KEY)
+      const json = storage?.getItem(recordKey(this.courseId))
       if (!json || json.length > 3_000_000) return
       const saved = JSON.parse(json)
       if (saved?.trackVersion !== TRACK_VERSION || saved?.physicsVersion !== PHYSICS_VERSION) return
       if (validTime(saved.bestRace)) this.bestRace = saved.bestRace
       if (validTime(saved.bestLap)) this.bestLap = saved.bestLap
-      if (validGhost(saved.ghost, this.bestLap)) this.ghost = saved.ghost
+      if (validGhost(saved.ghost, this.bestLap, this.courseId)) this.ghost = saved.ghost
     } catch { /* Private browsing and malformed JSON both leave the game playable. */ }
   }
 
@@ -94,14 +96,14 @@ export class RecordStore {
     if (newRaceRecord) this.bestRace = total
     if (newLapRecord) {
       this.bestLap = lap
-      this.ghost = validGhost(ghost, lap) ? ghost : null
+      this.ghost = validGhost(ghost, lap, this.courseId) ? ghost : null
     }
     if ((newRaceRecord || newLapRecord) && this.storage) {
       const base = { trackVersion: TRACK_VERSION, physicsVersion: PHYSICS_VERSION, bestLap: this.bestLap, bestRace: this.bestRace }
       try {
-        this.storage.setItem(RECORD_KEY, JSON.stringify({ ...base, ghost: this.ghost }))
+        this.storage.setItem(recordKey(this.courseId), JSON.stringify({ ...base, ghost: this.ghost }))
       } catch {
-        try { this.storage.setItem(RECORD_KEY, JSON.stringify(base)) } catch { /* Session records stay in memory. */ }
+        try { this.storage.setItem(recordKey(this.courseId), JSON.stringify(base)) } catch { /* Session records stay in memory. */ }
       }
     }
     return { newRaceRecord, newLapRecord }

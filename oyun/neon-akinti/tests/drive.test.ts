@@ -1,10 +1,12 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { Drive, FIXED_DT } from '../src/drive';
-import { angleDifference, track } from '../src/track';
+import { angleDifference, courses, coursePreview, setCourse, track } from '../src/track';
 import { Race } from '../src/race';
 import { RecordStore, validGhost } from '../src/records';
 
+// The fixed reference course protects the original driving and lap regressions.
+setCourse('liman');
 const straight = { steer: 0, gas: true, brake: false, turbo: false };
 test('Ortak pist verisi uzunluğu, dikişi ve bariyer genişliklerini korur', () => {
   assert.ok(track.length > 1100 && track.length < 1200, String(track.length));
@@ -67,7 +69,21 @@ test('Temiz frenli kayış şarj verir, temas ve ters yön şarjı keser', () =>
   for(let i=0; i<42; i++) car.step(FIXED_DT, {steer:1,gas:false,brake:true,turbo:false});
   assert.equal(car.energy,45);
 });
-test('Tam gaz üç tur yalnızca sayısal gaz ve yön girdileriyle geçilir', () => {
+for (const course of courses) test(course.name + ': üç tur ve üç şerit', () => {
+  setCourse(course.id);
+  const preview = coursePreview(course.id);
+  assert.equal(preview.length, track.length);
+  assert.ok(preview.path.startsWith('M') && preview.path.endsWith('Z'));
+  for (let s = 0; s < track.length; s += 5) {
+    const f = track.at(s);
+    for (const lane of [-1,0,1]) {
+      const d = lane * f.width / 3;
+      assert.ok(Math.abs(d) + 1.36 < f.width / 2);
+      const position = f.center.clone().addScaledVector(f.right, d);
+      const delta = Math.abs(track.near(position.x, position.z, s).s - s);
+      assert.ok(Math.min(delta, track.length - delta) < .6);
+    }
+  }
   const car = new Drive();
   car.reset(0,22);
   const records = new RecordStore(null);
@@ -75,7 +91,7 @@ test('Tam gaz üç tur yalnızca sayısal gaz ve yön girdileriyle geçilir', ()
   race.start(car);
   let ticks=0, contacts=0;
   // A test driver issues the same full-left/full-right key values as a keyboard.
-  for (; ticks<135*60 && !race.result; ticks++) {
+  for (; ticks<150*60 && !race.result; ticks++) {
     const look = track.at(car.s+Math.max(10,car.speed*.38));
     const target = Math.atan2(look.center.x-car.position.x, look.center.z-car.position.z);
     const error = angleDifference(target,car.yaw);
@@ -89,10 +105,11 @@ test('Tam gaz üç tur yalnızca sayısal gaz ve yön girdileriyle geçilir', ()
   assert.equal(race.result.laps.length,3);
   assert.ok(race.result.laps.every(lap => lap.valid));
   assert.ok(validGhost(records.ghost, records.bestLap));
-  assert.ok(race.result.total >= 85 && race.result.total <= 135);
+  assert.ok(race.result.total >= (course.id === 'liman' ? 85 : 60) && race.result.total <= 150);
   assert.equal(contacts,0);
-  console.log('Klavye girdili fizik pilotu', JSON.stringify({length:track.length,
+  console.log(course.name, JSON.stringify({length:track.length,
     finishSeconds:race.result.total, laps:race.result.laps, contactTicks:contacts, ghostSamples:records.ghost.count}));
+  setCourse('liman');
 
 });
 test('Tam turbo ile duvara çapraz sürüşte bariyerin dışına geçilmez', () => {

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { track } from './track';
+import { createDayWorld, type DayCourseId } from './scenic-world';
 
 export interface HarborWorld {
   update(timeSeconds: number, focus: T.Vector3, usedStrips?: readonly boolean[]): void;
@@ -154,7 +155,8 @@ function arrowsTexture(direction:number) {
     }
   });
 }
-export function createWorld(scene:T.Scene):HarborWorld {
+export function createWorld(scene:T.Scene, courseId: DayCourseId | 'liman' = 'liman'):HarborWorld {
+  if (courseId !== 'liman') return createDayWorld(scene, courseId);
   const r=randomSequence(67123);
   const sceneSky=sky(scene);
   scene.background=new T.Color('#345676'); scene.fog=new T.FogExp2('#416380',.0025);
@@ -238,7 +240,7 @@ export function createWorld(scene:T.Scene):HarborWorld {
   }
   for(let s=1;s<track.length;s+=11){
     const f=track.at(s);
-    blocks.add(point(f,0,.018),v(.12,.025,2.4),'#798993',f.heading);
+    for (const side of [-1, 1]) lights.add(point(f,side*f.width/6,.025),v(.16,.03,3.5),'#b0bcb6',f.heading);
   }
   // Stiffened bridge spans leave open water visible below the elevated road.
   for(let s=0;s<track.length;s+=24){

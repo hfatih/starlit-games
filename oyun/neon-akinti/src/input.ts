@@ -2,6 +2,7 @@ export interface InputActions {
   isDriving(): boolean
   pause(): void
   recover(): void
+  useItem?(): void
   escape?(): boolean
   blur(): void
 }
@@ -43,6 +44,11 @@ export function createInput(actions: InputActions) {
       return
     }
     if (!actions.isDriving()) return
+    if (event.code === 'KeyE' && !event.repeat) {
+      event.preventDefault()
+      actions.useItem?.()
+      return
+    }
     if (event.code === 'KeyR' && !event.repeat) {
       event.preventDefault()
       clear()

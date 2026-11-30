@@ -1,14 +1,23 @@
+import type { CarKind } from './cars';
 import { Vector3 } from 'three';
 import { makeFrame, track } from './track';
 
-export const PHYSICS_VERSION = 1;
+export const PHYSICS_VERSION = 2;
 export const FIXED_DT = 1 / 60;
 export interface DriveInput { steer: number; gas: boolean; brake: boolean; turbo: boolean }
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 const approach = (current: number, target: number, rate: number, dt: number) =>
   current + (target - current) * (1 - Math.exp(-rate * dt));
 
+const setups = {
+  rally: {top:52, acceleration:11, steer:1, grip:1},
+  hatch: {top:49, acceleration:12.4, steer:1.10, grip:1.05},
+  gt: {top:58, acceleration:11.6, steer:.93, grip:.97},
+};
+const roadGrip = {sahil:1, liman:1, orman:.91, kanyon:.84, kar:.78, bag:.98};
+
 export class Drive {
+  kind: CarKind = 'rally';
   readonly position = new Vector3();
   readonly previous = new Vector3();
   readonly velocity = new Vector3();
@@ -62,18 +71,19 @@ export class Drive {
     const driftRequest = input.brake && Math.abs(input.steer) > .32 && this.speed >= 20;
     this.grip = approach(this.grip, Number(driftRequest), driftRequest ? 5 : 3.5, dt);
     const turnSpeed = clamp(this.speed / 5, .34, 1) * (2.13 - .014 * Math.min(this.speed, 58));
-    const yawRate = this.steering * turnSpeed * (1 + .32 * this.grip);
+    const setup = setups[this.kind];
+    const yawRate = this.steering * setup.steer * turnSpeed * (1 + .32 * this.grip);
     this.yaw -= yawRate * dt;
     const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     let forward = this.velocity.x * fx + this.velocity.z * fz;
     let side = -this.velocity.x * fz + this.velocity.z * fx;
-    side *= Math.exp(-(7.1 - 5.15 * this.grip) * dt);
+    side *= Math.exp(-(7.1 - 5.15 * this.grip) * roadGrip[track.course.id] * setup.grip * dt);
     if (input.brake) {
       forward = Math.sign(forward) * Math.max(0, Math.abs(forward) - (driftRequest ? 13.8 : 22) * dt);
     } else if (input.gas || this.turbo) {
-      const cap = this.turbo ? 72 : 52;
+      const cap = this.turbo ? setup.top+20 : setup.top;
       if (forward < cap) {
-        const force = 11 * (1 - .52 * Math.max(0, forward) / 52) + (this.turbo ? 13 : 0);
+        const force = setup.acceleration * (1 - .52 * Math.max(0, forward) / setup.top) + (this.turbo ? 13 : 0);
         forward = Math.min(cap, forward + force * dt);
       } else forward = Math.max(cap, forward - 6 * dt);
     } else {
