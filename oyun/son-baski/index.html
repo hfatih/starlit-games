@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#efe9d6" />
+    <meta
+      name="description"
+      content="Son Baskı. Üç renkli matbaanda 24 özgün afişi hizala, mürekkepleri diz ve rakleyi çek."
+    />
+    <title>Son Baskı · Starlit Games</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="stil.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <button class="brand" data-act="home" aria-label="Son Baskı ana ekranı">
+        <i class="brand-icon" aria-hidden="true"></i><strong>SON BASKI</strong>
+      </button>
+      <nav aria-label="Atölye menüsü">
+        <button data-act="jobs">Siparişler</button><button data-act="gallery">Arşiv</button
+        ><button data-act="settings" aria-label="Ayarlar">Ayarlar</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="home">
+        <div class="hero">
+          <div class="copy">
+            <div class="eyebrow"><i class="short-rule"></i> Serigrafi atölyesi</div>
+            <h1>SON<br /><span>BASKI</span></h1>
+            <p>Üç renk kalıbını hizala, rakleyi çek. Şehrin afişleri senin tezgâhından çıksın.</p>
+            <div class="actions">
+              <button class="solid" data-act="start" id="start">Vardiyaya başla</button
+              ><button class="outline" data-act="free">Serbest atölye</button>
+            </div>
+            <button class="under" data-act="daily" id="daily-link">Günün baskısı</button>
+          </div>
+          <figure>
+            <canvas
+              id="hero-art"
+              width="920"
+              height="650"
+              aria-label="Caz Gecesi, Süsen ve Halkalı Gezegen afişleri baskı masasında"
+            ></canvas>
+            <figcaption>
+              <span>Atölyeden seçmeler</span><i></i><span>Üç renk serigrafi</span>
+            </figcaption>
+          </figure>
+        </div>
+        <section class="collections">
+          <div class="collections-heading">
+            <h2>Koleksiyonlar</h2>
+            <span id="home-count"></span>
+          </div>
+          <div id="home-chapters"></div>
+        </section>
+      </section>
+      <section id="game" hidden>
+        <div class="game-head">
+          <div>
+            <div class="eyebrow" id="work-id"></div>
+            <h2 id="work-title"></h2>
+          </div>
+          <div class="actions">
+            <button class="outline sm" data-act="help">Rehber</button
+            ><button class="outline sm" data-act="pause">Mola</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <aside class="order-sheet">
+            <div class="eyebrow">İş emri</div>
+            <h3 id="client"></h3>
+            <p id="brief"></p>
+            <button id="reference" data-act="reference" aria-label="Orijinal prova afişini büyüt">
+              <canvas id="sample" width="240" height="320"></canvas
+              ><span>Orijinal prova · büyüt</span>
+            </button>
+            <div id="order-ticket"></div>
+          </aside>
+          <section class="board-section">
+            <div class="board-tools">
+              <button id="guide-btn" data-act="guides" aria-pressed="true">Kayıt işaretleri</button
+              ><button id="ghost-btn" data-act="ghost" aria-pressed="false">Işık masası</button
+              ><button id="solo-btn" data-act="solo" aria-pressed="false">Tek kalıp</button>
+            </div>
+            <div class="bed" id="bed">
+              <canvas
+                id="sheet"
+                aria-label="Tezgâhtaki afiş. Seçili kalıbı parmağınla veya ok tuşlarıyla kaydır."
+              ></canvas>
+            </div>
+            <div class="board-foot">
+              <span id="bed-caption">Baskı tablası</span><span id="feedback" role="status"></span>
+            </div>
+          </section>
+          <aside class="controls">
+            <div class="eyebrow">Renk kalıpları</div>
+            <div id="plates"></div>
+            <div id="edit-box">
+              <div class="move-row">
+                <div class="dpad" aria-label="Kalıp konumu">
+                  <button data-op="up" aria-label="Yukarı kaydır">↑</button
+                  ><button data-op="left" aria-label="Sola kaydır">←</button
+                  ><button data-op="down" aria-label="Aşağı kaydır">↓</button
+                  ><button data-op="right" aria-label="Sağa kaydır">→</button>
+                </div>
+                <div id="rot-tools">
+                  <button id="ccw" data-op="ccw" aria-label="Sola döndür">−15°</button
+                  ><button data-op="cw" aria-label="Sağa döndür">+15°</button>
+                </div>
+              </div>
+              <div class="edit-links">
+                <button id="flip" data-op="mirror">Ayna çevir</button
+                ><button data-act="undo" id="undo">Geri al</button
+                ><button id="hint" data-act="hint">Ustaya sor</button>
+              </div>
+            </div>
+            <div id="stack-tools"></div>
+            <div id="palette-tools" hidden></div>
+            <button class="solid print-btn" data-act="press">Baskıya geç</button>
+          </aside>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <div class="lib-head">
+          <div class="eyebrow" id="lib-kicker"></div>
+          <h2 id="lib-title"></h2>
+          <p id="lib-desc"></p>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="cards"></div>
+      </section>
+    </main>
+    <footer>
+      <span>Starlit Games</span><span id="foot-state">Kâğıt &amp; mürekkep</span
+      ><i class="regmark" aria-hidden="true"></i>
+    </footer>
+    <div id="veil" hidden>
+      <section
+        id="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        tabindex="-1"
+      ></section>
+    </div>
+    <script src="siparisler.js"></script>
+    <script src="tezgah.js"></script>
+    <script>
+      const BaskiKaliplari = [];
+    </script>
+    <script src="kaliplar/baski-1.js"></script>
+    <script src="kaliplar/baski-2.js"></script>
+    <script src="kaliplar/baski-3.js"></script>
+    <script src="kaliplar/baski-4.js"></script>
+    <script src="kaliplar/baski-5.js"></script>
+    <script src="kaliplar/baski-6.js"></script>
+    <script src="kayit.js"></script>
+    <script src="baski.js"></script>
+    <script src="ses.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>

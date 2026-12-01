@@ -1,9 +1,10 @@
 # Starlit Games
 
-Starlit Games, 43 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 44 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Son Baskı](oyun/son-baski/index.html) | Üç renk kalıbını hizalayarak 24 serigrafi afiş bas. Serbest atölyede afişleri karıştır, kendi başlığını koy ve baskını PNG olarak sakla. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/son-baski.zip) |
 | [SİS HATTI](oyun/sis-hatti/index.html) | Aynaları çevir, şamandıraları aynı ışınla aydınlat ve deniz fenerinin sinyalini sisten gemiye ulaştır. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/sis-hatti.zip) |
 | [Neon Akıntı](oyun/neon-akinti/dist/index.html) | Üç otomobilden birini seç, altı pistte yedi rakiple kapış. Ahşap köprülerde ve asfalt virajlarda ekipman toplayarak Sprint Kupası’na katıl. |
 | [AYAKTA — Yürüyen Apartman](oyun/ayakta/index.html) | Odaları raylarda kaydır, sigortaları paylaştır ve altı bacaklı Dut Apartmanı’nı dokuz yol kesiminden geçirip yeni temellerine oturt. [Tek dosyalık oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/ayakta.zip) |
