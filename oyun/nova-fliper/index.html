@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101119">
+  <meta name="description" content="Üç top, iki palet ve binlerce kozmik pinball masası. Nova Fliper'de hedefi geç ve rekorunu yükselt.">
+  <title>Nova Fliper — Starlit Games</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tables.js"></script>
+  <script defer src="physics.js"></script>
+  <script defer src="playfield.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="arcade.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><i class="logo" data-icon="orbit"></i><h1>NOVA <em>FLİPER</em></h1></div>
+      <nav aria-label="Oyun menüsü">
+        <button class="navbutton" id="table-list"><i data-icon="grid"></i><span>Masalar</span></button>
+        <button class="navbutton" id="guide"><i data-icon="guide"></i><span>Kılavuz</span></button>
+        <span class="nav-rule"></span>
+        <button class="navbutton icon-only" id="sound" aria-label="Sesi kapat" title="Sesi kapat"><i data-icon="sound"></i></button>
+        <button class="navbutton icon-only" id="pause" aria-label="Duraklat" title="Duraklat (P)"><i data-icon="pause"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main class="arena">
+    <section class="mission">
+      <div class="eyebrow"><b></b><span id="table-id">TURNUVA · MASA 01 / 12</span></div>
+      <h2 id="table-title">Kozmik Yolcu</h2>
+      <div class="poster">
+        <img src="assets/backglass.webp" alt="Halkalı bir gezegenin yanından geçen krom uzay roketi" width="800" height="440">
+      </div>
+      <div class="target-card">
+        <div class="small-head"><i data-icon="target"></i><h3>Masa hedefi</h3></div>
+        <div class="goal-number"><strong id="goal">—</strong><span>puan</span></div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Hedefe ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b></b></div>
+        <p id="objective">Üç top bitmeden hedef puana ulaş.</p>
+      </div>
+      <div class="tour-summary"><i data-icon="flag"></i><span>Turnuva</span><strong id="tour-score">0 / 12</strong></div>
+    </section>
+    <section class="play" aria-label="Pinball oyun alanı">
+      <div class="cabinet" id="cabinet">
+        <canvas id="field" tabindex="0" role="img" aria-label="Pinball masası. Sol ve sağ paletleri A ve D veya ok tuşlarıyla kontrol et."></canvas>
+        <div id="veil" class="veil" hidden>
+          <div class="placard"><i id="veil-icon" data-icon="pause"></i><h2 id="veil-title">Duraklatıldı</h2><p id="veil-copy"></p><button class="primary" id="veil-action">Devam et</button><button class="subtle" id="veil-extra" hidden>Yeniden oyna</button></div>
+        </div>
+      </div>
+      <div class="paddles" aria-label="Palet kumandası">
+        <button id="left" class="paddle left" aria-label="Sol palet" aria-pressed="false"><i data-icon="left"></i><span>Sol palet</span><kbd>A</kbd></button>
+        <button id="right" class="paddle right" aria-label="Sağ palet" aria-pressed="false"><kbd>D</kbd><span>Sağ palet</span><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <aside class="dashboard" aria-label="Masa göstergeleri">
+      <section class="score-card panel">
+        <div class="small-head"><i data-icon="score"></i><h3>Skor</h3></div>
+        <div class="display" id="display" aria-label="Skor 0"><span id="score-digits" aria-hidden="true"></span></div>
+        <div class="record"><span><i data-icon="cup"></i>En iyi</span><strong id="best">0</strong></div>
+      </section>
+      <section class="round-card panel">
+        <div><span class="micro">OYUNDAKİ TOP</span><div class="ball-counter" id="balls" aria-label="Top 1 / 3"><b></b><b></b><b></b></div></div>
+        <div><span class="micro">ÇARPAN</span><strong id="multiplier">×1</strong></div>
+      </section>
+      <section class="launch-box panel">
+        <div class="small-head"><i data-icon="spring"></i><h3>Fırlatıcı</h3></div>
+        <div class="power-track" id="power" aria-hidden="true"><b></b></div>
+        <button id="launch" class="primary launch"><i data-icon="launch"></i><span>Topu fırlat</span></button>
+        <p id="power-help">Gücü ayarlamak için basılı tut, bırakınca fırlat.</p>
+      </section>
+      <section class="comms" aria-label="Masa durumu">
+        <b id="status-bulb"></b><div><h3 id="status">Top hazır</h3><p id="message" aria-live="polite">Fırlatma kanalında bekliyor.</p></div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span><i data-icon="orbit"></i>NOVA FLİPER</span><button id="close" class="navbutton icon-only" aria-label="Kapat"><i data-icon="close"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
