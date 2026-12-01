@@ -108,12 +108,22 @@ function routeOutline(id: CourseId) {
 }
 
 function carSide(id: CarKind) {
-  const profile = {
+  const profiles: Record<CarKind,string> = {
     rally:'M8 37 14 30 35 26 48 13 70 13 87 26 105 28 113 34 112 41 8 41Z',
     hatch:'M12 38 17 19 30 15 57 15 73 27 99 30 105 36 105 42 12 42Z',
-    gt:'M5 37 13 32 39 27 57 18 80 19 95 27 109 29 116 34 113 41 5 41Z'
-  }[id]
-  return `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${profile}" fill="var(--livery)" stroke="currentColor" stroke-width="2.5"/><path d="${id === 'hatch' ? 'M26 19 H55 L65 26 H24Z' : id === 'gt' ? 'M47 26 59 21 77 22 84 26Z' : 'M43 26 50 16 68 16 79 26Z'}" fill="currentColor"/><path d="M14 33 H98" stroke="#fff5d7" stroke-width="2.7"/>${[30,91].map(x=>`<circle cx="${x}" cy="40" r="8.5" fill="currentColor"/><circle cx="${x}" cy="40" r="4" fill="#dfd8c6"/>`).join('')}</svg>`
+    gt:'M5 37 13 32 39 27 57 18 80 19 95 27 109 29 116 34 113 41 5 41Z',
+    roadster:'M7 38 14 33 32 30 44 23 55 22 61 28 101 30 111 35 111 41 7 41Z',
+    pickup:'M6 36 10 28 43 27 51 13 75 13 84 27 103 28 114 34 112 42 6 42Z',
+    muscle:'M4 37 11 33 39 30 56 22 79 22 91 28 109 29 117 34 114 41 4 41Z',
+    buggy:'M6 38 13 35 25 35 37 22 83 22 97 31 110 33 115 37 111 41 6 41Z'
+  };
+  const profile=profiles[id];
+  const glass:Record<CarKind,string>={
+    rally:'M43 26 50 16 68 16 79 26Z',hatch:'M26 19 H55 L65 26 H24Z',gt:'M47 26 59 21 77 22 84 26Z',
+    roadster:'M48 25 51 20 60 20 65 25Z',pickup:'M47 25 51 16 70 16 75 25Z',
+    muscle:'M48 26 58 22 78 22 87 27Z',buggy:'M37 25 43 18 59 18 64 25Z'
+  };
+  return `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="${profile}" fill="var(--livery)" stroke="currentColor" stroke-width="2.5"/><path d="${glass[id]}" fill="currentColor"/><path d="M14 33 H98" stroke="#fff5d7" stroke-width="2.7"/>${[30,91].map(x=>`<circle cx="${x}" cy="40" r="8.5" fill="currentColor"/><circle cx="${x}" cy="40" r="4" fill="#dfd8c6"/>`).join('')}</svg>`
 }
 const settingsRows = [
   ['sound', 'Ses', 'Motor ve yarış sesleri'],

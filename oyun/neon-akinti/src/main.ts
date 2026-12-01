@@ -17,6 +17,13 @@ import { RaceAudio } from './audio';
 import { Sparks } from './sparks';
 
 type Phase = 'menu' | 'countdown' | 'race' | 'paused' | 'finish' | 'results' | 'lost';
+type EngineVoiceKind = 'rally' | 'hatch' | 'gt';
+function engineVoice(kind:CarKind):EngineVoiceKind {
+  if(kind==='roadster'||kind==='muscle')return 'gt';
+  if(kind==='pickup')return 'rally';
+  if(kind==='buggy')return 'hatch';
+  return kind;
+}
 
 function boot() {
   const canvas = document.querySelector<HTMLCanvasElement>('#game')!;
@@ -280,7 +287,7 @@ function boot() {
     }
     if(phase==='race' && stamp-lastHud>=50){updateHud(); lastHud=stamp;}
     sound.engine(drive.speed,drive.turbo||grid.boost>0,phase==='race'||phase==='countdown',
-      throttle,drive.drift,track.course.id==='orman',grid.nearby,drive.kind,braking);
+      throttle,drive.drift,track.course.id==='orman',grid.nearby,engineVoice(drive.kind),braking);
     paint(dt,phase==='paused'||phase==='finish'||phase==='results'?1:Math.min(1,accumulator/FIXED_DT));
     if(delta>0 && delta<1 && phase!=='paused') {
       perfTime+=delta;perfFrames++;

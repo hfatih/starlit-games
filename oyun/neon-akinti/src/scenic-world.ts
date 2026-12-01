@@ -89,6 +89,9 @@ function coast(scene:T.Scene,b:Scenery,land:Land) {
   const sea=new T.Mesh(new T.PlaneGeometry(2150,2150),new T.MeshLambertMaterial({map:ripples,color:'#f0ffff'}));
   sea.rotation.x=-Math.PI/2;sea.position.set(land.center.x,.18,land.center.z);scene.add(sea);
   rockyIslet(b,-31,55,24,3.0);lighthouse(b,v(-31,3,55),22.5);
+  // A second beacon marks the far end of the new coastal loop above Ayışığı Koyu.
+  const farBeacon=land.beside(.64,-1,27);
+  if(land.clear(farBeacon,5))lighthouse(b,farBeacon,17.5);
   boat(b,v(-24,.20,31),5.7,1.85,'#bc593c');boat(b,v(-47,.20,47),8.2,.35,'#487b86');
   for(let i=0;i<34;i++){
     const side=i%4? -1:1, u=(i*.14857+.015)%1;

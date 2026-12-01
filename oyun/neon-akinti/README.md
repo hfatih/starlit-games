@@ -1,6 +1,6 @@
 # Neon Akıntı
 
-Yedi rakip sürücüyle üç şeritli pistlerde yarış. Garajda üç araç var. Yelkovan RS dengeli bir ralli kupesi, Çakıl 5 dar virajlara uygun bir hatchback. Poyraz GT en yüksek düz hızına sahip.
+Yedi rakip sürücüyle üç şeritli pistlerde yarış. Garajda yedi araç var: Yelkovan RS ralli kupesi, Çakıl 5 hatchback, Poyraz GT, açık Lodos S roadster, Toros 4×4 arazi pikabı, Barut V8 fastback ve Kumul XR buggy. Her aracın görünüşü ve yol tutuşu farklı.
 
 ## Yarışlar
 
@@ -8,7 +8,7 @@ Tek yarış seçtiğin pistte üç tur sürer. Sprint Kupası seçilen pistle ba
 
 | Pist | Zemin ve rota |
 | --- | --- |
-| Fener Sahili | Asfalt rıhtım, fener burnu ve balıkçı koyu |
+| Fener Sahili | 1,31 km asfalt kıyı rotası; rıhtım, Fener Burnu, Ayışığı Koyu ve ikinci fener geçidi |
 | Kereste Ormanı | Ahşap tabliyeli yol, tomruk iskelesi ve yüksek köprü |
 | Kızıl Kanyon | Sıkıştırılmış toprak, yükselen kaya duvarları ve çift viraj |
 | Çamlı Geçit | Karlı asfalt, dağ evleri ve zirvede firketeler |

@@ -2,7 +2,7 @@ import { CatmullRomCurve3, Vector3 } from 'three';
 import { courses, getCourse, type Course, type CourseId } from './courses';
 export { courses, getCourse, type CourseId, type Course } from './courses';
 
-export const TRACK_VERSION = 2;
+export const TRACK_VERSION = 3;
 export interface TrackFrame {
   s: number; u: number; width: number; heading: number; curvature: number; sector: number;
   center: Vector3; tangent: Vector3; right: Vector3;

@@ -8,12 +8,12 @@ export type RaceItem = 'nitro' | 'kalkan' | 'dalga';
 export const ITEM_NAMES: Record<RaceItem, string> = { nitro: 'Nitro', kalkan: 'Kalkan', dalga: 'Dalga' };
 const items: RaceItem[] = ['nitro', 'kalkan', 'dalga'];
 const drivers: [string, CarKind, string, number, number][] = [
-  ['Defne', 'rally', '#dbb448', 17, 40.8],
+  ['Defne', 'roadster', '#dbb448', 17, 40.8],
   ['Mert', 'gt', '#4b88b9', 4, 42.4],
   ['Ece', 'hatch', '#d34c58', 23, 41.4],
-  ['Bora', 'rally', '#7c99ba', 71, 39.2],
-  ['Sena', 'gt', '#46846e', 9, 43.3],
-  ['Aras', 'hatch', '#bc7951', 36, 38.4],
+  ['Bora', 'pickup', '#7c99ba', 71, 39.2],
+  ['Sena', 'muscle', '#46846e', 9, 43.3],
+  ['Aras', 'buggy', '#bc7951', 36, 38.4],
   ['Ada', 'rally', '#e7d3b0', 52, 40.1]
 ];
 const clamp = (x:number, lo:number, hi:number) => Math.max(lo, Math.min(hi,x));

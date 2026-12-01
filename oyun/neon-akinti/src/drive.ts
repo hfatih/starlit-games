@@ -13,6 +13,10 @@ const setups = {
   rally: {top:52, acceleration:11, steer:1, grip:1},
   hatch: {top:49, acceleration:12.4, steer:1.10, grip:1.05},
   gt: {top:58, acceleration:11.6, steer:.93, grip:.97},
+  roadster: {top:55, acceleration:12.2, steer:1.13, grip:1.06},
+  pickup: {top:46, acceleration:10.5, steer:.84, grip:1.08},
+  muscle: {top:61, acceleration:12.0, steer:.88, grip:.91},
+  buggy: {top:50, acceleration:13.0, steer:1.04, grip:.96},
 };
 const roadGrip = {sahil:1, liman:1, orman:.91, kanyon:.84, kar:.78, bag:.98};
 

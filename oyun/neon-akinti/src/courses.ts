@@ -27,14 +27,18 @@ function sectors(...entries: SectorEntry[]): Sector[] {
 export const courses: readonly Course[] = [
   {
     id: 'sahil', name: 'Fener Sahili', surface: 'Asfalt', color: '#168e9b',
-    description: 'Rıhtımdan fener burnuna uzanan geniş ve hızlı virajlar.',
+    description: 'Rıhtımdan Fener Burnu’na, Ayışığı Koyu çevresindeki uzun kıyı yoluna uzan.',
     waypoints: [
       [0, 4, 0], [0, 4, 78], [20, 5, 143], [78, 8, 187], [147, 13, 176],
-      [199, 18, 118], [241, 15, 77], [239, 11, 24], [191, 8, -8],
+      [199, 18, 118], [241, 15, 77], [239, 11, 24], [247, 10, -28],
+      [275, 11, -68], [297, 13, -111], [300, 16, -153], [284, 18, -190],
+      [255, 17, -216], [222, 13, -219], [200, 10, -196], [187, 8, -158],
+      [187, 8, -112], [191, 8, -8],
       [121, 5, -22], [83, 4, -66], [39, 4, -90], [3, 4, -61], [0, 4, -28],
     ],
-    sectors: sectors([0,'Rıhtım',19], [.19,'Sahil Yolu',18], [.39,'Fener Burnu',16.8],
-      [.61,'Balıkçı Koyu',17.6], [.83,'Mendirek',18.4]),
+    sectors: sectors([0,'Rıhtım',19], [.17,'Sahil Yolu',18], [.37,'Fener Burnu',17.2],
+      [.51,'Ayışığı Koyu',16.8], [.70,'Lodos Feneri',17.2], [.79,'Mendirek',18.0],
+      [.90,'Balıkçı Koyu',18.4]),
     charges: [.43, .77],
   },
   {

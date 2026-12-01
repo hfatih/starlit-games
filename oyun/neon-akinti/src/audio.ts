@@ -1,5 +1,7 @@
 import type { CarKind } from './cars';
 
+type EngineVoiceKind = 'rally' | 'hatch' | 'gt';
+
 // A loop contains several complete four-stroke cycles, including their small cylinder-to-cylinder differences.
 const ENGINES = {
   rally: { pulses:[1,.86,.96,.9], drift:[0,.010,-.008,.004], pipe:145, bite:.62, redline:6500, idle:930 },
@@ -19,7 +21,7 @@ function randomStream(seed:number) {
   };
 }
 
-function firingLoop(ctx:BaseAudioContext, kind:CarKind) {
+function firingLoop(ctx:BaseAudioContext, kind:EngineVoiceKind) {
   const rate=24000, cycles=12;
   const period=120/referenceRpm;
   const out=ctx.createBuffer(1,Math.round(rate*period*cycles),rate);
@@ -126,7 +128,7 @@ export class RaceAudio {
     const limiter=ctx.createDynamicsCompressor();
     limiter.threshold.value=-12;limiter.knee.value=8;limiter.ratio.value=4;
     this.master.connect(limiter).connect(ctx.destination);
-    for(const kind of Object.keys(ENGINES) as CarKind[]) this.voices.set(kind,firingLoop(ctx,kind));
+    for(const kind of Object.keys(ENGINES) as EngineVoiceKind[]) this.voices.set(kind,firingLoop(ctx,kind));
     this.noise=rollingLoop(ctx);
     this.own=this.loop(this.voices.get(this.kind)!,'lowpass',1800,.67);
     this.rival=this.loop(this.voices.get('gt')!,'bandpass',640,.77);
@@ -142,7 +144,7 @@ export class RaceAudio {
     if(ctx) this.master!.gain.setTargetAtTime(value?masterVolume:0,ctx.currentTime,.022);
   }
 
-  engine(speed:number,turbo:boolean,running:boolean,throttle=true,drift=false,wood=false,rivalProximity=0,carKind:CarKind='rally',brake=false){
+  engine(speed:number,turbo:boolean,running:boolean,throttle=true,drift=false,wood=false,rivalProximity=0,carKind:EngineVoiceKind='rally',brake=false){
     const ctx=this.ctx;
     if(!ctx || !this.enabled) return;
     const t=ctx.currentTime;
