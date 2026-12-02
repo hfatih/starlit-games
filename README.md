@@ -1,9 +1,10 @@
 # Starlit Games
 
-Starlit Games, 45 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 46 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Kar İzi](oyun/kar-izi/index.html) | Dört dağ bölgesinde 20 slalom pistini kay, kendi rekorunla yarış ve kapılardaki dönüşlerini tekrar izle. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/kar-izi.zip) |
 | [NOVA FLİPER](oyun/nova-fliper/index.html) | Topu fırlat, paletlerle oyunda tut ve uzay temalı fliper masalarında hedefleri vurarak puan topla. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/nova-fliper.zip) |
 | [Son Baskı](oyun/son-baski/index.html) | Üç renk kalıbını hizalayarak 24 serigrafi afiş bas. Serbest atölyede afişleri karıştır, kendi başlığını koy ve baskını PNG olarak sakla. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/son-baski.zip) |
 | [SİS HATTI](oyun/sis-hatti/index.html) | Aynaları çevir, şamandıraları aynı ışınla aydınlat ve deniz fenerinin sinyalini sisten gemiye ulaştır. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/sis-hatti.zip) |

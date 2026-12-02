@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15313c" />
+    <meta
+      name="description"
+      content="Kar İzi. Dört dağ bölgesinde yirmi slalom pistine çık, kendi en iyi inişinle yarış."
+    />
+    <title>Kar İzi · Dağ Kupası</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="stil.css" />
+  </head>
+  <body>
+    <div id="salon">
+      <header class="mast wrap">
+        <button class="brand" data-act="home" aria-label="Kar İzi ana ekranı">
+          <span class="brand-icon" aria-hidden="true">◢</span><strong>Kar İzi</strong>
+        </button>
+        <nav aria-label="Kar İzi menüsü">
+          <button data-act="courses">Pistler</button><button data-act="records">Karnem</button
+          ><button class="gear" data-act="settings" aria-label="Ayarlar">Ayarlar</button>
+        </nav>
+      </header>
+      <main class="wrap">
+        <section id="home">
+          <div class="welcome">
+            <div class="hero-copy">
+              <p class="eyebrow"><i></i> Alp disiplini · Slalom</p>
+              <h1>
+                Dağ<br /><em>Kupası<span>.</span></em>
+              </h1>
+              <p class="lede">
+                Kayaklarını tak. Dört dağ bölgesinde kapıları dön, finişe kendi izini bırak.
+              </p>
+              <div class="actions">
+                <button class="primary" data-act="cup" id="cup-button">Kupaya başla</button
+                ><button class="secondary" data-act="courses">Pist seç</button>
+              </div>
+              <button class="restore" id="resume" data-act="resume" hidden>
+                Yarım kalan inişe dön
+              </button>
+              <div class="hero-stats">
+                <div><strong>04</strong><span>Dağ bölgesi</span></div>
+                <div><strong>20</strong><span>Slalom pisti</span></div>
+                <div><strong id="home-m">00</strong><span>Kupa madalyan</span></div>
+              </div>
+            </div>
+            <figure class="poster">
+              <img
+                src="varlik/zirve.webp"
+                width="960"
+                height="1200"
+                alt="Mercan montlu bir kayakçı, ladinlerin arasından mor gölgeli zirvenin önünde dönüyor."
+              />
+              <figcaption><span>Kar İzi</span><b>Alp kayağı</b></figcaption>
+            </figure>
+          </div>
+          <section class="ranges" aria-labelledby="ranges-heading">
+            <div class="section-head">
+              <h2 id="ranges-heading">Dağ bölgeleri</h2>
+              <button class="text-btn" data-act="daily">Günün yarışına gir</button>
+            </div>
+            <div class="range-grid" id="regions"></div>
+          </section>
+        </section>
+        <section id="library" hidden>
+          <button class="text-btn home-link" data-act="home">Ana ekrana dön</button>
+          <div class="section-head heading">
+            <div>
+              <p class="eyebrow"><i></i> Kar İzi</p>
+              <h1 id="lib-heading">Pist defteri</h1>
+            </div>
+            <button class="secondary" data-act="daily">Günün yarışı</button>
+          </div>
+          <div id="tabs" class="tabs"></div>
+          <div id="shelf"></div>
+        </section>
+      </main>
+      <footer class="wrap">
+        <b>Starlit Games</b><button class="text-btn" data-act="help">Nasıl kayılır?</button>
+      </footer>
+    </div>
+    <section id="race" aria-label="Kayak yarışı" hidden>
+      <canvas id="view" aria-label="Alp kayağı pisti"></canvas>
+      <div class="race-head">
+        <div class="race-id"><small id="race-mode"></small><strong id="race-name"></strong></div>
+        <div class="time-box"><small>SÜRE</small><b id="time">0:00.00</b></div>
+        <button data-act="pause" class="pause" aria-label="Yarışı duraklat">
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="hud-next">
+        <small id="gate-label">SIRADAKİ KAPI</small><b id="gate-dir"></b
+        ><span id="gate-dist"></span>
+      </div>
+      <div class="telemetry">
+        <div class="speed"><b id="speed">0</b><small>km/sa</small></div>
+        <div><span id="snow"></span><span id="height"></span></div>
+      </div>
+      <div class="line-progress"><i id="line-fill"></i></div>
+      <div class="routebox">
+        <canvas id="map" width="116" height="155" aria-label="Pistin üstten görünüşü"></canvas
+        ><span id="progress"></span>
+      </div>
+      <div id="race-notice" class="notice" aria-live="polite"></div>
+      <div id="countdown" role="status" hidden></div>
+      <div id="replay-tools" hidden aria-label="Tekrar oynatma">
+        <button data-act="rewind" aria-label="Beş saniye geri">−5 sn</button>
+        <button data-act="rate" id="rate" aria-label="Oynatma hızını değiştir">1×</button>
+        <button data-act="forward" aria-label="Beş saniye ileri">+5 sn</button>
+      </div>
+      <div id="keys-hint">← → Dön <i>·</i> ↑ Çömel <i>·</i> ↓ Fren</div>
+      <div class="touch" aria-label="Dokunmatik yarış kumandaları">
+        <div>
+          <button data-key="left" aria-label="Sola dön"><i aria-hidden="true"></i></button
+          ><button data-key="right" aria-label="Sağa dön"><i aria-hidden="true"></i></button>
+        </div>
+        <div><button data-key="brake">Fren</button><button data-key="tuck">Çömel</button></div>
+      </div>
+    </section>
+    <div id="veil" hidden>
+      <section
+        id="dialog"
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+        aria-labelledby="dialog-title"
+      ></section>
+    </div>
+    <script src="daglar.js"></script>
+    <script src="atlas.js"></script>
+    <script src="yaris.js"></script>
+    <script src="defter.js"></script>
+    <script src="ses.js"></script>
+    <script src="ufuk.js"></script>
+    <script src="figurler.js"></script>
+    <script src="manzara.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>
