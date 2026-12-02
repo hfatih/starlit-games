@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#133e42" />
+    <title>Yel Postası · Adalar Arası Posta</title>
+    <meta
+      name="description"
+      content="Bir posta teknesi, altı takımada ve teslim edilecek 24 mektup. Rüzgârı ve gelgiti okuyarak seyrini planla."
+    />
+    <link rel="stylesheet" href="stil.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="mast wrap">
+      <button class="brand" data-act="home" aria-label="Yel Postası ana ekranı">
+        <i class="emblem" aria-hidden="true"></i><strong>Yel Postası</strong>
+      </button>
+      <nav aria-label="Ana menü">
+        <button data-act="catalog">Seferler</button><button data-act="album">Pul albümü</button
+        ><button class="border" data-act="settings">Ayarlar</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="home">
+        <div class="hero">
+          <div class="copy">
+            <p class="eyebrow"><i></i> Adalar arası posta</p>
+            <h1>
+              Yel<br /><em>Postası<span>.</span></em>
+            </h1>
+            <p class="lede">Rüzgârı oku, sığlıkları aş. Adaların mektupları senin teknende.</p>
+            <div class="actions">
+              <button class="primary" id="go" data-act="story">İlk sefere çık</button
+              ><button class="pale" data-act="daily">Günün seferi</button>
+            </div>
+            <button class="resume" data-act="resume" id="resume" hidden></button>
+          </div>
+          <figure class="poster">
+            <img
+              src="varlik/afis.webp"
+              width="1152"
+              height="864"
+              alt="Kızıl yelkenli posta teknesi deniz fenerinin önünde turkuaz dalgaları yarıyor."
+            />
+          </figure>
+        </div>
+        <section class="islands">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><i></i> Posta hatları</p>
+              <h2>Altı takımada</h2>
+            </div>
+            <span id="home-progress"></span>
+          </div>
+          <div class="districts" id="districts"></div>
+        </section>
+      </section>
+      <section id="library" hidden>
+        <button class="text" data-act="home">Ana ekrana dön</button>
+        <div class="section-head">
+          <h1 id="lib-title">Sefer defteri</h1>
+          <button class="secondary" data-act="daily">Günün seferi</button>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div id="shelf"></div>
+      </section>
+      <section id="game" hidden>
+        <div class="game-title">
+          <div>
+            <p class="eyebrow" id="job-id"></p>
+            <h1 id="job-title"></h1>
+          </div>
+          <div class="actions">
+            <button class="secondary small" data-act="guide">Rehber</button
+            ><button class="secondary small" id="pause" data-act="pause">Mola</button>
+          </div>
+        </div>
+        <div class="desk">
+          <div class="table">
+            <div class="chart-tools"><strong id="region-name"></strong><span id="turn"></span></div>
+            <div class="chart">
+              <canvas
+                id="board"
+                aria-label="Deniz haritası. Yeşil kenarlı komşu su alanına dokun veya seyir düğmelerini kullan."
+              ></canvas>
+            </div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="steering" id="steering" aria-label="Seyir yönleri"></div>
+            <div class="chart-actions">
+              <button class="secondary small" data-act="wait">Demirle · 1 vardiya</button
+              ><button class="secondary small" data-act="undo" id="undo">Geri al</button
+              ><button class="secondary small" data-act="hint">İpucu</button>
+            </div>
+          </div>
+          <aside class="manifest">
+            <section>
+              <p class="eyebrow"><i></i> Yük manifestosu</p>
+              <h2>Teslimat</h2>
+              <div id="goals"></div>
+            </section>
+            <section>
+              <div class="section-head">
+                <h2>Seyir havası</h2>
+                <button class="text" data-act="forecast">Tahmin</button>
+              </div>
+              <div id="weather"></div>
+            </section>
+            <section>
+              <h2>Rota cetveli</h2>
+              <p id="plan-note"></p>
+              <div class="chart-actions">
+                <button class="secondary small" data-act="plan">Rota çiz</button
+                ><button class="secondary small" id="plan-step" data-act="planned" hidden>
+                  İlk adımı at
+                </button>
+              </div>
+            </section>
+            <section id="replay-controls" hidden>
+              <h2>Seyir kaydı</h2>
+              <label
+                >Hamle <output id="step-no"></output
+                ><input id="scrub" type="range" min="0" value="0"
+              /></label>
+              <div class="chart-actions">
+                <button class="secondary small" data-act="play">Oynat</button
+                ><button class="secondary small" data-act="back-record">Zarfa dön</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <b>Starlit Games</b><button class="text" data-act="guide">Nasıl oynanır?</button>
+    </footer>
+    <div id="veil" hidden>
+      <section
+        id="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dlg-title"
+        tabindex="-1"
+      ></section>
+    </div>
+    <script src="postalar.js"></script>
+    <script src="siseler.js"></script>
+    <script src="deniz.js"></script>
+    <script src="atlas.js"></script>
+    <script src="sefer.js"></script>
+    <script src="defter.js"></script>
+    <script src="ses.js"></script>
+    <script src="isaretler.js"></script>
+    <script src="harita.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>
