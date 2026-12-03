@@ -1,9 +1,10 @@
 # Starlit Games
 
-Starlit Games, 48 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 49 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Gece Makası](oyun/gece-makasi/index.html) | Dört tren istasyonunda makasları ve giriş sinyallerini kur, gece trenlerini doğru perona tam saatinde ulaştır. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/gece-makasi.zip) |
 | [Kaset Kulübü](oyun/kaset-kulubu/index.html) | Dört tuşla altı EP’den 24 özgün parça çal. Zor ölçüleri yavaşlatıp prova et, ritim stüdyosunda kendi davul döngünü kaydet. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/kaset-kulubu.zip) |
 | [Yel Postası](oyun/yel-postasi/index.html) | Altı takımadada rüzgârı ve gelgiti okuyarak 24 posta seferini tamamla, pul ve şişe notları biriktir. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/yel-postasi.zip) |
 | [Kar İzi](oyun/kar-izi/index.html) | Dört dağ bölgesinde 20 slalom pistini kay, kendi rekorunla yarış ve kapılardaki dönüşlerini tekrar izle. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/kar-izi.zip) |

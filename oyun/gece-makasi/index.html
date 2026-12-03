@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111b17" />
+    <meta
+      name="description"
+      content="Gece Makası. Makasları ve giriş sinyallerini yönet, gece trenlerini doğru perona zamanında ulaştır."
+    />
+    <title>Gece Makası · Starlit Games</title>
+    <link rel="stylesheet" href="stil.css" />
+  </head>
+  <body>
+    <a class="skip" href="#panel">Panoya geç</a>
+    <header>
+      <div class="wrap mast">
+        <div class="brand"><i class="railmark" aria-hidden="true">⫯</i> GECE MAKASI</div>
+        <nav aria-label="Oyun menüsü">
+          <button id="shifts">Vardiyalar</button><button id="help">Kılavuz</button
+          ><button id="sound" aria-pressed="false">Ses kapalı</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner">
+        <img
+          class="photo"
+          src="varlik/panorama.webp"
+          width="1600"
+          height="610"
+          alt="Gece garında ıslak makasların üzerinden geçen bir lokomotif"
+        />
+        <div class="banner-copy">
+          <p class="over" id="district"></p>
+          <h1 id="place">Fener Garı</h1>
+          <p class="mission" id="mission"></p>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="board" id="panel" aria-labelledby="board-title">
+          <div class="board-head">
+            <div>
+              <p class="over">KUMANDA MASASI</p>
+              <h2 id="board-title">Makas panosu</h2>
+            </div>
+            <div class="clock-case"><small>İSTASYON SAATİ</small><time id="clock">21:10</time></div>
+          </div>
+          <div class="map-wrap">
+            <canvas
+              id="map"
+              aria-label="Demiryolu makas şeması. Aşağıdaki makas ve sinyal düğmeleriyle kumanda edilir."
+            ></canvas>
+            <div class="mapline">
+              <span id="mapcode"></span><span id="maptrain"></span><span id="running"></span>
+            </div>
+          </div>
+          <div class="console">
+            <div class="control-group">
+              <h3>Makaslar</h3>
+              <div class="switches" id="switches"></div>
+            </div>
+            <div class="control-group">
+              <h3>Giriş sinyalleri</h3>
+              <div class="switches" id="gates"></div>
+            </div>
+          </div>
+          <div class="transport" id="transport">
+            <button class="primary" id="step">
+              <span aria-hidden="true">▸</span> Bir dakika ilerlet</button
+            ><button id="auto">Otomatik</button
+            ><button id="undo" title="Bir önceki dakikaya dön">Geri al</button>
+          </div>
+          <div class="replay-controls" id="replay-controls" hidden>
+            <b id="replay-name"></b><label for="scrub" class="sr">Tekrar dakikası</label
+            ><input type="range" min="0" id="scrub" /><span class="mono" id="scrub-label"></span
+            ><button id="replayplay">Oynat</button><button id="replayexit">Tekrardan çık</button>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <section class="ledger">
+            <div class="ledger-head">
+              <div>
+                <p class="ink-over">SEFER DEFTERİ</p>
+                <h2>Gece tarifesi</h2>
+              </div>
+              <span id="progress" class="stamp">0 / 3</span>
+            </div>
+            <div class="timetable" id="timetable"></div>
+            <div class="ledger-foot" id="ledger-foot"></div>
+          </section>
+          <section class="brief">
+            <p class="over" id="brief-label">NÖBET NOTU</p>
+            <p id="brief"></p>
+            <div class="linkrow">
+              <button id="hint">Kule ipucu</button><button id="detail">Sefer ayrıntısı</button>
+            </div>
+            <div id="hintbox" hidden></div>
+          </section>
+        </aside>
+      </div>
+      <section class="log">
+        <div>
+          <p class="over">KULE KAYDI</p>
+          <h2>Hareket günlüğü</h2>
+        </div>
+        <div id="log"></div>
+        <div class="log-tools">
+          <button id="restart">Vardiyayı yeniden başlat</button
+          ><button id="resultbutton" hidden>Vardiya raporu</button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><b>STARLIT GAMES</b><span>GECE MAKASI</span></footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <p id="dialog-kicker" class="over"></p>
+        <button id="close" aria-label="Pencereyi kapat">Kapat</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="announce" role="status" aria-live="polite" class="sr"></div>
+    <div id="toast" role="status"></div>
+    <script src="sahalar.js"></script>
+    <script src="kule.js"></script>
+    <script src="dizin.js"></script>
+    <script src="arsiv.js"></script>
+    <script src="pano.js"></script>
+    <script src="istasyon.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>
