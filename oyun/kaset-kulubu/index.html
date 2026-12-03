@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#1b1723" />
+    <meta
+      name="description"
+      content="Kaset Kulübü. Altı EP, 24 özgün parça ve dört tuşla oynanan bir ritim oyunu."
+    />
+    <title>Kaset Kulübü · Starlit Games</title>
+    <link rel="stylesheet" href="stil.css" />
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <header class="mast">
+      <div class="wrap mast-in">
+        <button class="brand" data-go="home" aria-label="Kaset Kulübü ana sayfa">
+          <i class="cass" aria-hidden="true"></i> KASET KULÜBÜ
+        </button>
+        <nav aria-label="Ana menü">
+          <button data-go="library">Koleksiyon</button><button data-go="studio">Stüdyo</button
+          ><button data-go="settings">Ayarlar</button>
+        </nav>
+      </div>
+    </header>
+    <main id="icerik" tabindex="-1" class="wrap">
+      <section id="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="kicker">
+              <span class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> DÖRT
+              TUŞLU RİTİM OYUNU
+            </div>
+            <h1>Kaset<br /><em>Kulübü</em></h1>
+            <p>Bir kaset tak. Dört kanalda ritmi yakala.<br />Gece bitince kendi kaydını al.</p>
+            <div class="actions">
+              <button class="primary" id="quick"><i class="play"></i> İlk parçayı çal</button
+              ><button class="light" data-go="library">
+                Rafı aç <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <figure class="poster">
+            <img
+              src="varlik/afis.webp"
+              width="1152"
+              height="864"
+              alt="Mor bant şeritleri arasında turuncu, saydam bir müzik kaseti"
+            />
+            <figcaption><span>A YÜZÜ</span><span>STEREO • 4/4</span></figcaption>
+          </figure>
+        </div>
+        <div class="headrow">
+          <div>
+            <p class="eyebrow">KOLEKSİYON</p>
+            <h2>Kaset rafı</h2>
+          </div>
+          <span class="counter">06 EP <b>/</b> 24 PARÇA</span>
+        </div>
+        <div class="albums" id="home-albums"></div>
+        <aside class="daily">
+          <div>
+            <p class="eyebrow">GÜNÜN KASETİ</p>
+            <h3 id="daily-name"></h3>
+            <p id="daily-meta"></p>
+          </div>
+          <button data-go="daily">Meydan okumayı aç <span aria-hidden="true">→</span></button>
+        </aside>
+      </section>
+      <section id="panel" hidden></section>
+    </main>
+    <footer class="wrap foot">
+      <span>STARLIT GAMES</span><span>KASET KULÜBÜ <b>●</b> STEREO</span>
+    </footer>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <script src="besteler.js"></script>
+    <script src="banka.js"></script>
+    <script src="kapaklar.js"></script>
+    <script src="ritim.js"></script>
+    <script src="kayit.js"></script>
+    <script src="ses.js"></script>
+    <script src="studyo.js"></script>
+    <script src="sahne.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>
