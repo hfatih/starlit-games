@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101624">
-  <meta name="description" content="Starlit Games’in 52 oyunluk Türkçe salonu. Bir kapak seç, tarayıcında hemen oyna.">
+  <meta name="description" content="Starlit Games’in 58 oyunluk Türkçe salonu. Bir kapak seç, tarayıcında hemen oyna.">
   <title>Starlit Games · Oyun salonu</title>
   <link rel="stylesheet" href="portal.css">
   <script src="portal.js" defer></script>
@@ -17,7 +17,7 @@
   </div></header>
   <main class="wrap">
     <section class="heading" aria-labelledby="title">
-      <div class="intro"><h1 id="title">Oyun salonu<span aria-hidden="true">.</span></h1><p class="total"><b>52</b> oyun</p></div>
+      <div class="intro"><h1 id="title">Oyun salonu<span aria-hidden="true">.</span></h1><p class="total"><b>58</b> oyun</p></div>
       <button id="random" class="shuffle" type="button"><i class="die" aria-hidden="true"></i>Rastgele oyna</button>
     </section>
     <section aria-label="Oyun kataloğu">
@@ -31,7 +31,9 @@
 <button type="button" data-filter="yonetim" aria-pressed="false">Yönetim</button>
 <button type="button" data-filter="kesif" aria-pressed="false">Keşif</button>
 <button type="button" data-filter="korku" aria-pressed="false">Korku</button>
-<button type="button" data-filter="beceri" aria-pressed="false">Beceri</button></div>
+<button type="button" data-filter="beceri" aria-pressed="false">Beceri</button>
+<button type="button" data-filter="fizik" aria-pressed="false">Fizik</button>
+<button type="button" data-filter="ritim" aria-pressed="false">Ritim</button></div>
         <label class="search"><i class="magnifier" aria-hidden="true"></i><span class="sr">Oyun ara</span><input id="query" type="search" placeholder="Oyun ara" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></label>
       </div>
       <p id="result-count" class="sr" role="status"></p>
@@ -59,6 +61,36 @@
       <section class="collection" aria-labelledby="diger-baslik" data-collection>
         <h2 class="collection-title" id="diger-baslik">Diğer Oyunlar</h2>
         <div class="wall">
+      <a class="game card-fizik" data-genre="fizik" href="oyun/misket-atolyesi/index.html" aria-label="Misket Atölyesi · Fizik">
+        <img class="cover" src="kapak/misket-atolyesi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Fizik</span><h3>Misket Atölyesi</h3></div>
+      </a>
+      <a class="game card-ritim" data-genre="ritim" href="oyun/tempo-tamircisi/index.html" aria-label="Tempo Tamircisi · Ritim">
+        <img class="cover" src="kapak/tempo-tamircisi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Ritim</span><h3>Tempo Tamircisi</h3></div>
+      </a>
+      <a class="game card-refleks" data-genre="refleks" href="oyun/fener-dalgici/index.html" aria-label="Fener Dalgıcı · Refleks">
+        <img class="cover" src="kapak/fener-dalgici.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Refleks</span><h3>Fener Dalgıcı</h3></div>
+      </a>
+      <a class="game card-yaris" data-genre="yaris" href="oyun/yorunge-rallisi/index.html" aria-label="Yörünge Rallisi · Yarış">
+        <img class="cover" src="kapak/yorunge-rallisi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yarış</span><h3>Yörünge Rallisi</h3></div>
+      </a>
+      <a class="game card-bulmaca" data-genre="bulmaca" href="oyun/prizma-bahcesi/index.html" aria-label="Prizma Bahçesi · Bulmaca">
+        <img class="cover" src="kapak/prizma-bahcesi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Bulmaca</span><h3>Prizma Bahçesi</h3></div>
+      </a>
+      <a class="game card-yonetim" data-genre="yonetim" href="oyun/ay-serasi/index.html" aria-label="Ay Serası · Yönetim">
+        <img class="cover" src="kapak/ay-serasi.webp" alt="" width="400" height="400" decoding="async" loading="lazy">
+        <span class="play-mark" aria-hidden="true"></span>
+        <div class="caption"><span class="category">Yönetim</span><h3>Ay Serası</h3></div>
+      </a>
       <a class="game card-yonetim" data-genre="yonetim" href="oyun/gece-makasi/index.html" aria-label="Gece Makası · Yönetim · Demiryolu">
         <img class="cover" src="kapak/gece-makasi.webp" alt="" width="400" height="400" decoding="async" loading="eager">
         <span class="play-mark" aria-hidden="true"></span>

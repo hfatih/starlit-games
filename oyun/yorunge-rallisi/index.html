@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161423">
+  <title>Yörünge Rallisi · Starlit Games</title>
+  <link rel="stylesheet" href="../arcade.css">
+  <style>
+    body { --shade:#161423; --panel:#201c32; --line:#49415f; --accent:#d9baff; --glow:#392657; }
+    .pad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .pad button { min-height: 48px; }
+  </style>
+  <script defer src="../arcade.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topline"><a class="back" href="../../index.html">Oyun salonu</a><span class="brand">STARLIT <b>GAMES</b></span></header>
+  <main>
+    <h1>Yörünge Rallisi<span>.</span></h1>
+    <p class="lede">Uzay pistinde iki tur at. Sıradaki ışıklı kapıdan geçerek süre rekorunu kır.</p>
+    <div class="layout">
+      <section class="machine" aria-label="Yarış pisti">
+        <dl class="stats">
+          <div><dt>Tur</dt><dd id="lap" class="emphasis"></dd></div>
+          <div><dt>Hız</dt><dd id="speed"></dd></div>
+          <div><dt>Süre</dt><dd id="time"></dd></div>
+          <div><dt>Pist rekoru</dt><dd id="best"></dd></div>
+        </dl>
+        <div class="viewport">
+          <canvas id="game" width="800" height="480" tabindex="0" aria-label="Yarış pisti. Yukarı okla gaz ver, sol ve sağ okla dön.">Yarış pistini göstermek için Canvas desteği gerekir.</canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-box"><h2 id="overlay-title"></h2><p id="overlay-copy"></p><button class="primary" id="overlay-action">Başla</button></div>
+          </div>
+        </div>
+        <div class="pad" aria-label="Sürüş düğmeleri">
+          <button data-control="left" aria-label="Sola dön">↶</button>
+          <button data-control="right" aria-label="Sağa dön">↷</button>
+          <button data-control="gas">Gaz</button>
+          <button data-control="brake">Fren</button>
+          <button data-control="drift">Kay</button>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </section>
+      <aside>
+        <div class="panel">
+          <label for="track">Pist seç</label>
+          <select id="track"><option>Hilal Halkası</option><option>Mor Kuyruk</option><option>Satürn Geçidi</option></select>
+          <div class="actions"><button id="pause">Duraklat</button><button id="reset">Baştan başla</button><button id="recover" disabled>Piste dön (+3 sn)</button></div>
+        </div>
+        <div class="panel">
+          <h2>Sürüş rehberi</h2>
+          <p><kbd>↑</kbd> gaz, <kbd>↓</kbd> fren, <kbd>←</kbd> <kbd>→</kbd> dönüş. <kbd>WASD</kbd> ve dokunmatik düğmeler de çalışır.</p>
+          <p>Keskin virajlarda <kbd>Boşluk</kbd> tuşuyla kayabilir veya fren yapabilirsin. Yol dışına çıktığında gemi yavaşlar.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Starlit Games
 
-Starlit Games, 52 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 58 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 ## Karışık Oyunlar
 
@@ -14,6 +14,12 @@ Starlit Games, 52 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonund
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Misket Atölyesi](oyun/misket-atolyesi/index.html) | Beş masada sekmeleri hesapla, düğmeleri etkinleştir ve en az atışla çanağa ulaş. |
+| [Tempo Tamircisi](oyun/tempo-tamircisi/index.html) | Üç özgün parçayı ritmine göre çal ve vuruş serisini büyüt. |
+| [Fener Dalgıcı](oyun/fener-dalgici/index.html) | Üç dalış noktasında incileri topla, hava kabarcıklarından yararlan ve yüzeye dön. |
+| [Yörünge Rallisi](oyun/yorunge-rallisi/index.html) | Üç uzay pistinde ışıklı kapıları sırayla geç ve iki turda süre rekorunu kır. |
+| [Prizma Bahçesi](oyun/prizma-bahcesi/index.html) | Beş optik bulmacada aynaları ve prizmaları döndürerek bütün çiçekleri açtır. |
+| [Ay Serası](oyun/ay-serasi/index.html) | Üç serada ekin yetiştir, su ve enerjiyi yönet ve hasat hedefini yakala. |
 | [Gece Makası](oyun/gece-makasi/index.html) | Dört tren istasyonunda makasları ve giriş sinyallerini kur, gece trenlerini doğru perona tam saatinde ulaştır. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/gece-makasi.zip) |
 | [Kaset Kulübü](oyun/kaset-kulubu/index.html) | Dört tuşla altı EP’den 24 özgün parça çal. Zor ölçüleri yavaşlatıp prova et, ritim stüdyosunda kendi davul döngünü kaydet. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/kaset-kulubu.zip) |
 | [Yel Postası](oyun/yel-postasi/index.html) | Altı takımadada rüzgârı ve gelgiti okuyarak 24 posta seferini tamamla, pul ve şişe notları biriktir. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/yel-postasi.zip) |
@@ -74,5 +80,7 @@ GitHub Pages üzerinde yayımlamak için [Pages ayarlarında](https://github.com
 ## Geliştirme
 
 Portal `index.html`, `portal.js` ve `portal.css` dosyalarını kullanır. Her oyunun kodu `oyun/` altında kendi klasöründedir. Kapaklar `kapak/` dizininde WebP olarak saklanır. Site, kök dizinden sunulan statik dosyalarla çalışır.
+
+Misket Atölyesi, Tempo Tamircisi, Fener Dalgıcı, Yörünge Rallisi, Prizma Bahçesi ve Ay Serası klavye ve dokunmatik ekranla oynanabilir. Rekorlar tarayıcı izin verdiğinde cihazda saklanır.
 
 Sonraki sürümlerin hedeflerini ve deneme ölçütlerini [geliştirme planında](ROADMAP.md) bulabilirsin.

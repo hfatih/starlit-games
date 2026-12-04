@@ -1,0 +1,56 @@
+body { --shade:#121924; --panel:#192536; --line:#344b5e; --accent:#f5d684; --glow:#244959; }
+.optics { position: relative; }
+.board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); background: #14232e; }
+.cell {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid #354957;
+  border-bottom: 1px solid #354957;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+}
+.cell:nth-child(2n) { background-color: #1b2a37; }
+.cell:nth-child(9n) { border-right: 0; }
+.cell.empty { background-image: radial-gradient(circle at center, #68828c55 1px, transparent 2px); }
+.cell.wall {
+  background-color: #0e1925;
+  background-image: repeating-linear-gradient(135deg, transparent 0 9px, #32445560 9px 10px);
+}
+button.cell { background: #223248; }
+button.cell:enabled:hover, button.cell:focus-visible { background: #355070; color: var(--ink); }
+button.cell:focus-visible { outline-offset: -3px; z-index: 2; }
+button.cell.clue { box-shadow: inset 0 0 0 3px var(--accent); }
+button.cell:disabled { opacity: 1; cursor: default; }
+.piece {
+  display: grid;
+  place-items: center;
+  width: 69%;
+  height: 69%;
+  color: #7dddc0;
+  border: 1px solid #788c9c;
+  border-radius: 8px;
+  background: #162334;
+  font-size: clamp(1rem, 4.5vw, 2.8rem);
+  line-height: 1;
+}
+.cell.fixed .piece { border-style: dashed; color: #b2bdcd; }
+.cell.split .piece { color: #e2bbff; border: 1px solid #ad91d2; box-shadow: inset 0 0 12px #b396e23d; }
+.cell.source .piece { color: #ffe6a2; border-color: #d4a660; }
+.cell.flower .piece { color: #a09bb3; border-radius: 50%; border-color: #6d6282; }
+.cell.flower.lit .piece { color: #ffedaa; border-color: #f6cd83; box-shadow: 0 0 16px #edc8696b, inset 0 0 10px #ffd39650; }
+#beams { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.legend { margin: 0 0 .7rem; display: grid; gap: .35rem; }
+.legend div { display: flex; gap: .6rem; align-items: center; }
+.legend dt { min-width: 22px; text-align: center; font-size: 1.35rem; }
+.legend dd { margin: 0; color: var(--muted); }
+.gold { color: #f5d684; }
+.mint { color: #7dddc0; }
+.violet { color: #e2bbff; }
+.solved { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; padding: .75rem .9rem; color: var(--accent); border-top: 1px solid var(--line); }
+@media (max-width: 540px) { .piece { border-radius: 4px; } }

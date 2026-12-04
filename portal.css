@@ -66,6 +66,7 @@ h1 span { color: var(--lime); }
 .game { --tile-accent: #68e9c8; position: relative; isolation: isolate; aspect-ratio: 1/1.08; display: block; overflow: hidden; border: 1px solid #4a5667; border-radius: 11px; background: #1c2839; box-shadow: 0 2px 5px #060b133d; }
 .card-bulmaca { --tile-accent: #a7b4ff; }.card-spor { --tile-accent: #ffcc67; }.card-macera { --tile-accent: #79f4b6; }.card-yaris { --tile-accent: #ff987a; }.card-yonetim { --tile-accent: #ffabda; }
 .card-beceri { --tile-accent: #ffc0a5; }
+.card-fizik { --tile-accent: #ffaa7e; }.card-ritim { --tile-accent: #f29fdb; }
 .card-kesif { --tile-accent: #6adef5; }.card-korku { --tile-accent: #f18da2; }
 .cover { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .22s; }
 .game::after { position: absolute; inset: 23% 0 0; z-index: 0; content: ''; background: linear-gradient(180deg,transparent 3%,#0a10200f 23%,#0710208a 55%,#070e19ed 86%,#080d16 100%); }

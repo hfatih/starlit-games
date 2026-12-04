@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1628">
+  <title>Tempo Tamircisi · Starlit Games</title>
+  <link rel="stylesheet" href="../arcade.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../arcade.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topline"><a class="back" href="../../index.html">Oyun salonu</a><span class="brand">STARLIT <b>GAMES</b></span></header>
+  <main>
+    <h1>Tempo Tamircisi<span>.</span></h1>
+    <p class="lede">Notalar çizgiye ulaştığında tuşlara bas. Kusursuz vuruşlarla seriyi büyüt.</p>
+    <div class="layout">
+      <section class="machine" aria-label="Ritim konsolu">
+        <dl class="stats">
+          <div><dt>Puan</dt><dd id="score" class="emphasis"></dd></div>
+          <div><dt>Seri</dt><dd id="combo"></dd></div>
+          <div><dt>İsabet</dt><dd id="accuracy"></dd></div>
+          <div><dt>En iyi puan</dt><dd id="best"></dd></div>
+        </dl>
+        <div class="viewport">
+          <canvas id="lanes" width="800" height="480" tabindex="0" aria-label="Üç ritim şeridi. Sol A, orta S, sağ D.">Oyun alanı için Canvas desteği gerekir.</canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-box"><h2 id="title"></h2><p id="summary"></p><button class="primary" id="action">Parçayı başlat</button></div>
+          </div>
+        </div>
+        <progress id="progress" value="0" max="1" aria-label="Parça ilerleme durumu"></progress>
+        <div class="beat-pads" aria-label="Ritim düğmeleri">
+          <button type="button" data-lane="0" aria-label="Sol ritim düğmesi, A"><span aria-hidden="true">▲</span> <kbd>A</kbd></button>
+          <button type="button" data-lane="1" aria-label="Orta ritim düğmesi, S"><span aria-hidden="true">●</span> <kbd>S</kbd></button>
+          <button type="button" data-lane="2" aria-label="Sağ ritim düğmesi, D"><span aria-hidden="true">◆</span> <kbd>D</kbd></button>
+        </div>
+        <p id="feedback" class="hint" role="status"></p>
+      </section>
+      <aside>
+        <div class="panel">
+          <label for="song">Parça seç</label>
+          <select id="song"><option>Bakır Sabahı · 96 BPM</option><option>Neon Bağlantı · 116 BPM</option><option>Gece Darbesi · 138 BPM</option></select>
+          <label for="difficulty">Zamanlama</label>
+          <select id="difficulty"><option>Standart</option><option>Alıştırma · geniş aralık</option></select>
+          <div class="actions">
+            <button id="sound" type="button" aria-pressed="true">Ses açık</button>
+            <button id="pause" type="button" disabled>Duraklat</button>
+            <button id="reset" type="button">Baştan başla</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Ritim rehberi</h2>
+          <p><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> tuşlarını veya ekrandaki düğmeleri kullan. Nota çizgiye geldiğinde vuruş yap.</p>
+          <p>İki nota aynı anda geldiğinde iki tuşa birden basabilirsin. Alıştırma zamanlaması daha geniş bir vuruş aralığı verir ve kendi rekorunu tutar.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
