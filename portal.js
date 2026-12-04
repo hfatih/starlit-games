@@ -2,6 +2,7 @@
   'use strict';
   const filters = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('a.game')];
+  const collections = [...document.querySelectorAll('[data-collection]')];
   const search = document.getElementById('query');
   const reset = document.getElementById('reset');
   const shuffle = document.getElementById('random');
@@ -14,7 +15,7 @@
     return text.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim();
   }
 
-  const names = new Map(cards.map(card => [card, simplify(card.querySelector('h2').textContent)]));
+  const names = new Map(cards.map(card => [card, simplify(card.querySelector('h3').textContent)]));
   function update() {
     const term = simplify(search.value);
     visible = cards.filter(card => {
@@ -22,6 +23,7 @@
       card.hidden = !matches;
       return matches;
     });
+    for (const collection of collections) collection.hidden = !collection.querySelector('.game:not([hidden])');
     filters.forEach(button => button.setAttribute('aria-pressed', String(genre === button.dataset.filter)));
     empty.hidden = visible.length !== 0;
     shuffle.disabled = visible.length === 0;

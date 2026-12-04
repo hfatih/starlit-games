@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeadd">
+  <meta name="description" content="Boruları döndür, suyu bütün çiçeklere ulaştır. Dört bahçelik bir sulama bulmacası.">
+  <title>Bahçe Nöbeti · Starlit Games</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="levels.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="../../index.html"><span aria-hidden="true">←</span> Oyun salonu</a>
+    <header class="heading">
+      <h1>Bahçe Nöbeti</h1>
+      <p>Boruları döndür. Su bütün çiçeklere ulaşsın ve hiçbir borudan sızmasın.</p>
+    </header>
+
+    <div class="game">
+      <section class="plot" aria-labelledby="level-title">
+        <div class="plot-header">
+          <h2 id="level-title"></h2>
+          <span id="moves">0 hamle</span>
+        </div>
+        <div id="board" class="board" role="group" aria-label="Sulama tahtası"></div>
+        <div class="plot-controls">
+          <button type="button" id="undo">Geri al</button>
+          <button type="button" id="reset">Baştan başla</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="progress" role="group" aria-label="Sulama durumu">
+          <div><span>Sulanan çiçek</span><strong id="flowers"></strong></div>
+          <div><span>Sızıntı</span><strong id="leaks"></strong></div>
+        </div>
+        <p id="status" role="status"></p>
+        <button type="button" id="next" hidden>Sonraki bahçe <span aria-hidden="true">→</span></button>
+        <h2>Bahçeler</h2>
+        <div id="levels" class="levels" role="group" aria-label="Bahçe seçimi"></div>
+        <p class="controls-note">Bir boruya dokun veya tıkla. Klavyede oklarla seç, Enter ya da boşlukla döndür.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

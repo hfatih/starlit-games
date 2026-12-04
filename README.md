@@ -1,6 +1,16 @@
 # Starlit Games
 
-Starlit Games, 49 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 52 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+
+## Karışık Oyunlar
+
+| Oyun | Nasıl oynanır? |
+| --- | --- |
+| [Bahçe Nöbeti](oyun/bahce-nobeti/index.html) | Boruları döndür, bütün çiçeklere su ulaştır ve sızıntıları kapat. |
+| [Bant Ustası](oyun/bant-ustasi/index.html) | Etiket çizgiye gelince doğru damgayı vur. |
+| [Son Taş](oyun/son-tas/index.html) | Atışın yönünü ve gücünü ayarla, taşı hedefte durdur. |
+
+## Diğer Oyunlar
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
