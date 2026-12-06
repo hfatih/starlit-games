@@ -1,6 +1,6 @@
 # Starlit Games
 
-Starlit Games, 59 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
+Starlit Games, 60 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonunda bir kapağa tıklayarak oyunu açabilir, arama kutusu ya da tür düğmeleriyle seçim yapabilirsin.
 
 ## Karışık Oyunlar
 
@@ -14,6 +14,7 @@ Starlit Games, 59 Türkçe tarayıcı oyununu bir araya getiriyor. Oyun salonund
 
 | Oyun | Nasıl oynanır? |
 | --- | --- |
+| [Enkaz Yörüngesi](oyun/enkaz-yorungesi/index.html) | Üç kurtarma gemisinden biriyle dört sektörde uç, 16 görevde kayıp kargoyu tara, halatla çek ve limana teslim et. [Çevrimdışı oyunu indir](https://github.com/hfatih/starlit-games/raw/refs/heads/main/indir/enkaz-yorungesi.zip) |
 | [Rüzgârın Son Feneri](oyun/ruzgarin-son-feneri/dist/index.html) | Sarı yağmurluklu fener çırağıyla kıyıyı keşfet, üç mekanizmayı onar ve deniz fenerini yak. [Oyun rehberi](oyun/ruzgarin-son-feneri/README.md) |
 | [Misket Atölyesi](oyun/misket-atolyesi/index.html) | Beş masada sekmeleri hesapla, düğmeleri etkinleştir ve en az atışla çanağa ulaş. |
 | [Tempo Tamircisi](oyun/tempo-tamircisi/index.html) | Üç özgün parçayı ritmine göre çal ve vuruş serisini büyüt. |

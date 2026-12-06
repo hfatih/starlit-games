@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c141e" />
+    <meta
+      name="description"
+      content="Enkaz Yörüngesi. Bir uzay römorkörüne kumanda et, kayıp kargoyu tarayıp halatla limana taşı."
+    />
+    <title>Enkaz Yörüngesi · Starlit Games</title>
+    <link rel="stylesheet" href="stil.css" />
+  </head>
+  <body>
+    <a href="#content" class="skip">İçeriğe geç</a>
+    <header>
+      <div class="wrap nav">
+        <button id="homebtn" class="brand" aria-label="Enkaz Yörüngesi ana ekranı">
+          <i class="orbit" aria-hidden="true"></i> ENKAZ YÖRÜNGESİ
+        </button>
+        <nav>
+          <button id="contracts">Görevler</button><button id="hangar">Hangar</button
+          ><button id="help">Kılavuz</button
+          ><button id="sound" aria-pressed="false">Ses kapalı</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="content">
+      <section id="home">
+        <div class="hero">
+          <img
+            src="varlik/hero.webp"
+            width="1480"
+            height="780"
+            alt="Gezegenin kıyısında bir kapsülü çeken turuncu uzay römorkörü"
+          />
+          <div class="hero-copy">
+            <p class="over">YÖRÜNGE KURTARMA BİRLİĞİ</p>
+            <h1>Enkaz<br /><em>Yörüngesi</em></h1>
+            <p>
+              Kayıp sinyali bul. Halatı bağla.<br />Değerli yükü tek parça hâlinde limana getir.
+            </p>
+            <div class="actions">
+              <button class="primary" id="quick">İlk çağrıya git</button
+              ><button id="continue" hidden>Uçuşu sürdür</button
+              ><button id="missionbtn">Görev seç</button>
+            </div>
+          </div>
+        </div>
+        <div class="sectionhead">
+          <div>
+            <p class="over">GÖREV KONTROL</p>
+            <h2>Kurtarma bölgeleri</h2>
+          </div>
+          <span class="mono" id="homestat"></span>
+        </div>
+        <div class="sectors" id="sectorlist"></div>
+      </section>
+      <section id="flight" hidden>
+        <div class="flighthead">
+          <div>
+            <p class="over" id="zone"></p>
+            <h2 id="call"></h2>
+          </div>
+          <div class="actions">
+            <span class="clock" id="clock"></span><button id="pause">Duraklat</button>
+          </div>
+        </div>
+        <div class="cockpit">
+          <div class="viewport">
+            <div id="surface"></div>
+            <div class="overlay-top">
+              <span class="tag" id="mode"></span><span class="tag" id="cargocount"></span>
+            </div>
+            <div class="pilot-note" id="pilot-note"></div>
+            <div id="stick" aria-label="Dokunmatik itki kumandası"><i></i></div>
+          </div>
+          <aside class="console">
+            <p class="over">KÖPRÜÜSTÜ</p>
+            <h3 id="hullname"></h3>
+            <div class="gauges" id="gauges"></div>
+            <div class="navread">
+              <div><small>Hedef</small><b id="dest"></b></div>
+              <div><small>Mesafe</small><b id="range"></b></div>
+              <div><small>Hız</small><b id="speed"></b></div>
+              <div><small>Öngörülen hız / yük</small><b id="forecast"></b></div>
+            </div>
+            <canvas
+              class="radar"
+              width="260"
+              height="86"
+              aria-label="Sektör radarı"
+              id="radar"
+            ></canvas>
+            <p class="payload" id="payload" hidden></p>
+            <p class="hint" id="objective"></p>
+          </aside>
+        </div>
+        <div id="controls" class="controls">
+          <button class="primary" id="autopilot">Seyir yardımı <kbd>F</kbd></button
+          ><button id="hook">Kanca <kbd>E</kbd></button><button id="scan">Tara <kbd>R</kbd></button
+          ><button id="brake">Fren <kbd>Boşluk</kbd></button
+          ><button id="boost">Ek itki <kbd>Shift</kbd></button
+          ><button id="cycle">Hedef seç <kbd>C</kbd></button
+          ><button id="winch">Tambur <kbd>T</kbd></button
+          ><button id="chart">Radar <kbd>M</kbd></button>
+        </div>
+        <div id="playback" class="controls" hidden>
+          <b>Kara kutu</b><button id="playfilm">Oynat</button
+          ><input type="range" id="seek" min="0" step="0.1" aria-label="Tekrar zamanı" /><span
+            id="film-time"
+            class="mono"
+          ></span
+          ><button id="endfilm">Tekrardan çık</button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><span>STARLIT GAMES</span><span>ENKAZ YÖRÜNGESİ</span></footer>
+    <dialog id="dialog" aria-labelledby="dt">
+      <div class="dialogbar">
+        <p class="over" id="dk"></p>
+        <button id="x" aria-label="Pencereyi kapat">Kapat</button>
+      </div>
+      <div id="db"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="motor/phaser.js"></script>
+    <script src="seferler.js"></script>
+    <script src="kilavuz.js"></script>
+    <script src="ucus.js"></script>
+    <script src="kara-kutu.js"></script>
+    <script src="goruntu.js"></script>
+    <script src="oyun.js"></script>
+  </body>
+</html>
