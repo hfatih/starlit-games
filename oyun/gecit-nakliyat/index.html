@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6f3e9" />
+    <meta
+      name="description"
+      content="Toroslar’da dokuz seferlik kamyon sürüş oyunu. Yükünü bağla, geçitleri aş ve depoya sağlam teslim et."
+    />
+    <title>Geçit Nakliyat · Starlit Games</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="stil.css" />
+    <script defer src="surus.js"></script>
+    <script defer src="manzara.js"></script>
+    <script defer src="oyun.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mastin">
+        <button class="brand" id="home" aria-label="Sefer merkezine dön">
+          <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span
+          ><span>STARLIT <b>GAMES</b></span>
+        </button>
+        <nav aria-label="Oyun menüsü">
+          <button id="navboard" class="active">Sefer merkezi</button
+          ><button id="garage">Garaj</button
+          ><button id="log">Seyir defteri</button>
+        </nav>
+        <div class="toolbar">
+          <button class="sound" id="audio" aria-pressed="false">
+            <span aria-hidden="true">♪</span
+            ><span id="soundtext">Ses kapalı</span></button
+          ><button class="help" id="help" aria-label="Oyun kılavuzu">?</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="lobby" class="wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow light"><i></i> TOROSLAR’DA KAMYON SÜRÜŞÜ</div>
+            <h1 id="hero-title">GEÇİT<br />NAKLİYAT<span>.</span></h1>
+            <p>
+              Yükünü bağla. Dağ geçitlerini aş.<br />Kasandakini sağlam teslim
+              et.
+            </p>
+            <button class="primary" id="quick">
+              <span class="play" aria-hidden="true"></span
+              ><span id="quick-label">İlk sefere çık</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div><b id="metric-jobs">0 / 9</b><span>Teslimat</span></div>
+            <div><b id="metric-stars">0 / 27</b><span>Yıldız</span></div>
+            <div><b id="metric-points">0</b><span>Servis puanı</span></div>
+          </div>
+        </section>
+        <section aria-labelledby="board-title" class="board">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><i></i> SEFER MERKEZİ</div>
+              <h2 id="board-title">Sefer panosu</h2>
+            </div>
+            <span>3 hat <em> / </em> 9 sefer</span>
+          </div>
+          <div class="routes" id="routes"></div>
+        </section>
+      </section>
+      <section
+        class="wrap drive"
+        id="drive"
+        hidden
+        aria-labelledby="drive-name"
+      >
+        <div class="drive-head">
+          <div>
+            <div class="eyebrow" id="drive-route"></div>
+            <h1 id="drive-name"></h1>
+          </div>
+          <button class="outline" id="pause">Ⅱ &nbsp; Duraklat</button>
+        </div>
+        <div class="windshield">
+          <canvas
+            id="road"
+            role="img"
+            aria-label="Kamyon, dağ yolu, yol mühürleri ve engeller"
+          ></canvas>
+          <div class="race-top">
+            <div id="km"></div>
+            <div id="collect"></div>
+          </div>
+          <div class="routeline"><i id="progress"></i></div>
+          <div class="speedbox">
+            <div><strong id="speed">0</strong><small> km/sa</small></div>
+            <span id="gear">Otomatik</span>
+          </div>
+          <div class="next" id="next"></div>
+          <div class="feedback" id="note" aria-live="polite"></div>
+        </div>
+        <div class="instruments">
+          <div>
+            <span>Yük bütünlüğü</span><b id="health"></b
+            ><meter id="healthbar" min="0" max="100"></meter>
+          </div>
+          <div>
+            <span>Fren ısısı</span><b id="heat"></b
+            ><meter id="heatbar" min="0" max="100"></meter>
+          </div>
+          <div>
+            <span>Yol eğimi</span><b id="grade"></b><small id="curve"></small>
+          </div>
+          <div>
+            <span>Sefer süresi</span><b id="clock"></b
+            ><small id="rig-label"></small>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <button data-hold="left" aria-label="Sola dön">
+              ◀ <kbd>A</kbd></button
+            ><button data-hold="right" aria-label="Sağa dön">
+              ▶ <kbd>D</kbd>
+            </button>
+          </div>
+          <button id="low" aria-pressed="false">
+            Motor freni <kbd>E</kbd>
+          </button>
+          <div class="ctrl-group">
+            <button data-hold="brake">Fren <kbd>S</kbd></button
+            ><button class="gas" data-hold="gas">Gaz <kbd>W</kbd></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <span>STARLIT GAMES</span><span>Geçit Nakliyat</span>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="paper">
+        <div class="dialog-top">
+          <span class="eyebrow" id="modal-kicker"></span
+          ><button id="close" class="close" aria-label="Kapat">×</button>
+        </div>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
