@@ -173,6 +173,9 @@ class Game {
     if (this.phase === 'foundation') return 'Altı ayak parselin üzerinde. Temelleri indirmeye hazırız.';
     if (this.phase === 'lastSwitch') return 'Bina temellerine oturdu. Pencereleri yakmak için ev şalterini aç.';
     if (this.phase === 'end') return 'İhsan: “Tamam. Şimdi saksıyı çıkarabilirsiniz.”';
+    if (this.phase === 'park' && this.segment === 1 && !this.preview.safe) {
+      return 'En az bir ibre güvenli sınırın dışında. Adım atmadan önce odaları kaydır.';
+    }
     return this.stage.hint;
   }
 
@@ -255,7 +258,7 @@ class Game {
     const next = this.rooms[this.selected] + direction;
     if (next < -1 || next > 1) return false;
     this.rooms[this.selected] = next;
-    this.message = this.stage.hint;
+    this.message = this._phaseHint();
     this.revision++;
     this._save();
     this.onEvent('slide');
